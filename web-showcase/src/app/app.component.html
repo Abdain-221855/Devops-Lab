@@ -294,6 +294,42 @@ npm run build</code></pre>
         </div>
       </section>
 
+      <section class="section-wrap section-block" id="try-prediction">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">08 · LIVE MODEL</p>
+            <h2>Try a prediction.</h2>
+          </div>
+          <p class="section-intro">The request goes to the Flask REST API. Invalid fields are rejected.</p>
+        </div>
+        <div class="method-grid">
+          <article class="method-card">
+            <h3>One passenger</h3>
+            <textarea [(ngModel)]="predictionInput" aria-label="Prediction JSON" rows="12"></textarea>
+            <button class="button button-dark" type="button" (click)="runPrediction()">Predict satisfaction</button>
+            @if (predictionResult) {
+              <p><strong>{{ predictionResult.prediction }}</strong> · {{ predictionResult.probability_satisfied * 100 | number:'1.1-1' }}% satisfied probability</p>
+              @for (item of predictionResult.explanation; track item.feature) {
+                <p>{{ item.feature }}: {{ item.contribution | number:'1.3-3' }}</p>
+              }
+            }
+            @if (predictionError) { <p role="alert">{{ predictionError }}</p> }
+          </article>
+          <article class="method-card">
+            <h3>CSV upload</h3>
+            <input type="file" accept=".csv,text/csv" (change)="uploadCsv($event)">
+            <p>Maximum: 100 rows. Required columns match the model features.</p>
+            @if (uploadResult) {
+              <p><strong>{{ uploadResult.count }}</strong> rows processed.</p>
+              @for (row of uploadResult.predictions; track row.row) {
+                <p>Row {{ row.row }}: {{ row.prediction }} · {{ row.probability_satisfied * 100 | number:'1.1-1' }}%</p>
+              }
+            }
+            @if (uploadError) { <p role="alert">{{ uploadError }}</p> }
+          </article>
+        </div>
+      </section>
+
       <section class="section-wrap section-block" id="limits">
         <div class="section-heading">
           <div>

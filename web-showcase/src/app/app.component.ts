@@ -1,4 +1,5 @@
 import { DecimalPipe, KeyValuePipe } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { Component, OnInit, inject } from '@angular/core';
 import { AnalysisPayload } from './analysis-data.model';
@@ -6,7 +7,7 @@ import { AnalysisPayload } from './analysis-data.model';
 @Component({
   selector: 'airline-root',
   standalone: true,
-  imports: [DecimalPipe, KeyValuePipe],
+  imports: [DecimalPipe, KeyValuePipe, FormsModule],
   templateUrl: './app.component.html',
 })
 export class AppComponent implements OnInit {
@@ -15,6 +16,39 @@ export class AppComponent implements OnInit {
   data: AnalysisPayload | null = null;
   loading = true;
   errorMessage: string | null = null;
+
+  predictionInput = JSON.stringify(
+    {
+      Gender: 'Female',
+      'Customer Type': 'Loyal Customer',
+      'Type of Travel': 'Business travel',
+      Class: 'Business',
+      Age: 35,
+      'Flight Distance': 1200,
+      'Departure Delay in Minutes': 0,
+      'Arrival Delay in Minutes': 0,
+      'Inflight wifi service': 4,
+      'Departure/Arrival time convenient': 4,
+      'Ease of Online booking': 4,
+      'Gate location': 4,
+      'Food and drink': 4,
+      'Online boarding': 4,
+      'Seat comfort': 4,
+      'Inflight entertainment': 4,
+      'On-board service': 4,
+      'Leg room service': 4,
+      'Baggage handling': 4,
+      'Checkin service': 4,
+      'Inflight service': 4,
+      Cleanliness: 4,
+    },
+    null,
+    2
+  );
+  predictionResult: any = null;
+  predictionError: string | null = null;
+  uploadResult: any = null;
+  uploadError: string | null = null;
 
   ngOnInit(): void {
     this.http.get<AnalysisPayload>('assets/data/analysis.json').subscribe({
@@ -46,5 +80,36 @@ export class AppComponent implements OnInit {
       return 'Paper-table covariates + TOTAL (sensitivity)';
     }
     return 'Original-feature logistic regression';
+  }
+
+  runPrediction(): void {
+    this.predictionResult = null;
+    this.predictionError = null;
+    let payload: unknown;
+    try {
+      payload = JSON.parse(this.predictionInput);
+    } catch {
+      this.predictionError = 'Enter valid JSON in the prediction input.';
+      return;
+    }
+    this.http.post<any>('http://localhost:5000/api/predict', payload).subscribe({
+      next: (result) => (this.predictionResult = result),
+      error: (error) =>
+        (this.predictionError = error.error?.error ?? 'Could not reach the Flask API.'),
+    });
+  }
+
+  uploadCsv(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    if (!file) return;
+    this.uploadResult = null;
+    this.uploadError = null;
+    const form = new FormData();
+    form.append('file', file);
+    this.http.post<any>('http://localhost:5000/api/predict-upload', form).subscribe({
+      next: (result) => (this.uploadResult = result),
+      error: (error) => this.uploadError = error.error?.error ?? 'Could not upload the CSV.',
+    });
   }
 }

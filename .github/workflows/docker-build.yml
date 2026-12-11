@@ -129,6 +129,35 @@ jobs:
       - name: Verify frontend reachable
         run: curl --fail --retry 10 --retry-delay 2 http://localhost:4200/
 
+      - name: Verify real prediction
+        run: |
+          python - <<'PY'
+          import json
+          import urllib.request
+          payload = {
+              "Gender": "Female", "Customer Type": "Loyal Customer",
+              "Type of Travel": "Business travel", "Class": "Business",
+              "Age": 35, "Flight Distance": 1200,
+              "Departure Delay in Minutes": 0, "Arrival Delay in Minutes": 0,
+              "Inflight wifi service": 4, "Departure/Arrival time convenient": 4,
+              "Ease of Online booking": 4, "Gate location": 4,
+              "Food and drink": 4, "Online boarding": 4, "Seat comfort": 4,
+              "Inflight entertainment": 4, "On-board service": 4,
+              "Leg room service": 4, "Baggage handling": 4,
+              "Checkin service": 4, "Inflight service": 4, "Cleanliness": 4,
+          }
+          request = urllib.request.Request(
+              "http://localhost:5000/api/predict",
+              data=json.dumps(payload).encode(),
+              headers={"Content-Type": "application/json"},
+              method="POST",
+          )
+          with urllib.request.urlopen(request, timeout=10) as response:
+              body = json.loads(response.read())
+              assert "prediction" in body
+              print(body["prediction"])
+          PY
+
       - name: Stop services
         if: always()
         run: docker compose down

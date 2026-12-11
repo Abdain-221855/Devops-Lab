@@ -307,39 +307,147 @@ npm run build</code></pre>
         </div>
       </section>
 
-      <section class="section-wrap section-block" id="try-prediction">
+      <section class="section-wrap section-block live-model" id="try-prediction">
         <div class="section-heading">
           <div>
             <p class="eyebrow">08 · LIVE MODEL</p>
             <h2>Try a prediction.</h2>
           </div>
-          <p class="section-intro">The request goes to the Flask REST API. Invalid fields are rejected.</p>
+          <p class="section-intro">Enter passenger details or upload a CSV. The Flask API validates every value and returns no fallback prediction.</p>
         </div>
-        <div class="method-grid">
-          <article class="method-card">
-            <h3>One passenger</h3>
-            <textarea [(ngModel)]="predictionInput" aria-label="Prediction JSON" rows="12"></textarea>
-            <button class="button button-dark" type="button" (click)="runPrediction()">Predict satisfaction</button>
+
+        <div class="prediction-layout">
+          <article class="prediction-card passenger-form-card">
+            <div class="card-heading">
+              <div>
+                <span class="step-number">01</span>
+                <h3>Enter passenger details</h3>
+              </div>
+              <span class="status-chip">Live API</span>
+            </div>
+
+            <form (ngSubmit)="runPrediction()" class="passenger-form">
+              <fieldset>
+                <legend>Passenger profile</legend>
+                <div class="form-grid">
+                  <label>Gender
+                    <select [(ngModel)]="passengerForm['Gender']" name="Gender">
+                      @for (option of genderOptions; track option) { <option [value]="option">{{ option }}</option> }
+                    </select>
+                  </label>
+                  <label>Customer type
+                    <select [(ngModel)]="passengerForm['Customer Type']" name="CustomerType">
+                      @for (option of customerOptions; track option) { <option [value]="option">{{ option }}</option> }
+                    </select>
+                  </label>
+                  <label>Travel purpose
+                    <select [(ngModel)]="passengerForm['Type of Travel']" name="TravelType">
+                      @for (option of travelOptions; track option) { <option [value]="option">{{ option }}</option> }
+                    </select>
+                  </label>
+                  <label>Cabin class
+                    <select [(ngModel)]="passengerForm['Class']" name="Class">
+                      @for (option of classOptions; track option) { <option [value]="option">{{ option }}</option> }
+                    </select>
+                  </label>
+                  <label>Age
+                    <input type="number" min="7" max="85" [(ngModel)]="passengerForm['Age']" name="Age">
+                  </label>
+                  <label>Flight distance
+                    <input type="number" min="31" max="4983" [(ngModel)]="passengerForm['Flight Distance']" name="FlightDistance">
+                  </label>
+                  <label>Departure delay (minutes)
+                    <input type="number" min="0" max="1592" [(ngModel)]="passengerForm['Departure Delay in Minutes']" name="DepartureDelay">
+                  </label>
+                  <label>Arrival delay (minutes)
+                    <input type="number" min="0" max="1584" [(ngModel)]="passengerForm['Arrival Delay in Minutes']" name="ArrivalDelay">
+                  </label>
+                </div>
+              </fieldset>
+
+              <fieldset>
+                <legend>Service ratings <span>0–5, where available</span></legend>
+                <div class="rating-grid">
+                  @for (field of ratingFields; track field) {
+                    <label>{{ field }}
+                      <div class="rating-control">
+                        <input type="range" min="{{ field === 'Baggage handling' ? 1 : 0 }}" max="5" step="1" [(ngModel)]="passengerForm[field]" [name]="field">
+                        <output>{{ passengerForm[field] }}</output>
+                      </div>
+                    </label>
+                  }
+                </div>
+              </fieldset>
+
+              <button class="button button-dark predict-button" type="submit">Predict satisfaction <span aria-hidden="true">→</span></button>
+            </form>
+          </article>
+
+          <aside class="prediction-card result-card" aria-live="polite">
+            <div class="card-heading">
+              <div>
+                <span class="step-number">02</span>
+                <h3>Prediction result</h3>
+              </div>
+            </div>
+
+            @if (!predictionResult && !predictionError) {
+              <div class="empty-result">
+                <span class="result-icon" aria-hidden="true">AS</span>
+                <h4>Ready for input</h4>
+                <p>Complete the passenger form and select Predict satisfaction.</p>
+              </div>
+            }
             @if (predictionResult) {
-              <p><strong>{{ predictionResult.prediction }}</strong> · {{ predictionResult.probability_satisfied * 100 | number:'1.1-1' }}% satisfied probability</p>
-              @for (item of predictionResult.explanation; track item.feature) {
-                <p>{{ item.feature }}: {{ item.contribution | number:'1.3-3' }}</p>
-              }
+              <div class="result-success">
+                <p class="result-label">Model output</p>
+                <h4 [class.result-negative]="predictionResult.prediction !== 'satisfied'">
+                  {{ predictionResult.prediction === 'satisfied' ? 'Satisfied' : 'Neutral or dissatisfied' }}
+                </h4>
+                <div class="probability-row">
+                  <span>Satisfied probability</span>
+                  <strong>{{ predictionResult.probability_satisfied * 100 | number:'1.1-1' }}%</strong>
+                </div>
+                <div class="probability-track">
+                  <span [style.width.%]="predictionResult.probability_satisfied * 100"></span>
+                </div>
+                <h5>Largest contributing features</h5>
+                @for (item of predictionResult.explanation; track item.feature) {
+                  <div class="contribution-row">
+                    <span>{{ item.feature.replaceAll('_', ' ') }}</span>
+                    <strong [class.negative]="item.contribution < 0">{{ item.contribution >= 0 ? '+' : '' }}{{ item.contribution | number:'1.3-3' }}</strong>
+                  </div>
+                }
+              </div>
             }
-            @if (predictionError) { <p role="alert">{{ predictionError }}</p> }
-          </article>
-          <article class="method-card">
-            <h3>CSV upload</h3>
-            <input type="file" accept=".csv,text/csv" (change)="uploadCsv($event)">
-            <p>Maximum: 100 rows. Required columns match the model features.</p>
+            @if (predictionError) {
+              <div class="result-error" role="alert">
+                <strong>Prediction not available</strong>
+                <p>{{ predictionError }}</p>
+              </div>
+            }
+
+            <div class="upload-divider"></div>
+            <h3>Upload a CSV</h3>
+            <p class="upload-help">Use the model columns. Maximum: 100 rows.</p>
+            <label class="file-drop">
+              <input type="file" accept=".csv,text/csv" (change)="uploadCsv($event)">
+              <span class="file-icon" aria-hidden="true">CSV</span>
+              <span>
+                <strong>{{ selectedCsvName ?? 'Choose a CSV file' }}</strong>
+                <small>{{ selectedCsvName ? 'Ready to send to the API' : 'Browse from your computer' }}</small>
+              </span>
+            </label>
             @if (uploadResult) {
-              <p><strong>{{ uploadResult.count }}</strong> rows processed.</p>
-              @for (row of uploadResult.predictions; track row.row) {
-                <p>Row {{ row.row }}: {{ row.prediction }} · {{ row.probability_satisfied * 100 | number:'1.1-1' }}%</p>
-              }
+              <div class="upload-result">
+                <strong>{{ uploadResult.count }} rows processed</strong>
+                @for (row of uploadResult.predictions; track row.row) {
+                  <p>Row {{ row.row }} · {{ row.prediction }} · {{ row.probability_satisfied * 100 | number:'1.1-1' }}%</p>
+                }
+              </div>
             }
-            @if (uploadError) { <p role="alert">{{ uploadError }}</p> }
-          </article>
+            @if (uploadError) { <p class="result-error" role="alert">{{ uploadError }}</p> }
+          </aside>
         </div>
       </section>
 
@@ -367,7 +475,7 @@ npm run build</code></pre>
             <h3>What differs here</h3>
             <p>{{ data.modeling.paper_comparison_note }}</p>
             <ul>
-              <li>The actual 25,976-row test CSV is absent.</li>
+              <li>The actual 25,976-row test CSV is used for the separate test-set score; the paper's exact split protocol remains undocumented.</li>
               <li>The paper reports a conditional-forward logistic model; the sensitivity model uses the table's covariates and a different regularized estimator.</li>
               <li>The tested 10-factor estimator did not converge; the PCA comparison is not common-factor analysis.</li>
               <li><code>TOTAL</code> sums the 14 service ratings. It does not include the target, but duplicates information in those component inputs, so it is assessed separately.</li>

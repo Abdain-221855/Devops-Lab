@@ -17,38 +17,57 @@ export class AppComponent implements OnInit {
   loading = true;
   errorMessage: string | null = null;
 
-  predictionInput = JSON.stringify(
-    {
-      Gender: 'Female',
-      'Customer Type': 'Loyal Customer',
-      'Type of Travel': 'Business travel',
-      Class: 'Business',
-      Age: 35,
-      'Flight Distance': 1200,
-      'Departure Delay in Minutes': 0,
-      'Arrival Delay in Minutes': 0,
-      'Inflight wifi service': 4,
-      'Departure/Arrival time convenient': 4,
-      'Ease of Online booking': 4,
-      'Gate location': 4,
-      'Food and drink': 4,
-      'Online boarding': 4,
-      'Seat comfort': 4,
-      'Inflight entertainment': 4,
-      'On-board service': 4,
-      'Leg room service': 4,
-      'Baggage handling': 4,
-      'Checkin service': 4,
-      'Inflight service': 4,
-      Cleanliness: 4,
-    },
-    null,
-    2
-  );
+  passengerForm: Record<string, string | number> = {
+    Gender: 'Female',
+    'Customer Type': 'Loyal Customer',
+    'Type of Travel': 'Business travel',
+    Class: 'Business',
+    Age: 35,
+    'Flight Distance': 1200,
+    'Departure Delay in Minutes': 0,
+    'Arrival Delay in Minutes': 0,
+    'Inflight wifi service': 4,
+    'Departure/Arrival time convenient': 4,
+    'Ease of Online booking': 4,
+    'Gate location': 4,
+    'Food and drink': 4,
+    'Online boarding': 4,
+    'Seat comfort': 4,
+    'Inflight entertainment': 4,
+    'On-board service': 4,
+    'Leg room service': 4,
+    'Baggage handling': 4,
+    'Checkin service': 4,
+    'Inflight service': 4,
+    Cleanliness: 4,
+  };
+
+  genderOptions = ['Female', 'Male'];
+  customerOptions = ['Loyal Customer', 'disloyal Customer'];
+  travelOptions = ['Business travel', 'Personal Travel'];
+  classOptions = ['Eco', 'Eco Plus', 'Business'];
+  ratingFields = [
+    'Inflight wifi service',
+    'Departure/Arrival time convenient',
+    'Ease of Online booking',
+    'Gate location',
+    'Food and drink',
+    'Online boarding',
+    'Seat comfort',
+    'Inflight entertainment',
+    'On-board service',
+    'Leg room service',
+    'Baggage handling',
+    'Checkin service',
+    'Inflight service',
+    'Cleanliness',
+  ];
+
   predictionResult: any = null;
   predictionError: string | null = null;
   uploadResult: any = null;
   uploadError: string | null = null;
+  selectedCsvName: string | null = null;
 
   ngOnInit(): void {
     this.http.get<AnalysisPayload>('assets/data/analysis.json').subscribe({
@@ -85,13 +104,7 @@ export class AppComponent implements OnInit {
   runPrediction(): void {
     this.predictionResult = null;
     this.predictionError = null;
-    let payload: unknown;
-    try {
-      payload = JSON.parse(this.predictionInput);
-    } catch {
-      this.predictionError = 'Enter valid JSON in the prediction input.';
-      return;
-    }
+    let payload: unknown = { ...this.passengerForm };
     this.http.post<any>('http://localhost:5000/api/predict', payload).subscribe({
       next: (result) => (this.predictionResult = result),
       error: (error) =>
@@ -103,6 +116,7 @@ export class AppComponent implements OnInit {
     const input = event.target as HTMLInputElement;
     const file = input.files?.[0];
     if (!file) return;
+    this.selectedCsvName = file.name;
     this.uploadResult = null;
     this.uploadError = null;
     const form = new FormData();

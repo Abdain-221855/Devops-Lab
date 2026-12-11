@@ -90,6 +90,12 @@ export interface AnalysisPayload {
       official_test_set: boolean;
     };
     models: ModelMetrics[];
+    official_test?: {
+      available: boolean;
+      rows: number;
+      source_file: string;
+      models: ModelMetrics[];
+    };
     pca_summary: {
       components: number;
       cumulative_variance_explained: number;

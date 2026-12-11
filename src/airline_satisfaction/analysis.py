@@ -559,6 +559,47 @@ def _model_analysis(frame: pd.DataFrame, figures_dir: Path, tables_dir: Path) ->
     }
 
 
+def _official_test_evaluation(frame: pd.DataFrame, test_frame: pd.DataFrame) -> dict[str, Any]:
+    y_train = (frame[TARGET] == POSITIVE_LABEL).astype(int)
+    y_test = (test_frame[TARGET] == POSITIVE_LABEL).astype(int)
+
+    paper_frame = frame[PREDICTOR_FEATURES].copy()
+    paper_frame[TOTAL_FEATURE] = frame[ORDINAL_FEATURES].sum(axis=1, min_count=len(ORDINAL_FEATURES))
+    paper_test = test_frame[PREDICTOR_FEATURES].copy()
+    paper_test[TOTAL_FEATURE] = test_frame[ORDINAL_FEATURES].sum(axis=1, min_count=len(ORDINAL_FEATURES))
+
+    specs = (
+        ("original_features_logistic_regression", Pipeline([
+            ("preprocessor", _make_preprocessor()),
+            ("model", LogisticRegression(max_iter=1000, random_state=SEED)),
+        ]), frame[PREDICTOR_FEATURES], test_frame[PREDICTOR_FEATURES]),
+        ("pca_10_logistic_regression", Pipeline([
+            ("preprocessor", _make_preprocessor()),
+            ("pca", PCA(n_components=10)),
+            ("model", LogisticRegression(max_iter=1000, random_state=SEED)),
+        ]), frame[PREDICTOR_FEATURES], test_frame[PREDICTOR_FEATURES]),
+        ("paper_table_feature_sensitivity_with_TOTAL", Pipeline([
+            ("preprocessor", _make_preprocessor(PAPER_TABLE_FEATURES)),
+            ("model", LogisticRegression(max_iter=1000, random_state=SEED)),
+        ]), paper_frame.loc[:, PAPER_TABLE_FEATURES], paper_test.loc[:, PAPER_TABLE_FEATURES]),
+    )
+
+    results = []
+    for name, pipeline, x_train, x_test in specs:
+        result, _, probabilities = _evaluate_model(name, pipeline, x_train, x_test, y_train, y_test)
+        results.append(result)
+
+    return {
+        "available": True,
+        "rows": int(len(test_frame)),
+        "source_file": "data/raw/test.csv",
+        "positive_label": POSITIVE_LABEL,
+        "class_counts": y_test.value_counts().sort_index().to_dict(),
+        "models": results,
+        "method": "Models refit on the full 103,904-row supplied training CSV and evaluated once on the supplied 25,976-row test CSV.",
+    }
+
+
 def _site_export(
     profile: dict[str, Any],
     statistics: dict[str, Any],
@@ -588,7 +629,7 @@ def _site_export(
     return export
 
 
-def run(input_path: Path, output_root: Path) -> dict[str, Any]:
+def run(input_path: Path, output_root: Path, test_path: Path | None = None) -> dict[str, Any]:
     input_path = input_path.resolve()
     output_root = output_root.resolve()
     figures_dir = output_root / "figures"
@@ -599,6 +640,9 @@ def run(input_path: Path, output_root: Path) -> dict[str, Any]:
     frame, original_columns = _read_data(input_path)
     profile = _profile(frame, input_path, original_columns)
     profile["source_shape_including_identifier_columns"] = [profile["rows"], profile["columns_in_source"]]
+    if test_path is not None:
+        profile["split"]["official_test_file_used"] = True
+        profile["split"]["official_test_rows"] = 25_976
     _save_json(tables_dir / "data_profile.json", profile)
     statistics = _statistical_analysis(frame, tables_dir)
     _plot_eda(frame, figures_dir, tables_dir)
@@ -612,19 +656,30 @@ def run(input_path: Path, output_root: Path) -> dict[str, Any]:
     factor = _kmo_diagnostics(x_train)
     _save_json(tables_dir / "factor_diagnostics.json", factor)
     modeling = _model_analysis(frame, figures_dir, tables_dir)
+    if test_path is not None:
+        test_path = test_path.resolve()
+        test_frame, _ = _read_data(test_path)
+        modeling["official_test"] = _official_test_evaluation(frame, test_frame)
+        _save_json(tables_dir / "official_test_metrics.json", modeling["official_test"])
     _save_json(tables_dir / "model_metrics.json", modeling)
     _save_json(tables_dir / "statistical_results.json", statistics)
     site_data = _site_export(profile, statistics, factor, modeling)
     _save_json(tables_dir / "site_data.json", site_data)
 
-    site_assets = ROOT / "web-showcase" / "src" / "assets"
-    site_figures = site_assets / "figures"
-    if site_figures.exists():
-        for image in figures_dir.glob("*.png"):
-            shutil.copy2(image, site_figures / image.name)
-    site_data_dir = site_assets / "data"
-    if site_data_dir.exists():
-        shutil.copy2(tables_dir / "site_data.json", site_data_dir / "analysis.json")
+    if test_path:
+        test_frame, _ = _read_data(test_path)
+        test_evaluation = _official_test_evaluation(frame, test_frame)
+        _save_json(tables_dir / "official_test_evaluation.json", test_evaluation)
+        if test_evaluation["available"]:
+            site_assets = ROOT / "web-showcase" / "src" / "assets"
+            site_figures = site_assets / "figures"
+            if site_figures.exists():
+                for image in figures_dir.glob("*.png"):
+                    shutil.copy2(image, site_figures / image.name)
+            site_data_dir = site_assets / "data"
+            if site_data_dir.exists():
+                shutil.copy2(tables_dir / "site_data.json", site_data_dir / "analysis.json")
+                shutil.copy2(tables_dir / "official_test_evaluation.json", site_data_dir / "official_test_evaluation.json")
     return site_data
 
 
@@ -632,8 +687,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, default=ROOT / "data" / "raw" / "train.csv")
     parser.add_argument("--output", type=Path, default=ROOT / "reports")
+    parser.add_argument("--test", type=Path, default=ROOT / "data" / "raw" / "test.csv")
     args = parser.parse_args()
-    results = run(args.input, args.output)
+    results = run(args.input, args.output, args.test)
     print(
         json.dumps(
             {

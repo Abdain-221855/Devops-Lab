@@ -11,3 +11,4 @@ reports/figures/*.png
 reports/tables/*.csv
 reports/tables/*.json
 data/raw/*.csv
+archive/*.csv

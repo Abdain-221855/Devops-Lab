@@ -182,7 +182,7 @@
             <h2>Measured on a holdout from the available file.</h2>
           </div>
           <p class="section-intro">
-            {{ data.modeling.evaluation_protocol.holdout }}. This is not the missing official test set.
+            {{ data.modeling.evaluation_protocol.holdout }}. The official 25,976-row test split is also shown where available.
           </p>
         </div>
         <p class="model-callout">
@@ -204,6 +204,7 @@
                 <th scope="col">ROC-AUC</th>
                 <th scope="col">3-fold CV accuracy</th>
                 <th scope="col">Satisfied F1</th>
+                <th scope="col">Official test accuracy</th>
               </tr>
             </thead>
             <tbody>
@@ -217,6 +218,7 @@
                   <td>{{ model.roc_auc | number:'1.3-3' }}</td>
                   <td>{{ formatPercent(model.cross_validation.metrics['accuracy'].mean) }}</td>
                   <td>{{ formatPercent(model.positive_class.f1) }}</td>
+                  <td>{{ officialTestAccuracy(model.name) === null ? 'Unavailable' : formatPercent(officialTestAccuracy(model.name)!) }}</td>
                 </tr>
               }
             </tbody>

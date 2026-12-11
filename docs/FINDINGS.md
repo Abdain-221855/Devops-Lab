@@ -55,6 +55,18 @@ The PDF reports 87.5% accuracy for its original-variable logistic model and 85.0
 
 The paper's classification tables total 129,880 cases, which matches the combined train/test count in the project context. The paper does not document a separate held-out evaluation protocol in the regression discussion examined here. The computed baseline holdout accuracy (87.66%) and three-fold cross-validation accuracy (87.53%) are numerically close to the paper's reported 87.5%; the computed PCA holdout accuracy (84.55%) is close to its reported 85.0%. The model's 10-component PCA explains 81.288% in its encoded full-predictor representation, numerically close to the paper's 81.268%. These similarities are **not evidence of an exact replication**: evaluation protocol, transformations, feature representations, and factor-extraction procedure differ or remain undocumented. The computed KMO (0.781 on 14 service ratings in the training split) differs materially from the paper's reported 0.274 (df = 231) and uses a different, explicitly documented feature set.
 
+## Official test-set results
+
+The archive supplied the missing official split: `data/raw/test.csv` contains 25,976 records (14,573 neutral-or-dissatisfied and 11,403 satisfied). All models below were refit on the full 103,904-row training CSV and evaluated once on this test CSV.
+
+| Model | Test accuracy | Macro precision | Macro recall | Macro F1 | ROC-AUC | Satisfied precision / recall / F1 | Confusion matrix |
+|---|---:|---:|---:|---:|---:|---:|---|
+| Original-feature logistic regression | 87.1882% | 87.1546% | 86.7684% | 86.9309% | 0.9256 | 86.9430% / 83.3289% / 85.0976% | `[[13146, 1427], [1901, 9502]]` |
+| 10-component PCA + logistic regression | 84.0738% | 83.9544% | 83.6141% | 83.7567% | 0.9035 | 83.1963% / 79.8474% / 81.4874% | `[[12734, 1839], [2298, 9105]]` |
+| Paper-table feature sensitivity, including `TOTAL` | 87.1497% | 87.1142% | 86.7303% | 86.8920% | 0.9256 | 86.8905% / 83.2939% / 85.0542% | `[[13140, 1433], [1905, 9498]]` |
+
+This is the first directly available official test comparison for the supplied split. It replaces the former limitation that no test CSV was available. The original-variable logistic remains the primary baseline; the PCA and TOTAL sensitivity models are explicitly separate comparisons.
+
 ## Interpretation limits
 
 The supplied file is only one 103,904-row split; it does not include the paper-context test CSV. A holdout or cross-validation score from this file must not be called a result on the original test set. Group differences and logistic coefficients describe associations and do not establish causality.

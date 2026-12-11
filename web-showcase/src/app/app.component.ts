@@ -112,4 +112,9 @@ export class AppComponent implements OnInit {
       error: (error) => this.uploadError = error.error?.error ?? 'Could not upload the CSV.',
     });
   }
+
+  officialTestAccuracy(name: string): number | null {
+    const result = this.data?.modeling.official_test?.models?.find((model: any) => model.name === name);
+    return result?.accuracy ?? null;
+  }
 }

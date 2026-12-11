@@ -10,4 +10,4 @@ dist/
 reports/figures/*.png
 reports/tables/*.csv
 reports/tables/*.json
-# Review data licensing/privacy before committing raw data.
+data/raw/*.csv

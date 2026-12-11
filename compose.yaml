@@ -1,0 +1,13 @@
+services:
+  backend:
+    build: ./backend
+    container_name: airline-backend
+    ports:
+      - "5000:5000"
+  frontend:
+    build: ./web-showcase
+    container_name: airline-frontend
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend

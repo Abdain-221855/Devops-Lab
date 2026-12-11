@@ -1,0 +1,32 @@
+{
+  "model": "logistic_regression",
+  "training_source": "data/raw/train.csv",
+  "training_rows": 103904,
+  "positive_label": "satisfied",
+  "features": [
+    "Gender",
+    "Customer Type",
+    "Type of Travel",
+    "Class",
+    "Age",
+    "Flight Distance",
+    "Departure Delay in Minutes",
+    "Arrival Delay in Minutes",
+    "Inflight wifi service",
+    "Departure/Arrival time convenient",
+    "Ease of Online booking",
+    "Gate location",
+    "Food and drink",
+    "Online boarding",
+    "Seat comfort",
+    "Inflight entertainment",
+    "On-board service",
+    "Leg room service",
+    "Baggage handling",
+    "Checkin service",
+    "Inflight service",
+    "Cleanliness"
+  ],
+  "random_state": 42,
+  "note": "Fitted on all supplied training rows for demonstration API use; holdout metrics remain in the research reports."
+}

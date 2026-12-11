@@ -22,6 +22,7 @@ from scipy import stats
 import sklearn
 from sklearn.compose import ColumnTransformer
 from sklearn.decomposition import PCA
+from sklearn.dummy import DummyClassifier
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (
@@ -600,6 +601,64 @@ def _official_test_evaluation(frame: pd.DataFrame, test_frame: pd.DataFrame) -> 
     }
 
 
+def _group_generalization_evaluation(frame: pd.DataFrame) -> dict[str, Any]:
+    """Test generalization when one travel-purpose group is completely unseen."""
+    y = (frame[TARGET] == POSITIVE_LABEL).astype(int)
+    group_column = "Type of Travel"
+    folds = []
+    for held_out in sorted(frame[group_column].dropna().unique()):
+        train_mask = frame[group_column] != held_out
+        test_mask = frame[group_column] == held_out
+        y_train, y_test = y.loc[train_mask], y.loc[test_mask]
+
+        majority = DummyClassifier(strategy="most_frequent")
+        majority.fit(frame.loc[train_mask, [group_column]], y_train)
+        majority_predictions = majority.predict(frame.loc[test_mask, [group_column]])
+
+        travel_pipeline = Pipeline([
+            ("preprocessor", ColumnTransformer([("category", OneHotEncoder(handle_unknown="ignore", sparse_output=False), [group_column])])),
+            ("model", LogisticRegression(max_iter=1000, random_state=SEED)),
+        ])
+        travel_pipeline.fit(frame.loc[train_mask, [group_column]], y_train)
+        travel_predictions = travel_pipeline.predict(frame.loc[test_mask, [group_column]])
+
+        primary = Pipeline([
+            ("preprocessor", _make_preprocessor()),
+            ("model", LogisticRegression(max_iter=1000, random_state=SEED)),
+        ])
+        primary.fit(frame.loc[train_mask, PREDICTOR_FEATURES], y_train)
+        primary_predictions = primary.predict(frame.loc[test_mask, PREDICTOR_FEATURES])
+
+        folds.append({
+            "held_out_group": held_out,
+            "test_rows": int(test_mask.sum()),
+            "majority_accuracy": float(accuracy_score(y_test, majority_predictions)),
+            "travel_type_only_accuracy": float(accuracy_score(y_test, travel_predictions)),
+            "primary_accuracy": float(accuracy_score(y_test, primary_predictions)),
+            "majority_f1": float(f1_score(y_test, majority_predictions, zero_division=0)),
+            "travel_type_only_f1": float(f1_score(y_test, travel_predictions, zero_division=0)),
+            "primary_f1": float(f1_score(y_test, primary_predictions, zero_division=0)),
+        })
+
+    def mean(name: str) -> float:
+        return float(np.mean([fold[name] for fold in folds]))
+
+    return {
+        "design": "Leave-one-travel-type-out: train on one travel-purpose group and test on the held-out group.",
+        "prediction_target": POSITIVE_LABEL,
+        "folds": folds,
+        "summary": {
+            "majority_accuracy_mean": mean("majority_accuracy"),
+            "travel_type_only_accuracy_mean": mean("travel_type_only_accuracy"),
+            "primary_accuracy_mean": mean("primary_accuracy"),
+            "majority_f1_mean": mean("majority_f1"),
+            "travel_type_only_f1_mean": mean("travel_type_only_f1"),
+            "primary_f1_mean": mean("primary_f1"),
+        },
+        "null_result": "The primary model would be disproven as useful if it does not beat both simple baselines across held-out travel-purpose groups.",
+    }
+
+
 def _site_export(
     profile: dict[str, Any],
     statistics: dict[str, Any],
@@ -656,6 +715,8 @@ def run(input_path: Path, output_root: Path, test_path: Path | None = None) -> d
     factor = _kmo_diagnostics(x_train)
     _save_json(tables_dir / "factor_diagnostics.json", factor)
     modeling = _model_analysis(frame, figures_dir, tables_dir)
+    modeling["group_generalization"] = _group_generalization_evaluation(frame)
+    _save_json(tables_dir / "group_generalization.json", modeling["group_generalization"])
     if test_path is not None:
         test_path = test_path.resolve()
         test_frame, _ = _read_data(test_path)

@@ -107,6 +107,23 @@ export interface AnalysisPayload {
     };
     paper_reported_accuracy: Record<string, number>;
     paper_comparison_note: string;
+    group_generalization?: {
+      summary: {
+        majority_accuracy_mean: number;
+        travel_type_only_accuracy_mean: number;
+        primary_accuracy_mean: number;
+        majority_f1_mean: number;
+        travel_type_only_f1_mean: number;
+        primary_f1_mean: number;
+      };
+      folds: Array<{
+        held_out_group: string;
+        test_rows: number;
+        majority_accuracy: number;
+        travel_type_only_accuracy: number;
+        primary_accuracy: number;
+      }>;
+    };
   };
   figures: FigureAsset[];
 }

@@ -10,6 +10,7 @@ profile = DATA["profile"]
 models = DATA["modeling"]["models"]
 official = DATA["modeling"].get("official_test")
 factor = DATA["factor_analysis"]
+generalization = DATA["modeling"].get("group_generalization")
 
 rows = ""
 for model in models:
@@ -60,6 +61,7 @@ meta {{ display:block }} .title {{ text-align:center; margin:12mm 0 10mm }} .tit
 <p>On 14 rating items, computed overall KMO was {factor['overall_kmo']:.4f}; Bartlett sphericity p was less than 0.001. Ten rating-item PCA components explained {factor['pca_cumulative_variance_first_10']:.2%}. The paper's reported KMO and factor procedure differ, and a 10-factor scikit-learn fit did not converge, so no factor-model score is reported.</p>
 
 <h2>6. Discussion</h2><p>The baseline and sensitivity logistic models are close to the paper's reported original-variable accuracy. This numeric similarity is not proof of exact replication: the supplied file is only a 103,904-row training split, the paper's split and preprocessing are not fully established, and the factor methods differ. Service ratings and travel purpose show strong associations, but these findings are not causal.</p>
+<h3>Unseen travel-purpose test</h3><p>The project additionally tested leave-one-travel-type-out generalization. When Business travel was held out, primary accuracy was 56.44% versus 41.74% for both baselines. When Personal Travel was held out, primary accuracy was 49.38% versus 10.17%. Mean primary accuracy was 52.91%, versus 25.95% for both simple baselines. The personal-travel result remains weak, so this is a constrained contribution rather than evidence of universal generalization.</p>
 
 <h2>7. Limitations</h2><ul><li>The original notebook was not supplied.</li><li>Common-factor extraction did not converge under the documented test.</li><li>TOTAL is correlated with its components and may contain target-adjacent survey information.</li><li>Passenger-level inferences can be affected by dataset shifts and survey timing.</li><li>The backend's demonstration model is fitted on all supplied training records, while published research metrics use the holdout protocol.</li></ul>
 

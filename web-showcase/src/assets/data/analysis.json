@@ -649,6 +649,41 @@
       }
     ],
     "coefficient_caveat": "Coefficients describe conditional associations in the primary original-feature model, not causal effects; standardized inputs and one-hot reference categories affect their scale and interpretation.",
+    "group_generalization": {
+      "design": "Leave-one-travel-type-out: train on one travel-purpose group and test on the held-out group.",
+      "prediction_target": "satisfied",
+      "folds": [
+        {
+          "held_out_group": "Business travel",
+          "test_rows": 71655,
+          "majority_accuracy": 0.41740283301932873,
+          "travel_type_only_accuracy": 0.41740283301932873,
+          "primary_accuracy": 0.5643848998674202,
+          "majority_f1": 0.0,
+          "travel_type_only_f1": 0.0,
+          "primary_f1": 0.44929428369795343
+        },
+        {
+          "held_out_group": "Personal Travel",
+          "test_rows": 32249,
+          "majority_accuracy": 0.10167757139756271,
+          "travel_type_only_accuracy": 0.10167757139756271,
+          "primary_accuracy": 0.49381376166702845,
+          "majority_f1": 0.18458680477369963,
+          "travel_type_only_f1": 0.18458680477369963,
+          "primary_f1": 0.21246622925511385
+        }
+      ],
+      "summary": {
+        "majority_accuracy_mean": 0.2595402022084457,
+        "travel_type_only_accuracy_mean": 0.2595402022084457,
+        "primary_accuracy_mean": 0.5290993307672244,
+        "majority_f1_mean": 0.09229340238684981,
+        "travel_type_only_f1_mean": 0.09229340238684981,
+        "primary_f1_mean": 0.33088025647653363
+      },
+      "null_result": "The primary model would be disproven as useful if it does not beat both simple baselines across held-out travel-purpose groups."
+    },
     "official_test": {
       "available": true,
       "rows": 25976,

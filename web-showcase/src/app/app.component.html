@@ -293,6 +293,17 @@
 npm ci
 npm run build</code></pre>
           </article>
+          <article class="method-card">
+            <span class="step-number">04</span>
+            <h3>Unseen travel group test</h3>
+            @if (data.modeling.group_generalization) {
+              <p>Primary mean accuracy: <strong>{{ formatPercent(data.modeling.group_generalization.summary.primary_accuracy_mean) }}</strong>.</p>
+              <p>Majority mean accuracy: {{ formatPercent(data.modeling.group_generalization.summary.majority_accuracy_mean) }}; travel-type-only mean: {{ formatPercent(data.modeling.group_generalization.summary.travel_type_only_accuracy_mean) }}.</p>
+              @for (fold of data.modeling.group_generalization.folds; track fold.held_out_group) {
+                <p>{{ fold.held_out_group }} held out: {{ formatPercent(fold.primary_accuracy) }} primary vs {{ formatPercent(fold.majority_accuracy) }} majority.</p>
+              }
+            }
+          </article>
         </div>
       </section>
 

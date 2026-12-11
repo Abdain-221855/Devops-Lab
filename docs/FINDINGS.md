@@ -67,6 +67,17 @@ The archive supplied the missing official split: `data/raw/test.csv` contains 25
 
 This is the first directly available official test comparison for the supplied split. It replaces the former limitation that no test CSV was available. The original-variable logistic remains the primary baseline; the PCA and TOTAL sensitivity models are explicitly separate comparisons.
 
+## Original contribution: unseen travel-purpose generalization
+
+This project additionally asked whether the model can generalize to a completely unseen travel-purpose group (`Business travel` or `Personal Travel`). The model was retrained twice, each time excluding one group entirely and testing on that held-out group. It was compared with (1) always predicting the training partition's most common class and (2) logistic regression using only `Type of Travel`.
+
+| Held-out group | Test rows | Majority accuracy | Travel-type-only accuracy | Primary model accuracy | Primary model F1 |
+|---|---:|---:|---:|---:|---:|
+| Business travel | 71,655 | 41.74% | 41.74% | 56.44% | 44.93% |
+| Personal Travel | 32,249 | 10.17% | 10.17% | 49.38% | 21.25% |
+
+Across the two folds, the primary model averaged 52.91% accuracy and 33.09% F1, compared with 25.95% accuracy and 9.23% F1 for both simple baselines. The result is not strong enough to claim robust population-level generalization; the personal-travel fold remains poor. No external source search was completed, so this is not described as a first discovery.
+
 ## Interpretation limits
 
 The supplied file is only one 103,904-row split; it does not include the paper-context test CSV. A holdout or cross-validation score from this file must not be called a result on the original test set. Group differences and logistic coefficients describe associations and do not establish causality.

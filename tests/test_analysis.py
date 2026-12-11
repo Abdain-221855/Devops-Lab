@@ -61,6 +61,14 @@ class AnalysisInputTests(unittest.TestCase):
         encoded = (test_frame[TARGET] == "satisfied").astype(int)
         self.assertEqual(int(encoded.sum()), 11_403)
 
+    def test_group_generalization_contract(self) -> None:
+        from airline_satisfaction.analysis import _group_generalization_evaluation
+
+        result = _group_generalization_evaluation(self.frame)
+        self.assertEqual(len(result["folds"]), 2)
+        self.assertIn("primary_accuracy_mean", result["summary"])
+        self.assertIn("null_result", result)
+
 
 if __name__ == "__main__":
     unittest.main()

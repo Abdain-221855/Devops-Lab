@@ -26,7 +26,8 @@
 | Merge PR #2 into `main` | Pending | repo owner |
 | Green-check screenshots → `docs/evidence/` | Pending (after merge/PR checks) | repo owner |
 | AWS EC2 launch and live URL | Done (live) | done |
-| Screenshots (live URL, Security Group, Ansible output, green CI) → `docs/evidence/` | Pending | repo owner |
+| Green CI screenshots → `docs/evidence/` | Done (6 images, embedded in README) | done |
+| AWS screenshots (live URL, instance, Security Group) → `docs/evidence/` | Pending | repo owner |
 | Live-deployment details in the paper | Added (instance, region, endpoint, rules) | done |
 
 ## Verified locally

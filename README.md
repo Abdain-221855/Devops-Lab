@@ -110,7 +110,29 @@ Environment variables are documented in [`.env.example`](.env.example) (image ta
 
 GitHub CLI helpers for the pipeline live in [`scripts/gh/`](scripts/gh) (`setup.sh`, `deploy.sh`, `status.sh`). Path filters give strict failure isolation (a backend failure never touches the frontend check, and vice versa). `deploy` and `publish` jobs `need: e2e`, so any failed assertion blocks deployment. Deployment to EC2 runs only when the repository variable `EC2_DEPLOY_ENABLED=true` and secrets `EC2_HOST`, `EC2_USER`, `EC2_SSH_KEY` are set.
 
-**Evidence (green-check screenshots):** _add screenshots of the three green workflow runs to `docs/evidence/` and reference them here after pushing to `main`._
+**Evidence (green-check screenshots of GitHub Actions):**
+
+*Backend CI — independent PHP pipeline (`backend-ci.yml`)*
+
+![Backend CI green runs](docs/evidence/ci-backend.png)
+
+*Frontend CI — independent Angular pipeline (`frontend-ci.yml`)*
+
+![Frontend CI green runs](docs/evidence/ci-frontend.png)
+
+*Integration E2E — combined Docker Compose quality gate (`integration-e2e.yml`)*
+
+![Integration E2E green runs](docs/evidence/ci-integration-e2e.png)
+
+*Backend CD — build image, publish, restart containers (`backend-cd.yml`)*
+
+![Backend CD green run](docs/evidence/ci-backend-cd.png)
+
+*All workflows overview, and the GitHub Pages deploy*
+
+![All workflow runs](docs/evidence/ci-overview.png)
+
+![Pages deploy runs](docs/evidence/ci-pages-deploy.png)
 
 `deploy-pages.yml` additionally publishes the static research showcase (not the PHP/ML backend) to GitHub Pages: <https://abdain-221855.github.io/Devops-Lab/>.
 

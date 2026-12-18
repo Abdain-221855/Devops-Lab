@@ -222,7 +222,8 @@ GitHub CLI helpers for the pipeline live in [`scripts/gh/`](scripts/gh) (`setup.
 ### Evidence: branching, containers and the E2E log
 
 - **Branches:** `main` (production), `develop` (integration), `feature/php-backend` (feature work); the two independent CI workflows also run on `develop` and `feature/**` pushes. See <https://github.com/Abdain-221855/Devops-Lab/branches>.
-- **`docker compose ps` on the EC2 server** (both containers healthy, ports, image tags `v1.0.0`, bridge network `airline-net`): [`docs/evidence/docker_compose_ps.txt`](docs/evidence/docker_compose_ps.txt)
+- **Automatic restart log (Watchtower on EC2):** after a push merged to `main`, CD published a new backend image and Watchtower found it, stopped and recreated `airline-php` with no failures and no manual step: [`docs/evidence/auto_restart_watchtower_log.txt`](docs/evidence/auto_restart_watchtower_log.txt)
+- **`docker compose ps` on the EC2 server, initial from-source deployment** (both containers healthy, ports, image tags `v1.0.0`, bridge network `airline-net`): [`docs/evidence/docker_compose_ps.txt`](docs/evidence/docker_compose_ps.txt)
 
   ```text
   NAME               IMAGE                     SERVICE       STATUS                   PORTS
@@ -238,7 +239,7 @@ GitHub CLI helpers for the pipeline live in [`scripts/gh/`](scripts/gh) (`setup.
 
 - **Live URL:** <http://54.153.251.175/> · PHP health: <http://54.153.251.175/api/health>
 - **Instance:** `i-095ebbaee9a03ebb8`, Ubuntu 24.04 LTS, `t3.small`, 20 GB gp3, region `ap-southeast-2` (Sydney), 3/3 status checks passed.
-- **How it was deployed:** [`aws/provision_ec2.sh`](aws/provision_ec2.sh) (run in AWS CloudShell) created the key pair, the Security Group and the instance; the instance's user-data script [`aws/ec2_bootstrap.sh`](aws/ec2_bootstrap.sh) installed Docker, the Compose plugin and Ansible, cloned this repository and ran `docker compose up -d --build`. [`aws/deploy.sh`](aws/deploy.sh) redeploys by hand.
+- **How it was deployed:** [`aws/provision_ec2.sh`](aws/provision_ec2.sh) (run in AWS CloudShell) created the key pair, the Security Group and the instance; the instance's user-data script [`aws/ec2_bootstrap.sh`](aws/ec2_bootstrap.sh) installed Docker, the Compose plugin and Ansible, cloned this repository and ran `docker compose up -d --build`. [`aws/deploy.sh`](aws/deploy.sh) redeploys by hand. **After the first boot the server was switched to [`compose.prod.yaml`](compose.prod.yaml): it now runs the images published to GHCR by `backend-cd.yml` and a Watchtower container replaces a container automatically whenever a new image is published (push → tests → image → live restart).**
 - **Security Group `airline-sg` inbound rules:** TCP **22** (SSH, one administrator `/32` only), TCP **80** (HTTP) and TCP **443** (HTTPS) from anywhere — nothing else. Port 8000 and the optional ML port are closed; the browser reaches the API through Nginx on port 80.
 - **Remote management:** an IAM role `airline-ssm-role` (AWS-managed policy `AmazonSSMManagedInstanceCore`) is attached so commands such as the Ansible run can be sent through AWS Systems Manager.
 
@@ -309,5 +310,5 @@ compose.yaml  compose.prod.yaml  .env.example  README.md
 
 - The live site uses plain HTTP and a non-reserved public IP; a domain, TLS and an Elastic IP would be the next production steps.
 - SQLite is used for users, sessions and submissions (fine for this demo, not for several backend instances).
-- The first green **Backend CD** run published the container image; restarting containers automatically on each new image needs Watchtower, a self-hosted runner or SSH secrets configured (see [`docs/BACKEND_CD.md`](docs/BACKEND_CD.md)); the live EC2 stack currently runs the image built from source at first boot.
+- Automatic restart on the live server is done with **Watchtower** (it polls the registry every 30 s). The `restart-self-hosted` and `restart-ssh` jobs in `backend-cd.yml` are alternatives and stay skipped unless `DEPLOY_MODE` is set (see [`docs/BACKEND_CD.md`](docs/BACKEND_CD.md)).
 - Review licensing and privacy before publishing derived data.

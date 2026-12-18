@@ -129,6 +129,8 @@ ansible-playbook install_monitoring.yml     # run 1: changed=3  (installs where 
 ansible-playbook install_monitoring.yml     # run 2: changed=0  (idempotent)
 ```
 
+**Ansible execution log (real run on the EC2 instance):** [`docs/evidence/ansible_run_output.txt`](docs/evidence/ansible_run_output.txt) — run 1: `changed=1` per container (packages installed); run 2: `changed=0` (idempotent). Containers targeted: `airline-php` (Debian) and `airline-frontend` (Alpine).
+
 **Proof-of-work screenshots** (EC2 instance, Security Group rules, live URL, Ansible terminal output) → `docs/evidence/`.
 
 - **Live public URL (AWS EC2):** <http://54.153.251.175/> — PHP backend health: <http://54.153.251.175/api/health>

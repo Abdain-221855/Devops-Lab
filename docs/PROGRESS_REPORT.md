@@ -14,7 +14,7 @@
 - [x] **Module 1 — Git, dataset & separate CI:** monorepo layout (`backend-php/`, `ml-service/`, `frontend/`, `dataset/`, `ansible/`, `paper/`); `backend-ci.yml` and `frontend-ci.yml` are path-filtered and independent. Dataset (`train.csv`, `test.csv`) committed under `dataset/`.
 - [x] **Module 2 — Docker & Compose:** per-service Dockerfiles and `.dockerignore`, semantic image tags via `IMAGE_TAG`, `.env.example`, single-command `compose.yaml` with a bridge network and health checks.
 - [x] **Module 3 — Integration & E2E:** PHP REST API (auth, catalog, submissions, prediction proxy), CORS allow-list, Angular UI wired to it, and `integration-e2e.yml` gating publish/deploy.
-- [x] **Module 4 — AWS EC2:** deployed in `ap-southeast-2` (instance `i-095ebbaee9a03ebb8`, t3.small, Ubuntu 24.04). UI at http://54.153.251.175/ and PHP API health at http://54.153.251.175/api/health were both confirmed loading by the owner. Remaining: store the screenshots in `docs/evidence/`.
+- [x] **Module 4 — AWS EC2:** deployed in `ap-southeast-2` (instance `i-095ebbaee9a03ebb8`, t3.small, Ubuntu 24.04). UI at http://54.153.251.175/ and PHP API health at http://54.153.251.175/api/health were both confirmed loading by the owner. Ansible playbook executed on the instance (run 1 changed=1 per container, run 2 changed=0): see `docs/evidence/ansible_run_output.txt`. Remaining: store the screenshots in `docs/evidence/`.
 - [x] **Module 5 — Ansible & paper:** idempotent `ansible/install_monitoring.yml`; IEEEtran manuscript and compiled PDF in `paper/`. The AWS metrics table in the paper has marked placeholders to fill after deployment.
 
 ## Remaining work (estimate)
@@ -36,7 +36,7 @@
 - Angular: ESLint 0 errors, 4 Karma tests pass, production build succeeds.
 - E2E script: 27/27 assertions (API-only, no frontend) pass against the PHP API alone (native model engine; no Python service).
 - Verified in GitHub Actions on PR #2: Backend CI, Frontend CI and Integration E2E (Compose build + 29 assertions) all pass.
-- Not yet verified: the Ansible playbook was only syntax-checked; it has not run against live containers.
+- Ansible playbook verified on the live EC2 containers (idempotent second run).
 
 ## Earlier research phases (complete)
 

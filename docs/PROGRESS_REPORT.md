@@ -9,6 +9,8 @@
 - [x] `backend-cd.yml`: tests → image → GHCR → container restart (Watchtower / self-hosted / SSH). See [BACKEND_CD.md](./BACKEND_CD.md).
 - [x] GitHub CLI automation: `scripts/gh/{setup,deploy,status}.sh`.
 
+- [x] Live EC2 server switched to registry images with Watchtower: a new image published by Backend CD is picked up and the container recreated automatically (log in `docs/evidence/auto_restart_watchtower_log.txt`).
+
 ## Capstone modules
 
 - [x] **Module 1 — Git, dataset & separate CI:** monorepo layout (`backend-php/`, `ml-service/`, `frontend/`, `dataset/`, `ansible/`, `paper/`); `backend-ci.yml` and `frontend-ci.yml` are path-filtered and independent. Dataset (`train.csv`, `test.csv`) committed under `dataset/`.

@@ -1,13 +1,53 @@
+# Single command:  docker compose up -d --build
+# The PHP backend scores the research model natively (MODEL_ENGINE=php). The Python Flask service is optional:
+#   docker compose --profile python-ml up -d --build   (and set MODEL_ENGINE=http in .env)
 services:
-  backend:
-    build: ./backend
-    container_name: airline-backend
+  backend-php:
+    build: ./backend-php
+    image: airline/php-backend:${IMAGE_TAG:-latest}
+    container_name: airline-php
+    environment:
+      MODEL_ENGINE: ${MODEL_ENGINE:-php}
+      ML_SERVICE_URL: ${ML_SERVICE_URL:-http://ml-service:5000}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost}
     ports:
-      - "5000:5000"
+      - "${BACKEND_PORT:-8000}:80"
+    volumes:
+      - php-data:/var/lib/airline-api
+    networks: [airline-net]
+    restart: unless-stopped
+
   frontend:
-    build: ./web-showcase
+    build: ./frontend
+    image: airline/frontend:${IMAGE_TAG:-latest}
     container_name: airline-frontend
+    environment:
+      BACKEND_URL: ${BACKEND_URL:-http://backend-php}
     ports:
-      - "4200:80"
+      - "${FRONTEND_PORT:-80}:80"
     depends_on:
-      - backend
+      backend-php:
+        condition: service_healthy
+    networks: [airline-net]
+    restart: unless-stopped
+
+  ml-service:
+    profiles: ["python-ml"]
+    build: ./ml-service
+    image: airline/ml-service:${IMAGE_TAG:-latest}
+    container_name: airline-ml
+    environment:
+      MODEL_PATH: ${MODEL_PATH:-/app/model.joblib}
+      MODEL_METADATA_PATH: ${MODEL_METADATA_PATH:-/app/model_metadata.json}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost}
+    expose:
+      - "5000"
+    networks: [airline-net]
+    restart: unless-stopped
+
+networks:
+  airline-net:
+    driver: bridge
+
+volumes:
+  php-data:

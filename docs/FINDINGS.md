@@ -2,7 +2,7 @@
 
 ## Independently computed results
 
-All figures below were generated from `data/raw/train.csv` by `src/airline_satisfaction/analysis.py`. Model evaluation is from a stratified 20% holdout sampled from that file (20,781 records; seed 42), not the absent official test CSV.
+All figures below were generated from `dataset/train.csv` by `src/airline_satisfaction/analysis.py`. Model evaluation is from a stratified 20% holdout sampled from that file (20,781 records; seed 42), not the absent official test CSV.
 
 ### Data profile
 
@@ -57,7 +57,7 @@ The paper's classification tables total 129,880 cases, which matches the combine
 
 ## Official test-set results
 
-The archive supplied the missing official split: `data/raw/test.csv` contains 25,976 records (14,573 neutral-or-dissatisfied and 11,403 satisfied). All models below were refit on the full 103,904-row training CSV and evaluated once on this test CSV.
+The archive supplied the missing official split: `dataset/test.csv` contains 25,976 records (14,573 neutral-or-dissatisfied and 11,403 satisfied). All models below were refit on the full 103,904-row training CSV and evaluated once on this test CSV.
 
 | Model | Test accuracy | Macro precision | Macro recall | Macro F1 | ROC-AUC | Satisfied precision / recall / F1 | Confusion matrix |
 |---|---:|---:|---:|---:|---:|---:|---|

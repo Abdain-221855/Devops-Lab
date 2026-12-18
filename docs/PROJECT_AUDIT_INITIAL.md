@@ -2,7 +2,7 @@
 
 ## Confirmed inputs
 - Research PDF: `docs/Factors_Affect_Airline_Customers_Satisfaction_Data_Mining.pdf`
-- Training CSV: `data/raw/train.csv`
+- Training CSV: `dataset/train.csv`
 - CSV dimensions: 103,904 rows × 25 columns.
 - Target labels: `neutral or dissatisfied` (58,879 rows) and `satisfied` (45,025 rows).
 - `Arrival Delay in Minutes` includes missing values.

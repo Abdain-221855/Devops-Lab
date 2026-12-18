@@ -1,0 +1,90 @@
+name: Backend CI (PHP)
+
+# Pipeline 1 - runs ONLY for backend changes; independent of the frontend pipeline.
+on:
+  push:
+    branches: [main, develop, "feature/**"]
+    paths:
+      - "backend-php/**"
+      - ".github/workflows/backend-ci.yml"
+  pull_request:
+    paths:
+      - "backend-php/**"
+      - ".github/workflows/backend-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  php:
+    name: PHP lint, PHPStan, PHPUnit
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend-php
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: pdo_sqlite, curl, mbstring
+          coverage: none
+          tools: composer:v2
+
+      - name: Install dependencies (composer install)
+        run: composer install --no-interaction --prefer-dist --no-progress
+
+      - name: Syntax check (php -l)
+        run: composer lint
+
+      - name: Static analysis (PHPStan)
+        run: composer stan
+
+      - name: PHPUnit
+        run: vendor/bin/phpunit --log-junit build/junit.xml
+
+      - name: Build production artifact
+        run: |
+          composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
+          mkdir -p ../artifacts
+          tar -czf ../artifacts/backend-php-${GITHUB_SHA::8}.tar.gz --exclude=tests --exclude=build --exclude=.phpunit.cache .
+
+      - name: Archive build artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-php-build
+          path: |
+            artifacts/*.tar.gz
+            backend-php/build/junit.xml
+          if-no-files-found: warn
+
+  docker-image:
+    name: Build backend image and smoke-test the container
+    needs: php
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build backend-php image
+        run: docker build -t airline-backend-php:ci backend-php
+
+      - name: Start container
+        run: docker run -d --name backend -p 8080:80 -e MODEL_ENGINE=php -e CORS_ALLOWED_ORIGINS=http://localhost:4200 airline-backend-php:ci
+
+      - name: Wait for health and run API smoke test
+        run: |
+          for i in $(seq 1 30); do curl -fs http://localhost:8080/api/health && break; sleep 2; done
+          curl -fs http://localhost:8080/api/health | grep -q '"engine":"php-native"'
+          curl -fs "http://localhost:8080/api/catalog?per_page=3" | grep -q '"total":60'
+          curl -fs -X POST http://localhost:8080/api/predict -H 'Content-Type: application/json' \
+            -d '{"Gender":"Female","Customer Type":"Loyal Customer","Type of Travel":"Business travel","Class":"Business","Age":35,"Flight Distance":1200,"Departure Delay in Minutes":0,"Arrival Delay in Minutes":0,"Inflight wifi service":4,"Departure/Arrival time convenient":4,"Ease of Online booking":4,"Gate location":4,"Food and drink":4,"Online boarding":4,"Seat comfort":4,"Inflight entertainment":4,"On-board service":4,"Leg room service":4,"Baggage handling":4,"Checkin service":4,"Inflight service":4,"Cleanliness":4}' | grep -q '"prediction"'
+
+      - name: Container logs on failure
+        if: failure()
+        run: docker logs backend

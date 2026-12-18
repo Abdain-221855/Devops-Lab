@@ -1,30 +1,42 @@
 # Project progress report
 
-**Updated:** 2026-10-23
-**Overall status:** Planned implementation phases are complete for the files currently available. The Angular showcase is live; remaining items depend on optional inputs or further research replication.
+**Updated:** 2026-12-18
 
-## Live deployment
+## Backend sprint (teacher demo)
 
-- **Website:** [https://abdain-221855.github.io/Devops-Lab/](https://abdain-221855.github.io/Devops-Lab/)
-- **Repository:** [Abdain-221855/Devops-Lab](https://github.com/Abdain-221855/Devops-Lab)
-- **Latest verified Pages run:** [Workflow run #4 — build and deploy succeeded](https://github.com/Abdain-221855/Devops-Lab/actions/runs/39912297817)
+- [x] Backend fully in PHP, including model scoring (`LogisticModel`; parity with scikit-learn verified to 2e-16 on 2,000 rows).
+- [x] `backend-ci.yml` builds the Docker image and smoke-tests the running container on every backend push.
+- [x] `backend-cd.yml`: tests → image → GHCR → container restart (Watchtower / self-hosted / SSH). See [BACKEND_CD.md](./BACKEND_CD.md).
+- [x] GitHub CLI automation: `scripts/gh/{setup,deploy,status}.sh`.
 
-The production workflow successfully installed dependencies, built the Angular app, uploaded the Pages artifact, and deployed it. The live page was opened and rendered. A browser check confirmed the Models in-page navigation works and the 390px mobile viewport does not have horizontal overflow. This was a focused responsive/navigation check, not a complete cross-browser accessibility audit.
+## Capstone modules
 
-## Plan checklist
+- [x] **Module 1 — Git, dataset & separate CI:** monorepo layout (`backend-php/`, `ml-service/`, `frontend/`, `dataset/`, `ansible/`, `paper/`); `backend-ci.yml` and `frontend-ci.yml` are path-filtered and independent. Dataset (`train.csv`, `test.csv`) committed under `dataset/`.
+- [x] **Module 2 — Docker & Compose:** per-service Dockerfiles and `.dockerignore`, semantic image tags via `IMAGE_TAG`, `.env.example`, single-command `compose.yaml` with a bridge network and health checks.
+- [x] **Module 3 — Integration & E2E:** PHP REST API (auth, catalog, submissions, prediction proxy), CORS allow-list, Angular UI wired to it, and `integration-e2e.yml` gating publish/deploy.
+- [ ] **Module 4 — AWS EC2 (deferred by owner):** scripts are ready (`aws/`); the instance must be launched with the owner's AWS account, then the live URL and Security Group screenshots recorded.
+- [x] **Module 5 — Ansible & paper:** idempotent `ansible/install_monitoring.yml`; IEEEtran manuscript and compiled PDF in `paper/`. The AWS metrics table in the paper has marked placeholders to fill after deployment.
 
-- [x] **Phase A — Audit:** inspected the repository, paper, CSV schema and quality, notebook availability, and frontend availability; recorded evidence in [PROJECT_AUDIT.md](./PROJECT_AUDIT.md).
-- [x] **Phase B — Exploratory analysis:** generated reproducible aggregate EDA figures, tables, cross-tabs, and group comparisons from the supplied training CSV.
-- [x] **Phase C — Modeling:** evaluated leakage-safe logistic regression and PCA pipelines, plus a separately labeled paper-table `TOTAL` sensitivity model, using a stratified holdout and cross-validation.
-- [x] **Phase D — Research documentation:** documented methods, computed results, paper-reported results, data dictionary, and limitations.
-- [x] **Phase E — Static showcase:** implemented the Angular showcase, supplied it aggregate data and charts, and deployed it to GitHub Pages.
-- [x] **Phase F — Verification:** Python compilation and all 4 unit tests passed; the workflow and notebook executed; generated website JSON matches the analysis output; the GitHub Actions production build and deployment passed; live page, navigation, and a mobile viewport were checked.
+## Remaining work (estimate)
 
-## Remaining work and dependencies
+| Item | Status | Owner |
+|---|---|---|
+| Research manuscript (`paper/`) | Complete: 4-page IEEEtran PDF + LaTeX source + bibliography | done |
+| Three CI/CD workflows | Green on PR #2 | done |
+| Merge PR #2 into `main` | Pending | repo owner |
+| Green-check screenshots → `docs/evidence/` | Pending (after merge/PR checks) | repo owner |
+| AWS EC2 launch, live URL, Security Group + Ansible output screenshots | Deferred | repo owner (needs AWS account) |
+| Add live-deployment metrics to the paper | After EC2 | follow-up |
 
-- [ ] **Official test-set evaluation (requires the actual `data/raw/test.csv`).** The available CSV is only the 103,904-row training split. Current model scores use a stratified holdout from that file and are not official test-set metrics. Do not use a printed notebook preview as a substitute.
-- [ ] **Original-notebook comparison (requires the original `.ipynb`).** The original notebook was not supplied; `notebooks/reproduction_analysis.ipynb` is a new, reproducible workflow, not a reconstruction of the absent notebook.
-- [ ] **Exact factor-analysis reproduction (requires methodological clarification and a convergent, paper-compatible fit).** The tested ten-factor `FactorAnalysis` estimator did not converge on the training partition, so no common-factor predictive score is reported. The PCA result is a separate dimensionality-reduction comparison, not a replacement claim.
-- [ ] **Optional broader browser/accessibility testing.** The live page and a mobile viewport/navigation path were smoke-tested; additional browsers, device sizes, keyboard-only flows, and assistive-technology testing remain useful before treating the site as comprehensively accessibility-verified.
+## Verified locally
 
-No additional project phase is blocked for the currently supplied inputs. The first two items can only be completed if the missing source files become available; the remaining items are optional follow-up validation/research.
+- Python tests: 10 pass (including official `test.csv` evaluation).
+- PHPUnit: 13 tests / 106 assertions pass (incl. scikit-learn parity); PHPStan level 6 clean; `php -l` clean.
+- Angular: ESLint 0 errors, 4 Karma tests pass, production build succeeds.
+- E2E script: 27/27 assertions (API-only, no frontend) pass against the PHP API alone (native model engine; no Python service).
+- Verified in GitHub Actions on PR #2: Backend CI, Frontend CI and Integration E2E (Compose build + 29 assertions) all pass.
+- Not yet verified: the Ansible playbook was only syntax-checked; it has not run against live containers.
+
+## Earlier research phases (complete)
+
+Audit, EDA, modeling, documentation, static showcase, official test-set evaluation, unseen-travel-group contribution, live prediction UI. See [FINDINGS.md](./FINDINGS.md).

@@ -2,9 +2,9 @@
 
 ## Data and target
 
-The workflow reads `data/raw/train.csv` and does not alter the source file. The blank first CSV header is read by pandas as `Unnamed: 0`; both that row index and passenger `id` are excluded from predictors. `satisfaction` is encoded explicitly as `1 = satisfied` (positive class) and `0 = neutral or dissatisfied`.
+The workflow reads `dataset/train.csv` and does not alter the source file. The blank first CSV header is read by pandas as `Unnamed: 0`; both that row index and passenger `id` are excluded from predictors. `satisfaction` is encoded explicitly as `1 = satisfied` (positive class) and `0 = neutral or dissatisfied`.
 
-The archive supplies 103,904 training records and 25,976 test records. The official `test.csv` is absent, so every reported predictive metric uses a reproducible 20% stratified holdout sampled from this supplied training file (`random_state=42`). It is not the original test set and is not a replication of the paper's evaluation split.
+The archive supplies 103,904 training records and 25,976 test records. Two evaluation protocols are used and always labelled separately: (1) a reproducible 20% stratified holdout sampled from `dataset/train.csv` (`random_state=42`), used for model comparison and cross-validation; and (2) the official `dataset/test.csv`, scored once after refitting on all training rows (see FINDINGS). Neither is claimed to replicate the baseline paper's own evaluation split.
 
 ## Preprocessing and feature treatment
 

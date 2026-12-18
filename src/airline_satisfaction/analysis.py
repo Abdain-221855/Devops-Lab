@@ -593,7 +593,7 @@ def _official_test_evaluation(frame: pd.DataFrame, test_frame: pd.DataFrame) -> 
     return {
         "available": True,
         "rows": int(len(test_frame)),
-        "source_file": "data/raw/test.csv",
+        "source_file": "dataset/test.csv",
         "positive_label": POSITIVE_LABEL,
         "class_counts": y_test.value_counts().sort_index().to_dict(),
         "models": results,
@@ -732,7 +732,7 @@ def run(input_path: Path, output_root: Path, test_path: Path | None = None) -> d
         test_evaluation = _official_test_evaluation(frame, test_frame)
         _save_json(tables_dir / "official_test_evaluation.json", test_evaluation)
         if test_evaluation["available"]:
-            site_assets = ROOT / "web-showcase" / "src" / "assets"
+            site_assets = ROOT / "frontend" / "src" / "assets"
             site_figures = site_assets / "figures"
             if site_figures.exists():
                 for image in figures_dir.glob("*.png"):
@@ -746,9 +746,9 @@ def run(input_path: Path, output_root: Path, test_path: Path | None = None) -> d
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--input", type=Path, default=ROOT / "data" / "raw" / "train.csv")
+    parser.add_argument("--input", type=Path, default=ROOT / "dataset" / "train.csv")
     parser.add_argument("--output", type=Path, default=ROOT / "reports")
-    parser.add_argument("--test", type=Path, default=ROOT / "data" / "raw" / "test.csv")
+    parser.add_argument("--test", type=Path, default=ROOT / "dataset" / "test.csv")
     args = parser.parse_args()
     results = run(args.input, args.output, args.test)
     print(

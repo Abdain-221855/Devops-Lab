@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = json.loads((ROOT / "web-showcase" / "src" / "assets" / "data" / "analysis.json").read_text(encoding="utf-8"))
+DATA = json.loads((ROOT / "frontend" / "src" / "assets" / "data" / "analysis.json").read_text(encoding="utf-8"))
 OUT = ROOT / "docs" / "RESEARCH_PAPER.html"
 
 profile = DATA["profile"]
@@ -56,8 +56,8 @@ meta {{ display:block }} .title {{ text-align:center; margin:12mm 0 10mm }} .tit
 
 <h2>5. Results</h2><table><thead><tr><th>Model</th><th>Holdout accuracy</th><th>Macro precision</th><th>Macro recall</th><th>ROC-AUC</th><th>3-fold CV accuracy</th></tr></thead><tbody>{rows}</tbody></table>
 <h3>Official supplied test set</h3><table><thead><tr><th>Model</th><th>Test accuracy</th><th>ROC-AUC</th><th>Satisfied F1</th></tr></thead><tbody>{official_rows}</tbody></table>
-<div class="figure"><img src="../web-showcase/src/assets/figures/confusion_matrices.png"><div class="caption"><strong>Figure 1.</strong> Holdout confusion matrices. Generated from the saved model run.</div></div>
-<div class="figure"><img src="../web-showcase/src/assets/figures/roc_curves.png"><div class="caption"><strong>Figure 2.</strong> Holdout ROC curves. Generated from the saved model run.</div></div>
+<div class="figure"><img src="../frontend/src/assets/figures/confusion_matrices.png"><div class="caption"><strong>Figure 1.</strong> Holdout confusion matrices. Generated from the saved model run.</div></div>
+<div class="figure"><img src="../frontend/src/assets/figures/roc_curves.png"><div class="caption"><strong>Figure 2.</strong> Holdout ROC curves. Generated from the saved model run.</div></div>
 <p>On 14 rating items, computed overall KMO was {factor['overall_kmo']:.4f}; Bartlett sphericity p was less than 0.001. Ten rating-item PCA components explained {factor['pca_cumulative_variance_first_10']:.2%}. The paper's reported KMO and factor procedure differ, and a 10-factor scikit-learn fit did not converge, so no factor-model score is reported.</p>
 
 <h2>6. Discussion</h2><p>The baseline and sensitivity logistic models are close to the paper's reported original-variable accuracy. This numeric similarity is not proof of exact replication: the supplied file is only a 103,904-row training split, the paper's split and preprocessing are not fully established, and the factor methods differ. Service ratings and travel purpose show strong associations, but these findings are not causal.</p>
@@ -68,7 +68,7 @@ meta {{ display:block }} .title {{ text-align:center; margin:12mm 0 10mm }} .tit
 <h2>8. Reproducibility</h2><pre><code>python -m pip install -r requirements.txt
 python src/airline_satisfaction/analysis.py
 python -m unittest discover -s tests -v
-cd web-showcase
+cd frontend
 npm install
 npm run build
 cd ..

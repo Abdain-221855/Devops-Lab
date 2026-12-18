@@ -2,7 +2,8 @@
   <h2>Live platform: PHP API + research model</h2>
   <p>
     This panel talks to the PHP backend (accounts, record catalog, stored submissions). Submitting a record makes
-    the PHP service call the Python research model over the internal Docker network.
+    the PHP service score it with the trained research model, which runs natively inside the PHP backend, and saves
+    the result to your account.
   </p>
 
   <div class="platform-grid">

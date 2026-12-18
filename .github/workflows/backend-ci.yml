@@ -62,3 +62,29 @@ jobs:
             artifacts/*.tar.gz
             backend-php/build/junit.xml
           if-no-files-found: warn
+
+  docker-image:
+    name: Build backend image and smoke-test the container
+    needs: php
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build backend-php image
+        run: docker build -t airline-backend-php:ci backend-php
+
+      - name: Start container
+        run: docker run -d --name backend -p 8080:80 -e MODEL_ENGINE=php -e CORS_ALLOWED_ORIGINS=http://localhost:4200 airline-backend-php:ci
+
+      - name: Wait for health and run API smoke test
+        run: |
+          for i in $(seq 1 30); do curl -fs http://localhost:8080/api/health && break; sleep 2; done
+          curl -fs http://localhost:8080/api/health | grep -q '"engine":"php-native"'
+          curl -fs "http://localhost:8080/api/catalog?per_page=3" | grep -q '"total":60'
+          curl -fs -X POST http://localhost:8080/api/predict -H 'Content-Type: application/json' \
+            -d '{"Gender":"Female","Customer Type":"Loyal Customer","Type of Travel":"Business travel","Class":"Business","Age":35,"Flight Distance":1200,"Departure Delay in Minutes":0,"Arrival Delay in Minutes":0,"Inflight wifi service":4,"Departure/Arrival time convenient":4,"Ease of Online booking":4,"Gate location":4,"Food and drink":4,"Online boarding":4,"Seat comfort":4,"Inflight entertainment":4,"On-board service":4,"Leg room service":4,"Baggage handling":4,"Checkin service":4,"Inflight service":4,"Cleanliness":4}' | grep -q '"prediction"'
+
+      - name: Container logs on failure
+        if: failure()
+        run: docker logs backend

@@ -30,16 +30,17 @@ Repository: <https://github.com/Abdain-221855/Devops-Lab> (monorepo, path-filter
 
 ```
 Browser ──► frontend (Angular + Nginx, :80) ──/api──► backend-php (PHP 8.3 + Apache, :8000)
-                                                         │  SQLite (users, sessions, submissions)
-                                                         └──HTTP──► ml-service (Flask + scikit-learn, internal :5000)
-                       all three services on one Docker bridge network: airline-net
+                                                         │  SQLite (users, sessions, catalog, submissions)
+                                                         ├─ native PHP model engine (model.json, default)
+                                                         └─ optional: HTTP ──► ml-service (Flask, --profile python-ml)
+                       services share one Docker bridge network: airline-net
 ```
 
 | Tier | Directory | Responsibility |
 |---|---|---|
 | Frontend | [`frontend/`](frontend) | Angular UI: research showcase, register/login, catalog, run model, saved submissions. Nginx proxies `/api` to PHP. |
-| PHP backend | [`backend-php/`](backend-php) | REST API (`/api/auth/*`, `/api/catalog` (list, details, create/update/delete own records), `/api/predict`, `/api/submissions`, `/api/health`), bearer-token sessions, CORS allow-list, orchestrates the ML service. Composer, PHPUnit, PHPStan. |
-| ML service | [`ml-service/`](ml-service) | Flask inference microservice serving the trained logistic-regression pipeline (`model.joblib`). Not exposed publicly. |
+| PHP backend | [`backend-php/`](backend-php) | **Entire backend in PHP, including model scoring** (`LogisticModel`, parity-tested against scikit-learn). REST API (`/api/auth/*`, `/api/catalog` (list, details, create/update/delete own records), `/api/predict`, `/api/submissions`, `/api/health`), bearer-token sessions, CORS allow-list, optional Python-service orchestration. Composer, PHPUnit, PHPStan. |
+| ML service (optional) | [`ml-service/`](ml-service) | Training/export tooling and an optional Flask inference service (`MODEL_ENGINE=http`). |
 | Research code | [`src/`](src), [`notebooks/`](notebooks), [`tests/`](tests) | Reproducible analysis workflow and Python tests. |
 
 ## 3. Local & Docker Compose guide
@@ -48,7 +49,7 @@ Browser ──► frontend (Angular + Nginx, :80) ──/api──► backend-ph
 
 ```bash
 cp .env.example .env          # review values; no secrets are committed
-docker compose up -d --build  # builds & starts ml-service, backend-php, frontend
+docker compose up -d --build  # builds & starts backend-php (pure PHP) and frontend
 docker compose ps
 open http://localhost/        # UI;  API: http://localhost/api/health
 ```
@@ -56,14 +57,14 @@ open http://localhost/        # UI;  API: http://localhost/api/health
 **Run each tier locally without Docker**
 
 ```bash
-# ML service
+# (optional) Python ML service
 python -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt -r ml-service/requirements.txt
 PORT=5000 python ml-service/app.py
 
-# PHP API (needs PHP 8.2+ and Composer)
+# PHP API (needs PHP 8.2+ and Composer); native model engine, no Python needed
 cd backend-php && composer install
-ML_SERVICE_URL=http://127.0.0.1:5000 CORS_ALLOWED_ORIGINS=http://localhost:4200 php -S 127.0.0.1:8000 -t public public/index.php
+CORS_ALLOWED_ORIGINS=http://localhost:4200 php -S 127.0.0.1:8000 -t public public/index.php
 
 # Angular UI (dev server on :4200; point /api at PHP via a proxy or use Docker Compose)
 cd frontend && npm ci && npm start
@@ -73,7 +74,7 @@ cd frontend && npm ci && npm start
 
 ```bash
 python -m unittest discover -s tests -v          # Python research + ML service (10)
-cd backend-php && composer lint && composer stan && vendor/bin/phpunit   # PHP (9 tests)
+cd backend-php && composer lint && composer stan && vendor/bin/phpunit   # PHP (13 tests)
 cd frontend && npm run lint && npm test && npm run build                 # Angular (4 tests)
 bash tests/e2e/run_e2e.sh http://localhost       # full-stack E2E (29 assertions)
 ```
@@ -84,11 +85,12 @@ Environment variables are documented in [`.env.example`](.env.example) (image ta
 
 | Workflow | Trigger | What it does |
 |---|---|---|
-| [`backend-ci.yml`](.github/workflows/backend-ci.yml) | only `backend-php/**` changes | `composer install`, `php -l`, PHPStan, PHPUnit, archives build artifact |
+| [`backend-ci.yml`](.github/workflows/backend-ci.yml) | only `backend-php/**` changes | `composer install`, `php -l`, PHPStan, PHPUnit, archives artifact, **builds the Docker image and smoke-tests the running container** |
 | [`frontend-ci.yml`](.github/workflows/frontend-ci.yml) | only `frontend/**` changes | `npm ci`, ESLint, type check, Karma unit tests, production build |
+| [`backend-cd.yml`](.github/workflows/backend-cd.yml) | push to `main` touching `backend-php/**` | tests → build Docker image → publish to GHCR (`:latest`, `:v1.0.0`, `:sha-…`) → containers restart with the new image (Watchtower / self-hosted runner / SSH). See [`docs/BACKEND_CD.md`](docs/BACKEND_CD.md) |
 | [`integration-e2e.yml`](.github/workflows/integration-e2e.yml) | push/PR to `main` | Python tests → `docker compose up -d --build` → 29 E2E assertions → **only then** publish images and deploy to EC2 |
 
-Path filters give strict failure isolation (a backend failure never touches the frontend check, and vice versa). `deploy` and `publish` jobs `need: e2e`, so any failed assertion blocks deployment. Deployment to EC2 runs only when the repository variable `EC2_DEPLOY_ENABLED=true` and secrets `EC2_HOST`, `EC2_USER`, `EC2_SSH_KEY` are set.
+GitHub CLI helpers for the pipeline live in [`scripts/gh/`](scripts/gh) (`setup.sh`, `deploy.sh`, `status.sh`). Path filters give strict failure isolation (a backend failure never touches the frontend check, and vice versa). `deploy` and `publish` jobs `need: e2e`, so any failed assertion blocks deployment. Deployment to EC2 runs only when the repository variable `EC2_DEPLOY_ENABLED=true` and secrets `EC2_HOST`, `EC2_USER`, `EC2_SSH_KEY` are set.
 
 **Evidence (green-check screenshots):** _add screenshots of the three green workflow runs to `docs/evidence/` and reference them here after pushing to `main`._
 

@@ -81,10 +81,10 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Build and push ml-service, backend-php, frontend
+      - name: Build and push ml-service and frontend
         run: |
           OWNER=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
-          for svc in ml-service backend-php frontend; do
+          for svc in ml-service frontend; do   # backend-php image is published by backend-cd.yml
             docker buildx build "./$svc" --push \
               -t "ghcr.io/$OWNER/airline-$svc:${IMAGE_TAG}" \
               -t "ghcr.io/$OWNER/airline-$svc:latest"

@@ -22,7 +22,7 @@ Department of Creative Technologies, BSSE Semester VII (Fall 2026)%
 \maketitle
 
 \begin{abstract}
-This paper replicates the airline-customer-satisfaction data-mining study of Wang~\cite{wang2023} on the public Kaggle airline passenger-satisfaction data~\cite{kaggleairline} (103{,}904 training and 25{,}976 test records) and delivers the resulting model as a containerized multi-service system. A leakage-safe logistic-regression pipeline reaches 87.19\% accuracy and 0.9256 ROC-AUC on the official test split, close to the 87.5\% reported by the baseline, while a 10-component PCA variant reaches 84.07\%. As a contribution, we evaluate generalization to a completely unseen travel-purpose group; accuracy drops to 56.44\% (business held out) and 49.38\% (personal held out), showing that strong i.i.d.\ accuracy does not imply transfer. The model is served by a Flask microservice behind a PHP REST API consumed by an Angular interface, packaged with Docker Compose, validated by three GitHub Actions pipelines (two independent, one combined end-to-end gate), and configured with Ansible. All code, data, and this manuscript are version-controlled for reproducibility.
+This paper replicates the airline-customer-satisfaction data-mining study of Wang~\cite{wang2023} on the public Kaggle airline passenger-satisfaction data~\cite{kaggleairline} (103{,}904 training and 25{,}976 test records) and delivers the resulting model as a containerized multi-service system. A leakage-safe logistic-regression pipeline reaches 87.19\% accuracy and 0.9256 ROC-AUC on the official test split, close to the 87.5\% reported by the baseline, while a 10-component PCA variant reaches 84.07\%. As a contribution, we evaluate generalization to a completely unseen travel-purpose group; accuracy drops to 56.44\% (business held out) and 49.38\% (personal held out), showing that strong i.i.d.\ accuracy does not imply transfer. The model is scored natively inside a PHP REST API (parity-tested against scikit-learn) and consumed by an Angular interface, packaged with Docker Compose, validated by three GitHub Actions pipelines (two independent, one combined end-to-end gate), and configured with Ansible. All code, data, and this manuscript are version-controlled for reproducibility.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -169,7 +169,7 @@ The two folds are very different. When business travel is held out, the model se
 
 \section{System Architecture, DevOps Pipeline \& Reproducibility}
 \subsection{Architecture}
-The system has three tiers (Fig.~\ref{fig:arch}). An Angular single-page application is served by Nginx, which reverse-proxies \texttt{/api} to a PHP~8.3 REST backend (Composer, PHPUnit, PHPStan). The PHP service implements registration/login with hashed passwords and expiring bearer sessions, a catalog of 60 sampled test-set passenger records, and persistent result submissions in SQLite. Prediction requests are forwarded over the Docker bridge network to the internal Flask/scikit-learn microservice, whose model path is supplied through environment variables. CORS is restricted to configured origins.
+The system has two required tiers and one optional service (Fig.~\ref{fig:arch}). An Angular single-page application is served by Nginx, which reverse-proxies \texttt{/api} to a PHP~8.3 REST backend (Composer, PHPUnit, PHPStan). The PHP service implements registration/login with hashed passwords and expiring bearer sessions, a catalog of 60 sampled test-set passenger records with owner-scoped create/update/delete, and persistent result submissions in SQLite. Prediction runs natively in PHP: the fitted scikit-learn pipeline (standardization means and scales, one-hot categories, coefficients, intercept) is exported to JSON by \texttt{ml-service/export\_php\_model.py} and evaluated by a \texttt{LogisticModel} class. A PHPUnit parity test reproduces 25 scikit-learn reference probabilities to $10^{-9}$, and a 2{,}000-record check agreed to $2.2\times10^{-16}$. The original Flask microservice remains available behind a Compose profile for comparison. CORS is restricted to configured origins.
 
 \begin{figure}[!t]
 \centering
@@ -178,7 +178,7 @@ The system has three tiers (Fig.~\ref{fig:arch}). An Angular single-page applica
 \node[box] (b) {Browser};
 \node[box, right=of b] (f) {Angular + Nginx\\(frontend)};
 \node[box, right=of f] (p) {PHP API\\(backend-php)};
-\node[box, right=of p] (m) {Flask + sklearn\\(ml-service)};
+\node[box, right=of p, dashed] (m) {Flask (optional)\\(ml-service)};
 \draw[->] (b) -- (f);
 \draw[->] (f) -- node[above,font=\scriptsize]{/api} (p);
 \draw[->] (p) -- node[above,font=\scriptsize]{HTTP} (m);
@@ -193,7 +193,7 @@ The system has three tiers (Fig.~\ref{fig:arch}). An Angular single-page applica
 Each tier has its own Dockerfile and \texttt{.dockerignore} (excluding \texttt{vendor/}, \texttt{node\_modules/}, caches, and secrets). Images carry semantic tags (\texttt{v1.0.0} and \texttt{latest}); runtime configuration comes from \texttt{.env}. A single command, \texttt{docker compose up -d --build}, builds and starts all services on a custom bridge network with health checks and ordered start-up~\cite{merkel2014docker}.
 
 \subsection{Decoupled and Combined CI/CD}
-Following DevOps practice~\cite{kim2016devops}, three GitHub Actions workflows enforce separation of concerns. \texttt{backend-ci.yml} runs only on \texttt{backend-php/**} changes: \texttt{composer install}, \texttt{php -l}, PHPStan (level~6), PHPUnit (9 tests, 42 assertions), and artifact archiving. \texttt{frontend-ci.yml} runs only on \texttt{frontend/**} changes: \texttt{npm ci}, ESLint, a TypeScript check, Karma unit tests (4), and the production build. Path filters give strict failure isolation. \texttt{integration-e2e.yml} runs the Python test suite (10 tests), launches every container with Docker Compose, and executes 29 curl-based end-to-end assertions covering registration, login, catalog listing, details and record management, research-model inference, result submission, and CORS. Image publication and the EC2 deployment job depend on this gate, so any failing assertion blocks deployment.
+Following DevOps practice~\cite{kim2016devops}, three required GitHub Actions pipelines (plus a backend delivery workflow) enforce separation of concerns. \texttt{backend-ci.yml} runs only on \texttt{backend-php/**} changes: \texttt{composer install}, \texttt{php -l}, PHPStan (level~6), PHPUnit (13 tests, 106 assertions), and artifact archiving. \texttt{frontend-ci.yml} runs only on \texttt{frontend/**} changes: \texttt{npm ci}, ESLint, a TypeScript check, Karma unit tests (4), and the production build. Path filters give strict failure isolation. \texttt{integration-e2e.yml} runs the Python test suite (10 tests), launches every container with Docker Compose, and executes 29 curl-based end-to-end assertions covering registration, login, catalog listing, details and record management, research-model inference, result submission, and CORS. Image publication and the EC2 deployment job depend on this gate, so any failing assertion blocks deployment.
 
 \subsection{Pipeline Evidence}
 The three pipelines were executed on the project's pull request. Table~\ref{tab:ci} summarizes what each gate checks and its outcome on the final commit. During development, the first combined run failed because the PHP image build tried to re-compile extensions that the official image already contains; the gate stopped publication, the Dockerfile was corrected, and the rerun passed, illustrating the intended blocking behaviour.
@@ -207,7 +207,7 @@ The three pipelines were executed on the project's pull request. Table~\ref{tab:
 \toprule
 Pipeline & Checks & Result \\
 \midrule
-Backend CI & composer install, php -l, PHPStan (level 6), PHPUnit (9 tests, 42 assertions) & pass \\
+Backend CI & composer install, php -l, PHPStan (level 6), PHPUnit (13 tests, 106 assertions) & pass \\
 Frontend CI & npm ci, ESLint, tsc, Karma (4 tests), production build & pass \\
 Integration E2E & Python tests (10), Compose build/start, 29 curl assertions & pass \\
 \bottomrule

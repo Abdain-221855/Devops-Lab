@@ -2,6 +2,13 @@
 
 **Updated:** 2026-12-18
 
+## Backend sprint (teacher demo)
+
+- [x] Backend fully in PHP, including model scoring (`LogisticModel`; parity with scikit-learn verified to 2e-16 on 2,000 rows).
+- [x] `backend-ci.yml` builds the Docker image and smoke-tests the running container on every backend push.
+- [x] `backend-cd.yml`: tests → image → GHCR → container restart (Watchtower / self-hosted / SSH). See [BACKEND_CD.md](./BACKEND_CD.md).
+- [x] GitHub CLI automation: `scripts/gh/{setup,deploy,status}.sh`.
+
 ## Capstone modules
 
 - [x] **Module 1 — Git, dataset & separate CI:** monorepo layout (`backend-php/`, `ml-service/`, `frontend/`, `dataset/`, `ansible/`, `paper/`); `backend-ci.yml` and `frontend-ci.yml` are path-filtered and independent. Dataset (`train.csv`, `test.csv`) committed under `dataset/`.
@@ -24,9 +31,9 @@
 ## Verified locally
 
 - Python tests: 10 pass (including official `test.csv` evaluation).
-- PHPUnit: 9 tests / 42 assertions pass; PHPStan level 6 clean; `php -l` clean.
+- PHPUnit: 13 tests / 106 assertions pass (incl. scikit-learn parity); PHPStan level 6 clean; `php -l` clean.
 - Angular: ESLint 0 errors, 4 Karma tests pass, production build succeeds.
-- E2E script: 27/27 assertions (API-only, no frontend) pass against the real PHP API + Flask service.
+- E2E script: 27/27 assertions (API-only, no frontend) pass against the PHP API alone (native model engine; no Python service).
 - Verified in GitHub Actions on PR #2: Backend CI, Frontend CI and Integration E2E (Compose build + 29 assertions) all pass.
 - Not yet verified: the Ansible playbook was only syntax-checked; it has not run against live containers.
 

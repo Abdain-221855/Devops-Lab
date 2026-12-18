@@ -57,7 +57,7 @@ final class App
         if ($m === 'GET' && $p === '/api/health') {
             $ml = $this->ml->isHealthy();
 
-            return Response::json(['status' => $ml ? 'ok' : 'degraded', 'php' => PHP_VERSION, 'ml_service' => $ml ? 'up' : 'down'], 200);
+            return Response::json(['status' => $ml ? 'ok' : 'degraded', 'php' => PHP_VERSION, 'ml_service' => $ml ? 'up' : 'down', 'engine' => $this->ml instanceof HttpMlClient ? 'python-http' : 'php-native'], 200);
         }
         if ($m === 'POST' && $p === '/api/auth/register') {
             return $this->register($r);

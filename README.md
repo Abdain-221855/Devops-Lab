@@ -128,4 +128,6 @@ src/ notebooks/ tests/ docs/            # research workflow, Python + E2E tests,
 compose.yaml  .env.example  README.md
 ```
 
+`docs/RESEARCH_PAPER.*` is the earlier working paper (written before the official test file was available); the submission manuscript is `paper/Journal_Manuscript.pdf`.
+
 More: [methodology](docs/METHODOLOGY.md) · [findings](docs/FINDINGS.md) · [audit](docs/PROJECT_AUDIT.md) · [progress report](docs/PROGRESS_REPORT.md). Review licensing and privacy before publishing derived data.

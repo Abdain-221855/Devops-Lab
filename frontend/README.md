@@ -1,6 +1,6 @@
 # Angular research showcase
 
-This is a static, single-page Angular application. It reads aggregate analysis JSON and generated figures from `src/assets/`; it does not call a backend or include passenger-level rows. If generated assets are absent, the app presents a clear not-generated state.
+This is a single-page Angular application. It reads aggregate analysis JSON and generated figures from `src/assets/` (no passenger-level rows) and calls the PHP REST API under `/api` for login, the record catalog, and research-model predictions; Nginx proxies `/api` to the `backend-php` container (see the root `compose.yaml`). If generated assets are absent, the app presents a clear not-generated state.
 
 ## Local setup and build
 
@@ -14,14 +14,14 @@ python src/airline_satisfaction/analysis.py
 Then install and build the site:
 
 ```powershell
-Set-Location web-showcase
-npm install
+Set-Location frontend
+npm ci
 npm run build
+npm run lint
+npm test
 ```
 
-The first `npm install` creates the dependency lockfile; commit it and use `npm ci` for subsequent clean/reproducible installs.
-
-For a local development server, run `npm start` from `web-showcase`. Production output is `web-showcase/dist/airline-satisfaction/browser/`.
+For a local development server, run `npm start` from `frontend`. Production output is `frontend/dist/airline-satisfaction/browser/`.
 
 ## GitHub Pages
 

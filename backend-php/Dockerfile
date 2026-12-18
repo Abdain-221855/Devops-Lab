@@ -7,10 +7,9 @@ RUN composer install --no-dev --no-interaction --prefer-dist --optimize-autoload
 FROM php:8.3-apache
 RUN a2enmod rewrite headers \
  && sed -ri 's#/var/www/html#/var/www/html/public#g' /etc/apache2/sites-available/000-default.conf /etc/apache2/apache2.conf \
- && sed -ri 's#AllowOverride None#AllowOverride All#g' /etc/apache2/apache2.conf \
- && apt-get update && apt-get install -y --no-install-recommends libcurl4-openssl-dev \
- && docker-php-ext-install pdo_sqlite curl \
- && rm -rf /var/lib/apt/lists/*
+ && sed -ri 's#AllowOverride None#AllowOverride All#g' /etc/apache2/apache2.conf
+# pdo_sqlite and curl are compiled into the official php image; verify at build time
+RUN php -m | grep -qi pdo_sqlite && php -m | grep -qi curl && command -v curl
 WORKDIR /var/www/html
 COPY --from=vendor /app/vendor ./vendor
 COPY composer.json ./

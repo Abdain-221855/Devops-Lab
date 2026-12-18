@@ -64,7 +64,6 @@ The GitHub Pages site shows the research findings, charts and models. It is stat
 | Source dataset on Kaggle | <https://www.kaggle.com/datasets/teejmahal20/airline-passenger-satisfaction> |
 | Backend CI/CD & restart guide | [`docs/BACKEND_CD.md`](docs/BACKEND_CD.md) |
 | Findings · Methodology · Data dictionary | [`docs/FINDINGS.md`](docs/FINDINGS.md) · [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) · [`docs/DATA_DICTIONARY.md`](docs/DATA_DICTIONARY.md) |
-| **Viva preparation sheet (PHP deep-dive, Q&A, demo script)** | [`docs/VIVA_PREP.md`](docs/VIVA_PREP.md) |
 | Progress report (what is done / left) | [`docs/PROGRESS_REPORT.md`](docs/PROGRESS_REPORT.md) |
 | Evidence (screenshots and Ansible log) | [`docs/evidence/`](docs/evidence) |
 

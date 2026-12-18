@@ -128,6 +128,41 @@ final class AppTest extends TestCase
         $this->assertArrayNotHasKey('Access-Control-Allow-Origin', $blocked->headers);
     }
 
+    public function testCatalogCrudIsOwnerScoped(): void
+    {
+        $owner = $this->login();
+        [$status] = $this->call('POST', '/api/catalog', ['features' => ['Age' => 30, 'Class' => 'Eco', 'Type of Travel' => 'Personal Travel']]);
+        $this->assertSame(401, $status);
+        [$status] = $this->call('POST', '/api/catalog', ['features' => ['Class' => 'Eco']], $owner);
+        $this->assertSame(400, $status, 'invalid features are rejected by the model service');
+        [$status] = $this->call('POST', '/api/catalog', ['features' => ['Age' => 30], 'actual_label' => 'maybe'], $owner);
+        $this->assertSame(422, $status);
+
+        [$status, $created] = $this->call('POST', '/api/catalog', ['features' => ['Age' => 30, 'Class' => 'Eco', 'Type of Travel' => 'Personal Travel'], 'actual_label' => 'satisfied'], $owner);
+        $this->assertSame(201, $status);
+        $id = $created['id'];
+        $this->assertSame('Eco', $created['class']);
+
+        [$status, $updated] = $this->call('PUT', '/api/catalog/' . $id, ['actual_label' => 'neutral or dissatisfied'], $owner);
+        $this->assertSame(200, $status);
+        $this->assertSame('neutral or dissatisfied', $updated['actual_label']);
+
+        $this->call('POST', '/api/auth/register', ['name' => 'Bob', 'email' => 'bob@example.com', 'password' => 'another-pass']);
+        [, $login] = $this->call('POST', '/api/auth/login', ['email' => 'bob@example.com', 'password' => 'another-pass']);
+        $other = ['authorization' => 'Bearer ' . $login['token']];
+        [$status] = $this->call('DELETE', '/api/catalog/' . $id, null, $other);
+        $this->assertSame(403, $status);
+        [$status] = $this->call('DELETE', '/api/catalog/1', null, $owner);
+        $this->assertSame(403, $status, 'seeded records are read-only');
+
+        [$status] = $this->call('DELETE', '/api/catalog/' . $id, null, $owner);
+        $this->assertSame(200, $status);
+        [$status] = $this->call('GET', '/api/catalog/' . $id);
+        $this->assertSame(404, $status);
+        [$status] = $this->call('DELETE', '/api/catalog/' . $id, null, $owner);
+        $this->assertSame(404, $status);
+    }
+
     public function testUnknownRouteIs404(): void
     {
         [$status] = $this->call('GET', '/api/nope');

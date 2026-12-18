@@ -38,8 +38,13 @@ final class Database
             features TEXT NOT NULL,
             travel_class TEXT NOT NULL,
             travel_type TEXT NOT NULL,
-            actual_label TEXT NOT NULL
+            actual_label TEXT NOT NULL,
+            owner_id INTEGER NULL REFERENCES users(id) ON DELETE SET NULL
         )');
+        $columns = array_column($pdo->query('PRAGMA table_info(catalog)')->fetchAll(), 'name');
+        if (!in_array('owner_id', $columns, true)) {
+            $pdo->exec('ALTER TABLE catalog ADD COLUMN owner_id INTEGER NULL');
+        }
         $pdo->exec('CREATE TABLE IF NOT EXISTS submissions (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,

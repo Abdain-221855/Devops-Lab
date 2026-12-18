@@ -24,10 +24,10 @@
 ## Verified locally
 
 - Python tests: 10 pass (including official `test.csv` evaluation).
-- PHPUnit: 8 tests / 30 assertions pass; PHPStan level 6 clean; `php -l` clean.
+- PHPUnit: 9 tests / 42 assertions pass; PHPStan level 6 clean; `php -l` clean.
 - Angular: ESLint 0 errors, 4 Karma tests pass, production build succeeds.
-- E2E script: 21/21 assertions pass against the real PHP API + Flask service.
-- Verified in GitHub Actions on PR #2: Backend CI, Frontend CI and Integration E2E (Compose build + 21 assertions) all pass.
+- E2E script: 27/27 assertions (API-only, no frontend) pass against the real PHP API + Flask service.
+- Verified in GitHub Actions on PR #2: Backend CI, Frontend CI and Integration E2E (Compose build + 29 assertions) all pass.
 - Not yet verified: the Ansible playbook was only syntax-checked; it has not run against live containers.
 
 ## Earlier research phases (complete)

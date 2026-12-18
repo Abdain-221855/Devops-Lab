@@ -49,6 +49,17 @@ DETAIL=$(curl -s "$FRONT/api/catalog/1")
 expect_contains "record details include model features" "$DETAIL" '"Flight Distance"'
 expect_status "missing record is 404" 404 "$(status "$FRONT/api/catalog/99999")"
 
+echo "== Catalog record management (create / update / delete) =="
+expect_status "create record requires auth" 401 "$(status -X POST "$FRONT/api/catalog" -H 'Content-Type: application/json' -d "{\"features\":$FEATURES}")"
+expect_status "invalid record rejected" 400 "$(status -X POST "$FRONT/api/catalog" -H "$AUTH" -H 'Content-Type: application/json' -d '{"features":{"Age":35}}')"
+NEW=$(curl -s -X POST "$FRONT/api/catalog" -H "$AUTH" -H 'Content-Type: application/json' -d "{\"features\":$FEATURES,\"actual_label\":\"satisfied\"}")
+NEWID=$(printf '%s' "$NEW" | python3 -c 'import sys,json; print(json.load(sys.stdin).get("id",""))')
+if [ -n "$NEWID" ]; then ok "record created (id $NEWID)"; else fail "record created"; fi
+expect_contains "updated label returned" "$(curl -s -X PUT "$FRONT/api/catalog/$NEWID" -H "$AUTH" -H 'Content-Type: application/json' -d '{"actual_label":"neutral or dissatisfied"}')" '"actual_label":"neutral or dissatisfied"'
+expect_status "seeded record is read-only" 403 "$(status -X DELETE "$FRONT/api/catalog/1" -H "$AUTH")"
+expect_status "delete own record" 200 "$(status -X DELETE "$FRONT/api/catalog/$NEWID" -H "$AUTH")"
+expect_status "deleted record is gone" 404 "$(status "$FRONT/api/catalog/$NEWID")"
+
 echo "== Research model inference through PHP =="
 PRED=$(curl -s -X POST "$FRONT/api/predict" -H 'Content-Type: application/json' -d "$FEATURES")
 expect_contains "prediction label returned" "$PRED" '"prediction"'

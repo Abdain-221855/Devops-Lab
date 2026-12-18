@@ -42,7 +42,7 @@ final class App
             $response->headers['Access-Control-Allow-Origin'] = $origin;
             $response->headers['Vary'] = 'Origin';
             $response->headers['Access-Control-Allow-Headers'] = 'Content-Type, Authorization';
-            $response->headers['Access-Control-Allow-Methods'] = 'GET, POST, OPTIONS';
+            $response->headers['Access-Control-Allow-Methods'] = 'GET, POST, PUT, DELETE, OPTIONS';
             $response->headers['Access-Control-Max-Age'] = '600';
         }
 
@@ -83,6 +83,19 @@ final class App
         }
         if ($m === 'GET' && preg_match('#^/api/catalog/(\d+)$#', $p, $match) === 1) {
             return $this->catalogDetail((int) $match[1]);
+        }
+        if ($m === 'POST' && $p === '/api/catalog') {
+            $user = $this->authenticate($r);
+
+            return $user === null ? Response::error('Authentication required', 401) : $this->catalogCreate($r, $user);
+        }
+        if (in_array($m, ['PUT', 'DELETE'], true) && preg_match('#^/api/catalog/(\d+)$#', $p, $match) === 1) {
+            $user = $this->authenticate($r);
+            if ($user === null) {
+                return Response::error('Authentication required', 401);
+            }
+
+            return $m === 'PUT' ? $this->catalogUpdate($r, $user, (int) $match[1]) : $this->catalogDelete($user, (int) $match[1]);
         }
         if ($m === 'POST' && $p === '/api/predict') {
             $features = $r->json;
@@ -207,13 +220,86 @@ final class App
         return Response::json(['page' => $page, 'per_page' => $perPage, 'total' => $total, 'items' => $items]);
     }
 
-    private function catalogDetail(int $id): Response
+    private function catalogDetail(int $id, int $status = 200): Response
     {
         $stmt = $this->db->prepare('SELECT id, features, travel_class, travel_type, actual_label FROM catalog WHERE id = ?');
         $stmt->execute([$id]);
         $row = $stmt->fetch();
 
-        return is_array($row) ? Response::json($this->catalogRow($row, true)) : Response::error('Record not found', 404);
+        return is_array($row) ? Response::json($this->catalogRow($row, true), $status) : Response::error('Record not found', 404);
+    }
+
+    private const LABELS = ['satisfied', 'neutral or dissatisfied'];
+
+    /** @param array{id: int, name: string, email: string} $user */
+    private function catalogCreate(Request $r, array $user): Response
+    {
+        $body = $r->json ?? [];
+        $features = $body['features'] ?? null;
+        $label = (string) ($body['actual_label'] ?? 'neutral or dissatisfied');
+        if (!is_array($features)) {
+            return Response::error('features object is required', 400);
+        }
+        if (!in_array($label, self::LABELS, true)) {
+            return Response::error('actual_label must be "satisfied" or "neutral or dissatisfied"', 422);
+        }
+        // The research model service is the single source of truth for feature validation.
+        $check = $this->ml->predict($features);
+        if ($check['status'] !== 200) {
+            return Response::json($check['body'], $check['status']);
+        }
+        $this->db->prepare('INSERT INTO catalog (features, travel_class, travel_type, actual_label, owner_id) VALUES (?, ?, ?, ?, ?)')
+            ->execute([json_encode($features), (string) ($features['Class'] ?? ''), (string) ($features['Type of Travel'] ?? ''), $label, $user['id']]);
+
+        return $this->catalogDetail((int) $this->db->lastInsertId(), 201);
+    }
+
+    /** @param array{id: int, name: string, email: string} $user */
+    private function catalogUpdate(Request $r, array $user, int $id): Response
+    {
+        $owned = $this->ownedRecord($user, $id);
+        if ($owned instanceof Response) {
+            return $owned;
+        }
+        $label = (string) ($r->json['actual_label'] ?? '');
+        if (!in_array($label, self::LABELS, true)) {
+            return Response::error('actual_label must be "satisfied" or "neutral or dissatisfied"', 422);
+        }
+        $this->db->prepare('UPDATE catalog SET actual_label = ? WHERE id = ?')->execute([$label, $id]);
+
+        return $this->catalogDetail($id);
+    }
+
+    /** @param array{id: int, name: string, email: string} $user */
+    private function catalogDelete(array $user, int $id): Response
+    {
+        $owned = $this->ownedRecord($user, $id);
+        if ($owned instanceof Response) {
+            return $owned;
+        }
+        $this->db->prepare('DELETE FROM catalog WHERE id = ?')->execute([$id]);
+
+        return Response::json(['status' => 'deleted', 'id' => $id]);
+    }
+
+    /**
+     * Seeded records have no owner and are read-only; user-created records can only be changed by their owner.
+     *
+     * @param array{id: int, name: string, email: string} $user
+     */
+    private function ownedRecord(array $user, int $id): ?Response
+    {
+        $stmt = $this->db->prepare('SELECT owner_id FROM catalog WHERE id = ?');
+        $stmt->execute([$id]);
+        $row = $stmt->fetch();
+        if (!is_array($row)) {
+            return Response::error('Record not found', 404);
+        }
+        if ($row['owner_id'] === null || (int) $row['owner_id'] !== $user['id']) {
+            return Response::error('You can only modify records you created', 403);
+        }
+
+        return null;
     }
 
     /**

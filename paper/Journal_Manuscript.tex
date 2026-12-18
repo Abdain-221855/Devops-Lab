@@ -193,7 +193,7 @@ The system has three tiers (Fig.~\ref{fig:arch}). An Angular single-page applica
 Each tier has its own Dockerfile and \texttt{.dockerignore} (excluding \texttt{vendor/}, \texttt{node\_modules/}, caches, and secrets). Images carry semantic tags (\texttt{v1.0.0} and \texttt{latest}); runtime configuration comes from \texttt{.env}. A single command, \texttt{docker compose up -d --build}, builds and starts all services on a custom bridge network with health checks and ordered start-up~\cite{merkel2014docker}.
 
 \subsection{Decoupled and Combined CI/CD}
-Following DevOps practice~\cite{kim2016devops}, three GitHub Actions workflows enforce separation of concerns. \texttt{backend-ci.yml} runs only on \texttt{backend-php/**} changes: \texttt{composer install}, \texttt{php -l}, PHPStan (level~6), PHPUnit (8 tests, 30 assertions), and artifact archiving. \texttt{frontend-ci.yml} runs only on \texttt{frontend/**} changes: \texttt{npm ci}, ESLint, a TypeScript check, Karma unit tests (4), and the production build. Path filters give strict failure isolation. \texttt{integration-e2e.yml} runs the Python test suite (10 tests), launches every container with Docker Compose, and executes 21 curl-based end-to-end assertions covering registration, login, catalog listing/details, research-model inference, result submission, and CORS. Image publication and the EC2 deployment job depend on this gate, so any failing assertion blocks deployment.
+Following DevOps practice~\cite{kim2016devops}, three GitHub Actions workflows enforce separation of concerns. \texttt{backend-ci.yml} runs only on \texttt{backend-php/**} changes: \texttt{composer install}, \texttt{php -l}, PHPStan (level~6), PHPUnit (9 tests, 42 assertions), and artifact archiving. \texttt{frontend-ci.yml} runs only on \texttt{frontend/**} changes: \texttt{npm ci}, ESLint, a TypeScript check, Karma unit tests (4), and the production build. Path filters give strict failure isolation. \texttt{integration-e2e.yml} runs the Python test suite (10 tests), launches every container with Docker Compose, and executes 29 curl-based end-to-end assertions covering registration, login, catalog listing, details and record management, research-model inference, result submission, and CORS. Image publication and the EC2 deployment job depend on this gate, so any failing assertion blocks deployment.
 
 \subsection{Pipeline Evidence}
 The three pipelines were executed on the project's pull request. Table~\ref{tab:ci} summarizes what each gate checks and its outcome on the final commit. During development, the first combined run failed because the PHP image build tried to re-compile extensions that the official image already contains; the gate stopped publication, the Dockerfile was corrected, and the rerun passed, illustrating the intended blocking behaviour.
@@ -207,9 +207,9 @@ The three pipelines were executed on the project's pull request. Table~\ref{tab:
 \toprule
 Pipeline & Checks & Result \\
 \midrule
-Backend CI & composer install, php -l, PHPStan (level 6), PHPUnit (8 tests, 30 assertions) & pass \\
+Backend CI & composer install, php -l, PHPStan (level 6), PHPUnit (9 tests, 42 assertions) & pass \\
 Frontend CI & npm ci, ESLint, tsc, Karma (4 tests), production build & pass \\
-Integration E2E & Python tests (10), Compose build/start, 21 curl assertions & pass \\
+Integration E2E & Python tests (10), Compose build/start, 29 curl assertions & pass \\
 \bottomrule
 \end{tabular}
 \end{table}

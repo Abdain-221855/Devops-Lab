@@ -38,7 +38,7 @@ Browser ──► frontend (Angular + Nginx, :80) ──/api──► backend-ph
 | Tier | Directory | Responsibility |
 |---|---|---|
 | Frontend | [`frontend/`](frontend) | Angular UI: research showcase, register/login, catalog, run model, saved submissions. Nginx proxies `/api` to PHP. |
-| PHP backend | [`backend-php/`](backend-php) | REST API (`/api/auth/*`, `/api/catalog`, `/api/predict`, `/api/submissions`, `/api/health`), bearer-token sessions, CORS allow-list, orchestrates the ML service. Composer, PHPUnit, PHPStan. |
+| PHP backend | [`backend-php/`](backend-php) | REST API (`/api/auth/*`, `/api/catalog` (list, details, create/update/delete own records), `/api/predict`, `/api/submissions`, `/api/health`), bearer-token sessions, CORS allow-list, orchestrates the ML service. Composer, PHPUnit, PHPStan. |
 | ML service | [`ml-service/`](ml-service) | Flask inference microservice serving the trained logistic-regression pipeline (`model.joblib`). Not exposed publicly. |
 | Research code | [`src/`](src), [`notebooks/`](notebooks), [`tests/`](tests) | Reproducible analysis workflow and Python tests. |
 
@@ -73,9 +73,9 @@ cd frontend && npm ci && npm start
 
 ```bash
 python -m unittest discover -s tests -v          # Python research + ML service (10)
-cd backend-php && composer lint && composer stan && vendor/bin/phpunit   # PHP (8 tests)
+cd backend-php && composer lint && composer stan && vendor/bin/phpunit   # PHP (9 tests)
 cd frontend && npm run lint && npm test && npm run build                 # Angular (4 tests)
-bash tests/e2e/run_e2e.sh http://localhost       # full-stack E2E (21 assertions)
+bash tests/e2e/run_e2e.sh http://localhost       # full-stack E2E (29 assertions)
 ```
 
 Environment variables are documented in [`.env.example`](.env.example) (image tag, ports, ML service URL, CORS origins, model paths). Images are tagged `airline/<service>:${IMAGE_TAG}` (default `v1.0.0`); CI also pushes `:latest` to GHCR.
@@ -86,7 +86,7 @@ Environment variables are documented in [`.env.example`](.env.example) (image ta
 |---|---|---|
 | [`backend-ci.yml`](.github/workflows/backend-ci.yml) | only `backend-php/**` changes | `composer install`, `php -l`, PHPStan, PHPUnit, archives build artifact |
 | [`frontend-ci.yml`](.github/workflows/frontend-ci.yml) | only `frontend/**` changes | `npm ci`, ESLint, type check, Karma unit tests, production build |
-| [`integration-e2e.yml`](.github/workflows/integration-e2e.yml) | push/PR to `main` | Python tests → `docker compose up -d --build` → 21 E2E assertions → **only then** publish images and deploy to EC2 |
+| [`integration-e2e.yml`](.github/workflows/integration-e2e.yml) | push/PR to `main` | Python tests → `docker compose up -d --build` → 29 E2E assertions → **only then** publish images and deploy to EC2 |
 
 Path filters give strict failure isolation (a backend failure never touches the frontend check, and vice versa). `deploy` and `publish` jobs `need: e2e`, so any failed assertion blocks deployment. Deployment to EC2 runs only when the repository variable `EC2_DEPLOY_ENABLED=true` and secrets `EC2_HOST`, `EC2_USER`, `EC2_SSH_KEY` are set.
 

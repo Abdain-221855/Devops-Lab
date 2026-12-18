@@ -27,7 +27,10 @@
 | Green-check screenshots → `docs/evidence/` | Pending (after merge/PR checks) | repo owner |
 | AWS EC2 launch and live URL | Done (live) | done |
 | Green CI screenshots → `docs/evidence/` | Done (6 images, embedded in README) | done |
-| AWS screenshots (live URL, instance, Security Group) → `docs/evidence/` | Pending | repo owner |
+| AWS screenshots (live URL, health, instance, Security Group) | Done (4 images, embedded in README) | done |
+| `develop` and `feature/php-backend` branches | Done | done |
+| `docker compose ps` output and E2E pipeline log | Done (`docs/evidence/`) | done |
+| UI screenshots of the live Platform panel with a PHP + research-model response | Pending | repo owner |
 | Live-deployment details in the paper | Added (instance, region, endpoint, rules) | done |
 
 ## Verified locally

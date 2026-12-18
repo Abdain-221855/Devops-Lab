@@ -220,6 +220,19 @@ GitHub CLI helpers for the pipeline live in [`scripts/gh/`](scripts/gh) (`setup.
 
 ![Pages deploy runs](docs/evidence/ci-pages-deploy.png)
 
+### Evidence: branching, containers and the E2E log
+
+- **Branches:** `main` (production), `develop` (integration), `feature/php-backend` (feature work); the two independent CI workflows also run on `develop` and `feature/**` pushes. See <https://github.com/Abdain-221855/Devops-Lab/branches>.
+- **`docker compose ps` on the EC2 server** (both containers healthy, ports, image tags `v1.0.0`, bridge network `airline-net`): [`docs/evidence/docker_compose_ps.txt`](docs/evidence/docker_compose_ps.txt)
+
+  ```text
+  NAME               IMAGE                     SERVICE       STATUS                   PORTS
+  airline-frontend   airline/frontend:v1.0.0   frontend      Up (healthy)             0.0.0.0:80->80/tcp
+  airline-php        airline/php-backend       backend-php   Up (healthy)             0.0.0.0:8000->80/tcp
+  ```
+
+- **`integration-e2e.yml` log** — container start-up and all **29 end-to-end assertions passing** (registration, login, catalog, record management, research-model prediction, result submission, CORS): [`docs/evidence/integration-e2e-log.txt`](docs/evidence/integration-e2e-log.txt) (original run: <https://github.com/Abdain-221855/Devops-Lab/actions/runs/50243024331>)
+
 ## 5. AWS EC2 & Ansible
 
 **Deployment facts**
@@ -269,9 +282,9 @@ Cite as: S. A. Tariq, "Reproducible Airline Passenger-Satisfaction Prediction: A
 
 | Module | Requirement | Where |
 |---|---|---|
-| 1 | Repo with dataset, separate PHP and frontend CI | [`dataset/`](dataset), `backend-ci.yml`, `frontend-ci.yml`, CI screenshots above |
-| 2 | Dockerfiles, `.dockerignore`, semantic tags, single-command Compose with bridge network and `.env` | `backend-php/`, `frontend/`, `ml-service/` Dockerfiles, [`compose.yaml`](compose.yaml), [`.env.example`](.env.example) |
-| 3 | REST API + CORS, E2E flows, combined pipeline gating deployment | [`backend-php/src`](backend-php/src), [`tests/e2e/run_e2e.sh`](tests/e2e/run_e2e.sh), `integration-e2e.yml` |
+| 1 | Repo with dataset, branching, separate PHP and frontend CI | [`dataset/`](dataset), branches `main` / `develop` / `feature/php-backend`, `backend-ci.yml`, `frontend-ci.yml`, CI screenshots in section 4 |
+| 2 | Dockerfiles, `.dockerignore`, semantic tags, single-command Compose with bridge network and `.env` | `backend-php/`, `frontend/`, `ml-service/` Dockerfiles + `.dockerignore`, [`compose.yaml`](compose.yaml), [`.env.example`](.env.example), **[`docker compose ps` output from EC2](docs/evidence/docker_compose_ps.txt)** |
+| 3 | REST API + CORS, E2E flows, combined pipeline gating deployment | [`backend-php/src`](backend-php/src), [`tests/e2e/run_e2e.sh`](tests/e2e/run_e2e.sh), `integration-e2e.yml`, **[E2E pipeline log (29 assertions)](docs/evidence/integration-e2e-log.txt)**, live UI at the top |
 | 4 | EC2 with Docker/Compose, least-privilege Security Group, public URL | Section 5 and the live links at the top |
 | 5 | Idempotent Ansible playbook + LaTeX manuscript and PDF | [`ansible/`](ansible), [`docs/evidence/ansible_run_output.txt`](docs/evidence/ansible_run_output.txt), [`paper/`](paper) |
 

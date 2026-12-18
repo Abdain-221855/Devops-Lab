@@ -36,6 +36,9 @@ services:
     image: containrrr/watchtower:latest
     container_name: airline-watchtower
     command: --label-enable --interval ${WATCH_INTERVAL:-30} --cleanup
+    environment:
+      # newer Docker engines reject Watchtower's default (old) API version
+      DOCKER_API_VERSION: "1.44"
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
     restart: unless-stopped

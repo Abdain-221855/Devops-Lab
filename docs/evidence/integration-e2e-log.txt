@@ -1,0 +1,75 @@
+# GitHub Actions log: integration-e2e.yml - job 'Compose full-stack E2E' (success)
+# Run: https://github.com/Abdain-221855/Devops-Lab/actions/runs/50243024331  (commit f0d9ad7)
+# Extract: container status, health wait and the 29 end-to-end assertions
+
+##[group]Run docker compose ps
+docker compose ps
+shell: /usr/bin/bash -e {0}
+env:
+  IMAGE_TAG: v1.0.0
+##[endgroup]
+NAME               IMAGE                        COMMAND                  SERVICE       CREATED          STATUS                                     PORTS
+airline-frontend   airline/frontend:v1.0.0      "/docker-entrypoint.…"   frontend      17 seconds ago   Up Less than a second (health: starting)   0.0.0.0:80->80/tcp, [::]:80->80/tcp
+airline-php        airline/php-backend:v1.0.0   "docker-php-entrypoi…"   backend-php   17 seconds ago   Up 16 seconds (healthy)                    0.0.0.0:8000->80/tcp, [::]:8000->80/tcp
+##[group]Run for i in $(seq 1 60); do
+for i in $(seq 1 60); do
+  if curl -fs http://localhost/api/health | grep -q '"ml_service":"up"'; then exit 0; fi
+  sleep 3
+done
+docker compose logs
+exit 1
+shell: /usr/bin/bash -e {0}
+env:
+  IMAGE_TAG: v1.0.0
+##[endgroup]
+##[group]Run bash tests/e2e/run_e2e.sh http://localhost http://localhost:8000
+bash tests/e2e/run_e2e.sh http://localhost http://localhost:8000
+shell: /usr/bin/bash -e {0}
+env:
+  IMAGE_TAG: v1.0.0
+##[endgroup]
+== Frontend ==
+PASS  frontend index served (HTTP 200)
+PASS  frontend is the Angular app
+== API health (through the frontend reverse proxy) ==
+PASS  PHP reports ML service up
+== User registration / login ==
+PASS  register (HTTP 201)
+PASS  duplicate register rejected (HTTP 409)
+PASS  bad password rejected (HTTP 401)
+PASS  login returns a session token
+PASS  authenticated /me (HTTP 200)
+PASS  unauthenticated /me blocked (HTTP 401)
+== Catalog listing and details ==
+PASS  catalog total is 60
+PASS  catalog filter (HTTP 200)
+PASS  record details include model features
+PASS  missing record is 404 (HTTP 404)
+== Catalog record management (create / update / delete) ==
+PASS  create record requires auth (HTTP 401)
+PASS  invalid record rejected (HTTP 400)
+PASS  record created (id 61)
+PASS  updated label returned
+PASS  seeded record is read-only (HTTP 403)
+PASS  delete own record (HTTP 200)
+PASS  deleted record is gone (HTTP 404)
+== Research model inference through PHP ==
+PASS  prediction label returned
+PASS  probability returned
+PASS  invalid features rejected (HTTP 400)
+== Result submission ==
+PASS  submission without auth blocked (HTTP 401)
+PASS  submission recorded
+PASS  submission appears in history
+PASS  submission detail (HTTP 200)
+== CORS ==
+PASS  allowed origin gets CORS header
+PASS  untrusted origin is not granted CORS
+
+E2E RESULT: ALL ASSERTIONS PASSED
+##[group]Run docker compose down -v
+docker compose down -v
+shell: /usr/bin/bash -e {0}
+env:
+  IMAGE_TAG: v1.0.0
+##[endgroup]

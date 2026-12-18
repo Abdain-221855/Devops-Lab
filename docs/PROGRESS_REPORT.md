@@ -14,7 +14,7 @@
 - [x] **Module 1 — Git, dataset & separate CI:** monorepo layout (`backend-php/`, `ml-service/`, `frontend/`, `dataset/`, `ansible/`, `paper/`); `backend-ci.yml` and `frontend-ci.yml` are path-filtered and independent. Dataset (`train.csv`, `test.csv`) committed under `dataset/`.
 - [x] **Module 2 — Docker & Compose:** per-service Dockerfiles and `.dockerignore`, semantic image tags via `IMAGE_TAG`, `.env.example`, single-command `compose.yaml` with a bridge network and health checks.
 - [x] **Module 3 — Integration & E2E:** PHP REST API (auth, catalog, submissions, prediction proxy), CORS allow-list, Angular UI wired to it, and `integration-e2e.yml` gating publish/deploy.
-- [ ] **Module 4 — AWS EC2 (deferred by owner):** scripts are ready (`aws/`); the instance must be launched with the owner's AWS account, then the live URL and Security Group screenshots recorded.
+- [x] **Module 4 — AWS EC2:** deployed in `ap-southeast-2` (instance `i-095ebbaee9a03ebb8`, t3.small, Ubuntu 24.04). UI at http://54.153.251.175/ and PHP API health at http://54.153.251.175/api/health were both confirmed loading by the owner. Remaining: store the screenshots in `docs/evidence/`.
 - [x] **Module 5 — Ansible & paper:** idempotent `ansible/install_monitoring.yml`; IEEEtran manuscript and compiled PDF in `paper/`. The AWS metrics table in the paper has marked placeholders to fill after deployment.
 
 ## Remaining work (estimate)
@@ -25,8 +25,9 @@
 | Three CI/CD workflows | Green on PR #2 | done |
 | Merge PR #2 into `main` | Pending | repo owner |
 | Green-check screenshots → `docs/evidence/` | Pending (after merge/PR checks) | repo owner |
-| AWS EC2 launch, live URL, Security Group + Ansible output screenshots | Deferred | repo owner (needs AWS account) |
-| Add live-deployment metrics to the paper | After EC2 | follow-up |
+| AWS EC2 launch and live URL | Done (live) | done |
+| Screenshots (live URL, Security Group, Ansible output, green CI) → `docs/evidence/` | Pending | repo owner |
+| Live-deployment details in the paper | Added (instance, region, endpoint, rules) | done |
 
 ## Verified locally
 

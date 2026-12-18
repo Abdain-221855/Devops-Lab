@@ -17,6 +17,7 @@ Repository: <https://github.com/Abdain-221855/Devops-Lab> (monorepo, path-filter
 | Integration E2E (Compose quality gate) | <https://github.com/Abdain-221855/Devops-Lab/actions/workflows/integration-e2e.yml> |
 | Latest green Backend CD run on `main` | <https://github.com/Abdain-221855/Devops-Lab/actions/runs/50231312246> |
 | Backend Docker image (GHCR) | `ghcr.io/abdain-221855/airline-backend-php:latest` — <https://github.com/Abdain-221855?tab=packages> |
+| **Live app on AWS EC2** | <http://54.153.251.175/> (API: <http://54.153.251.175/api/health>) |
 | Research showcase (GitHub Pages) | <https://abdain-221855.github.io/Devops-Lab/> |
 | Research manuscript PDF | <https://github.com/Abdain-221855/Devops-Lab/blob/main/paper/Journal_Manuscript.pdf> |
 | Backend CI/CD guide | <https://github.com/Abdain-221855/Devops-Lab/blob/main/docs/BACKEND_CD.md> |
@@ -128,9 +129,11 @@ ansible-playbook install_monitoring.yml     # run 1: changed=3  (installs where 
 ansible-playbook install_monitoring.yml     # run 2: changed=0  (idempotent)
 ```
 
-**Proof-of-work (to be added by the deployer after running on the instance):** EC2 instance spec, Security Group rules screenshot, live public URL/IP screenshot, and Ansible terminal output → `docs/evidence/`.
+**Proof-of-work screenshots** (EC2 instance, Security Group rules, live URL, Ansible terminal output) → `docs/evidence/`.
 
-- Live public URL: _http://&lt;EC2-public-IPv4&gt;/ (pending deployment)_
+- **Live public URL (AWS EC2):** <http://54.153.251.175/> — PHP backend health: <http://54.153.251.175/api/health>
+- **EC2 instance:** `i-095ebbaee9a03ebb8`, Ubuntu 24.04 LTS, `t3.small`, 20 GB gp3, region `ap-southeast-2` (Sydney), Docker Compose stack started automatically by the instance's user-data script (`aws/ec2_bootstrap.sh`).
+- **Security Group `airline-sg` inbound rules:** TCP 22 from a single admin `/32`, TCP 80 and TCP 443 from `0.0.0.0/0`; nothing else (the API port 8000 and the optional ML port are closed).
 
 ## 6. Research manuscript & citation
 

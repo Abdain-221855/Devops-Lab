@@ -34,4 +34,6 @@ aws ec2 wait instance-running --region "$REGION" --instance-ids "$INSTANCE_ID"
 IP=$(aws ec2 describe-instances --region "$REGION" --instance-ids "$INSTANCE_ID" \
   --query 'Reservations[0].Instances[0].PublicIpAddress' --output text)
 echo "Instance: $INSTANCE_ID  Public IP: $IP"
-echo "Next: ssh -i $KEY_NAME.pem ubuntu@$IP   then run: bash aws/deploy.sh"
+echo "The instance is installing Docker and starting the stack (takes ~5-8 minutes)."
+echo "Live URL (once ready): http://$IP/      API health: http://$IP/api/health"
+echo "Boot log: ssh -i $KEY_NAME.pem ubuntu@$IP 'tail -f /var/log/airline-bootstrap.log'"

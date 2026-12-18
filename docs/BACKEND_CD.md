@@ -54,3 +54,20 @@ cd backend-php && composer install && composer lint && composer stan && vendor/b
 docker build -t airline-backend-php:local backend-php
 docker run -d -p 8080:80 airline-backend-php:local && curl localhost:8080/api/health
 ```
+
+## Deploying to AWS EC2 from AWS CloudShell (no keys to share)
+
+1. AWS Console → open **CloudShell** (terminal icon, top bar). It already has your credentials and the AWS CLI.
+2. Run (replace the IP with your own public IP from <https://checkip.amazonaws.com>; it is the only address allowed to SSH):
+
+```bash
+git clone https://github.com/Abdain-221855/Devops-Lab.git && cd Devops-Lab
+AWS_REGION=$(aws configure get region || echo us-east-1) bash aws/provision_ec2.sh <YOUR-IP>/32
+```
+
+3. After ~5–8 minutes open `http://<printed-public-ip>/` (UI) and `http://<printed-public-ip>/api/health`.
+4. Ansible proof (from the instance, via SSH or the console's *Connect → EC2 Instance Connect*):
+
+```bash
+cd ~/Devops-Lab/ansible && sudo ansible-playbook install_monitoring.yml && sudo ansible-playbook install_monitoring.yml
+```

@@ -22,7 +22,7 @@ from airline_satisfaction.analysis import (  # noqa: E402
 class AnalysisInputTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
-        train_path = ROOT / "data" / "raw" / "train.csv"
+        train_path = ROOT / "dataset" / "train.csv"
         if not train_path.exists():
             raise unittest.SkipTest("Dataset is intentionally excluded from Git")
         cls.frame, cls.original_columns = _read_data(train_path)
@@ -55,7 +55,7 @@ class AnalysisInputTests(unittest.TestCase):
         self.assertTrue(pd.notna(transformed).all())
 
     def test_official_test_split_is_available(self) -> None:
-        test_frame, test_columns = _read_data(ROOT / "data" / "raw" / "test.csv")
+        test_frame, test_columns = _read_data(ROOT / "dataset" / "test.csv")
         self.assertEqual(len(test_frame), 25_976)
         self.assertEqual(len(test_columns), 25)
         encoded = (test_frame[TARGET] == "satisfied").astype(int)

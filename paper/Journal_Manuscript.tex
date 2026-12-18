@@ -1,0 +1,161 @@
+\documentclass[journal]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\newcommand{\pending}[1]{\textit{[#1 --- to be recorded at deployment time]}}
+
+\begin{document}
+
+\title{Reproducible Airline Passenger-Satisfaction Prediction: A Replication, an Unseen-Travel-Group Evaluation, and a Containerized PHP/Angular/ML DevOps Delivery Pipeline}
+
+\author{Syed Abdain Tariq (Roll No.~221855)\\
+Department of Creative Technologies, BSSE Semester VII (Fall 2026)%
+\thanks{Capstone project submission, 19 December 2026. Source code: \url{https://github.com/Abdain-221855/Devops-Lab}.}}
+
+\markboth{DevOps Lab Capstone --- Reproducible Research, Fall 2026}{Tariq: Airline Satisfaction Prediction and DevOps Delivery}
+
+\maketitle
+
+\begin{abstract}
+This paper replicates the airline-customer-satisfaction data-mining study of Wang~\cite{wang2023} on the public Kaggle airline passenger-satisfaction data~\cite{kaggleairline} (103{,}904 training and 25{,}976 test records) and delivers the resulting model as a containerized multi-service system. A leakage-safe logistic-regression pipeline reaches 87.19\% accuracy and 0.9256 ROC-AUC on the official test split, close to the 87.5\% reported by the baseline, while a 10-component PCA variant reaches 84.07\%. As a contribution, we evaluate generalization to a completely unseen travel-purpose group; accuracy drops to 56.44\% (business held out) and 49.38\% (personal held out), showing that strong i.i.d.\ accuracy does not imply transfer. The model is served by a Flask microservice behind a PHP REST API consumed by an Angular interface, packaged with Docker Compose, validated by three GitHub Actions pipelines (two independent, one combined end-to-end gate), and configured with Ansible. All code, data, and this manuscript are version-controlled for reproducibility.
+\end{abstract}
+
+\begin{IEEEkeywords}
+airline satisfaction, logistic regression, PCA, generalization, DevOps, Docker Compose, GitHub Actions, Ansible, reproducibility
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{A}{irline} customer satisfaction drives loyalty and revenue, and survey-based datasets make it a convenient target for data mining. Wang~\cite{wang2023} applies factor analysis and logistic regression to such data and reports 87.5\% accuracy for original variables and 85.0\% for a ten-factor model. Papers of this kind are rarely released with executable, deployable artifacts. This work therefore (i) re-implements the analysis as a reproducible workflow, (ii) adds an evaluation of generalization to unseen travel groups, and (iii) engineers the result into a production-style, automatically tested and deployable system.
+
+\section{Dataset and Baseline}
+The Kaggle dataset~\cite{kaggleairline} contains 22 predictors (four categorical passenger/flight attributes, four numeric measures, and 14 service ratings) and a binary target, \textit{satisfied} versus \textit{neutral or dissatisfied}. The training file has 103{,}904 rows (43.33\% satisfied) and 310 missing arrival-delay values (0.30\%); the official test file has 25{,}976 rows (11{,}403 satisfied). The baseline paper's reported tables total 129{,}880 cases, equal to the combined size of both files. Exact replication of the baseline's factor analysis is \emph{not} claimed: the original notebook was unavailable, and a ten-factor \texttt{FactorAnalysis} fit did not converge in our tests.
+
+\section{Methodology}
+All preprocessing (mean imputation, standardization, one-hot encoding, PCA) is inside scikit-learn~\cite{pedregosa2011} pipelines fitted on training data only, with seed 42. Three logistic-regression models are compared: the original-feature model (primary), a 10-component PCA model, and a sensitivity model using the baseline's covariates including the redundant \texttt{TOTAL} rating sum. The positive class is \textit{satisfied} with a 0.5 threshold. The primary model excludes \texttt{TOTAL} because it is algebraically redundant and target-adjacent.
+
+\section{Results}
+\subsection{Official Test-Set Evaluation}
+Models were refit on the full training file and evaluated once on the official test file (Table~\ref{tab:test}). Figure~\ref{fig:cm} shows the holdout confusion matrices and Fig.~\ref{fig:roc} the ROC curves from the saved run.
+
+\begin{table}[!t]
+\caption{Official test-set results (25{,}976 records).}
+\label{tab:test}
+\centering
+\small
+\begin{tabular}{lccc}
+\toprule
+Model & Acc.\ (\%) & Macro F1 (\%) & ROC-AUC \\
+\midrule
+Original features (LR) & 87.19 & 86.93 & 0.9256 \\
+10-comp.\ PCA + LR & 84.07 & 83.76 & 0.9035 \\
+Paper covariates + TOTAL & 87.15 & 86.89 & 0.9256 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/confusion_matrices.png}
+\caption{Holdout confusion matrices of the compared models.}
+\label{fig:cm}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/roc_curves.png}
+\caption{Holdout ROC curves.}
+\label{fig:roc}
+\end{figure}
+
+On a stratified 20\% holdout of the training file the primary model scores 87.66\% (three-fold CV $87.53\pm0.09$\%), within 0.2 points of the baseline's 87.5\%. These similarities are not evidence of exact replication, because evaluation protocols differ or are undocumented.
+
+\subsection{Contribution: Unseen Travel-Purpose Generalization}
+We retrain the primary model excluding one travel-purpose group entirely and test on that group, comparing with a majority-class rule and a travel-type-only logistic model (Table~\ref{tab:unseen}).
+
+\begin{table}[!t]
+\caption{Generalization to an unseen travel group.}
+\label{tab:unseen}
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+Held out & Rows & Majority & Type-only & Model \\
+\midrule
+Business travel & 71{,}655 & 41.74 & 41.74 & 56.44 \\
+Personal travel & 32{,}249 & 10.17 & 10.17 & 49.38 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The model beats both trivial baselines (mean accuracy 52.91\% vs.\ 25.95\%; mean F1 33.09\% vs.\ 9.23\%), but the personal-travel fold remains poor. The result does not support a claim of robust population-level transfer, and no exhaustive literature search was performed to rule out prior similar work.
+
+\section{System Architecture, DevOps Pipeline \& Reproducibility}
+\subsection{Architecture}
+The system has three tiers (Fig.~\ref{fig:arch}). An Angular single-page application is served by Nginx, which reverse-proxies \texttt{/api} to a PHP~8.3 REST backend (Composer, PHPUnit, PHPStan). The PHP service implements registration/login with hashed passwords and expiring bearer sessions, a catalog of 60 sampled test-set passenger records, and persistent result submissions in SQLite. Prediction requests are forwarded over the Docker bridge network to the internal Flask/scikit-learn microservice, whose model path is supplied through environment variables. CORS is restricted to configured origins.
+
+\begin{figure}[!t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[node distance=0.9cm, box/.style={draw, rounded corners, align=center, minimum width=2.1cm, minimum height=0.9cm, font=\footnotesize}, >=Stealth]
+\node[box] (b) {Browser};
+\node[box, right=of b] (f) {Angular + Nginx\\(frontend)};
+\node[box, right=of f] (p) {PHP API\\(backend-php)};
+\node[box, right=of p] (m) {Flask + sklearn\\(ml-service)};
+\draw[->] (b) -- (f);
+\draw[->] (f) -- node[above,font=\scriptsize]{/api} (p);
+\draw[->] (p) -- node[above,font=\scriptsize]{HTTP} (m);
+\node[box, below=0.6cm of p] (d) {SQLite\\users, sessions,\\submissions};
+\draw[->] (p) -- (d);
+\end{tikzpicture}}
+\caption{Multi-service architecture on one Docker bridge network.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Containers and Compose}
+Each tier has its own Dockerfile and \texttt{.dockerignore} (excluding \texttt{vendor/}, \texttt{node\_modules/}, caches, and secrets). Images carry semantic tags (\texttt{v1.0.0} and \texttt{latest}); runtime configuration comes from \texttt{.env}. A single command, \texttt{docker compose up -d --build}, builds and starts all services on a custom bridge network with health checks and ordered start-up~\cite{merkel2014docker}.
+
+\subsection{Decoupled and Combined CI/CD}
+Following DevOps practice~\cite{kim2016devops}, three GitHub Actions workflows enforce separation of concerns. \texttt{backend-ci.yml} runs only on \texttt{backend-php/**} changes: \texttt{composer install}, \texttt{php -l}, PHPStan (level~6), PHPUnit (8 tests, 30 assertions), and artifact archiving. \texttt{frontend-ci.yml} runs only on \texttt{frontend/**} changes: \texttt{npm ci}, ESLint, a TypeScript check, Karma unit tests (4), and the production build. Path filters give strict failure isolation. \texttt{integration-e2e.yml} runs the Python test suite (10 tests), launches every container with Docker Compose, and executes 21 curl-based end-to-end assertions covering registration, login, catalog listing/details, research-model inference, result submission, and CORS. Image publication and the EC2 deployment job depend on this gate, so any failing assertion blocks deployment.
+
+\subsection{AWS EC2 Deployment}
+The stack is deployed with Docker Compose on an Ubuntu EC2 instance. The Security Group admits only SSH (22) from the administrator address, HTTP (80), and HTTPS (443); the ML and API ports are not otherwise exposed. Deployment measurements are summarized in Table~\ref{tab:aws}.
+
+\begin{table}[!t]
+\caption{AWS EC2 deployment record.}
+\label{tab:aws}
+\centering
+\small
+\begin{tabular}{ll}
+\toprule
+Item & Value \\
+\midrule
+Instance type / OS & \pending{type, Ubuntu LTS} \\
+Public endpoint & \pending{public IPv4 or DNS} \\
+Cold \texttt{compose up} time & \pending{seconds} \\
+Median \texttt{/api/predict} latency & \pending{ms} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Ansible Configuration Management}
+\texttt{ansible/install\_monitoring.yml} targets all running containers through the \texttt{community.docker.docker} connection plugin (inventory \texttt{ansible/inventory.ini}). Because the Nginx image is Alpine and the others are Debian-based, the playbook uses the \texttt{raw} module with the appropriate package manager to install \texttt{htop}, \texttt{curl}, and \texttt{net-tools} only when missing, then verifies each command. A second run reports zero changes, demonstrating idempotence.
+
+\subsection{Reproducing the Results}
+Data are in \texttt{dataset/}. The analysis is run with \texttt{python src/airline\_satisfaction/analysis.py}; the model artifact is rebuilt with \texttt{python ml-service/train\_model.py}; the catalog subset is regenerated by \texttt{dataset/scripts/make\_catalog\_seed.py}; and the full stack starts with \texttt{docker compose up -d --build}. All random operations use seed 42.
+
+\section{Limitations}
+Group differences and coefficients are associations, not causal effects. The service-rating items are treated as numeric, and \texttt{TOTAL} is target-adjacent. The unseen-group result is weak for personal travel. The served model is fitted on all training rows for demonstration, so its published metrics come from the separate holdout and test protocols.
+
+\section{Conclusion}
+A transparent, leakage-safe replication reaches 87.19\% test accuracy, close to the baseline's report, while the unseen-group experiment exposes limited transfer. The delivery pipeline makes the system rebuildable, testable, and deployable from a single repository.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

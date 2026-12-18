@@ -1,0 +1,94 @@
+<div class="section-wrap">
+  <h2>Live platform: PHP API + research model</h2>
+  <p>
+    This panel talks to the PHP backend (accounts, record catalog, stored submissions). Submitting a record makes
+    the PHP service call the Python research model over the internal Docker network.
+  </p>
+
+  <div class="platform-grid">
+    <section aria-label="Account">
+      @if (!loggedIn) {
+        <h3>{{ mode === 'register' ? 'Create an account' : 'Sign in' }}</h3>
+        <form (ngSubmit)="submitAuth()" id="auth-form">
+          @if (mode === 'register') {
+            <label>Name <input name="name" [(ngModel)]="name" required autocomplete="name" /></label>
+          }
+          <label>Email <input name="email" type="email" [(ngModel)]="email" required autocomplete="email" /></label>
+          <label>
+            Password (8+ characters)
+            <input name="password" type="password" [(ngModel)]="password" required autocomplete="current-password" />
+          </label>
+          <button class="button button-dark" type="submit">{{ mode === 'register' ? 'Register' : 'Sign in' }}</button>
+          <button class="button" type="button" (click)="mode = mode === 'register' ? 'login' : 'register'">
+            {{ mode === 'register' ? 'I already have an account' : 'Need an account?' }}
+          </button>
+        </form>
+        @if (authMessage) { <p class="notice" role="status">{{ authMessage }}</p> }
+        @if (authError) { <p class="notice notice-error" role="alert">{{ authError }}</p> }
+      } @else {
+        <h3>Signed in as {{ user?.name }}</h3>
+        <button class="button" type="button" (click)="logout()">Sign out</button>
+      }
+    </section>
+
+    <section aria-label="Record catalog">
+      <h3>Passenger record catalog</h3>
+      @if (catalogError) { <p class="notice notice-error" role="alert">{{ catalogError }}</p> }
+      @if (catalog) {
+        <table class="data-table" id="catalog-table">
+          <thead><tr><th>ID</th><th>Class</th><th>Travel</th><th>Recorded label</th><th></th></tr></thead>
+          <tbody>
+            @for (item of catalog.items; track item.id) {
+              <tr>
+                <td>{{ item.id }}</td><td>{{ item.class }}</td><td>{{ item.type_of_travel }}</td><td>{{ item.actual_label }}</td>
+                <td><button type="button" class="button" (click)="openRecord(item)">Details</button></td>
+              </tr>
+            }
+          </tbody>
+        </table>
+        <p>
+          <button type="button" class="button" [disabled]="catalogPage <= 1" (click)="loadCatalog(catalogPage - 1)">Previous</button>
+          Page {{ catalogPage }} of {{ totalPages }} ({{ catalog.total }} records)
+          <button type="button" class="button" [disabled]="catalogPage >= totalPages" (click)="loadCatalog(catalogPage + 1)">Next</button>
+        </p>
+      }
+    </section>
+  </div>
+
+  @if (selected) {
+    <section aria-label="Record details" id="record-detail">
+      <h3>Record #{{ selected.id }}</h3>
+      <dl class="feature-list">
+        @for (entry of featureEntries; track entry.name) {
+          <div><dt>{{ entry.name }}</dt><dd>{{ entry.value }}</dd></div>
+        }
+      </dl>
+      @if (loggedIn) {
+        <button type="button" class="button button-dark" id="run-model" (click)="runModel()">Run research model and save result</button>
+      } @else {
+        <p>Sign in to submit this record to the research model.</p>
+      }
+      @if (submitError) { <p class="notice notice-error" role="alert">{{ submitError }}</p> }
+      @if (result) {
+        <p class="notice" role="status" id="submission-result">
+          Submission #{{ result.id }}: <strong>{{ result.prediction }}</strong>
+          (P(satisfied) = {{ result.probability_satisfied | number: '1.2-3' }})
+        </p>
+      }
+    </section>
+  }
+
+  @if (loggedIn && history.length > 0) {
+    <section aria-label="My submissions">
+      <h3>My saved submissions</h3>
+      <table class="data-table">
+        <thead><tr><th>#</th><th>Record</th><th>Prediction</th><th>P(satisfied)</th><th>When (UTC)</th></tr></thead>
+        <tbody>
+          @for (row of history; track row.id) {
+            <tr><td>{{ row.id }}</td><td>{{ row.catalog_id ?? '—' }}</td><td>{{ row.prediction }}</td><td>{{ row.probability | number: '1.2-3' }}</td><td>{{ row.created_at }}</td></tr>
+          }
+        </tbody>
+      </table>
+    </section>
+  }
+</div>

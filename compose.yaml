@@ -1,13 +1,52 @@
+# Single command:  docker compose up -d --build
 services:
-  backend:
-    build: ./backend
-    container_name: airline-backend
+  ml-service:
+    build: ./ml-service
+    image: airline/ml-service:${IMAGE_TAG:-latest}
+    container_name: airline-ml
+    environment:
+      MODEL_PATH: ${MODEL_PATH:-/app/model.joblib}
+      MODEL_METADATA_PATH: ${MODEL_METADATA_PATH:-/app/model_metadata.json}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost}
+    expose:
+      - "5000"
+    networks: [airline-net]
+    restart: unless-stopped
+
+  backend-php:
+    build: ./backend-php
+    image: airline/php-backend:${IMAGE_TAG:-latest}
+    container_name: airline-php
+    environment:
+      ML_SERVICE_URL: ${ML_SERVICE_URL:-http://ml-service:5000}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost}
     ports:
-      - "5000:5000"
-  frontend:
-    build: ./web-showcase
-    container_name: airline-frontend
-    ports:
-      - "4200:80"
+      - "${BACKEND_PORT:-8000}:80"
+    volumes:
+      - php-data:/var/lib/airline-api
     depends_on:
-      - backend
+      ml-service:
+        condition: service_healthy
+    networks: [airline-net]
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    image: airline/frontend:${IMAGE_TAG:-latest}
+    container_name: airline-frontend
+    environment:
+      BACKEND_URL: ${BACKEND_URL:-http://backend-php}
+    ports:
+      - "${FRONTEND_PORT:-80}:80"
+    depends_on:
+      backend-php:
+        condition: service_healthy
+    networks: [airline-net]
+    restart: unless-stopped
+
+networks:
+  airline-net:
+    driver: bridge
+
+volumes:
+  php-data:

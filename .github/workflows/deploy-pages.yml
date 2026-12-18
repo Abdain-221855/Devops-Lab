@@ -28,17 +28,17 @@ jobs:
           node-version: 22
 
       - name: Install dependencies
-        working-directory: web-showcase
+        working-directory: frontend
         run: npm install
 
       - name: Build Angular site
-        working-directory: web-showcase
+        working-directory: frontend
         run: npm run build
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: web-showcase/dist/airline-satisfaction/browser
+          path: frontend/dist/airline-satisfaction/browser
 
   deploy:
     environment:

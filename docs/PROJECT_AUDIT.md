@@ -7,8 +7,8 @@
 
 | Path | Present state |
 |---|---|
-| `data/raw/train.csv` | Supplied training CSV; profiled below. |
-| `data/raw/test.csv` | Not present. |
+| `dataset/train.csv` | Supplied training CSV; profiled below. |
+| `dataset/test.csv` | Not present. |
 | `docs/Factors_Affect_Airline_Customers_Satisfaction_Data_Mining.pdf` | Supplied 2.16 MB paper PDF. Its cover and abstract identify the cited work; the article abstract is also available on the publisher page. |
 | `notebooks/` | Contains only `README.md`; no `.ipynb` file or captured notebook cells/outputs are present. |
 | `src/airline_satisfaction/` | Contains only `__init__.py`; no analysis workflow exists yet. |

@@ -214,8 +214,26 @@ Integration E2E & Python tests (10), Compose build/start, 29 curl assertions & p
 \end{tabular}
 \end{table}
 
-\subsection{AWS EC2 Deployment Design}
-The target deployment is a single Ubuntu LTS EC2 instance running the same Compose file. The provisioning scripts create a key pair and a Security Group that admits only SSH (22) from the administrator's address, HTTP (80), and HTTPS (443); the direct PHP port (8000) and the ML port (5000) are intentionally closed, so the browser reaches the API only through Nginx. After the E2E gate passes on \texttt{main}, a deploy job copies the sources over SSH and runs \texttt{docker compose up -d --build}. Live-deployment measurements are outside the scope of this manuscript version.
+\subsection{AWS EC2 Deployment}
+The stack is deployed on a single Ubuntu 24.04 LTS EC2 instance in the \texttt{ap-southeast-2} (Sydney) region (Table~\ref{tab:aws}). A provisioning script creates a key pair and a Security Group admitting only SSH (22) from a single administrator address, HTTP (80), and HTTPS (443); the direct PHP port (8000) and the optional ML port are closed, so the browser reaches the API only through Nginx. The instance's user-data script installs Docker Engine, the Compose plugin and Ansible, clones the repository, and runs \texttt{docker compose up -d --build}, so no manual SSH deployment is needed. Both the web interface and the PHP health endpoint (reporting the native PHP model engine) were confirmed reachable over the public IPv4 address. Performance metrics were not collected.
+
+\begin{table}[!t]
+\caption{AWS EC2 deployment record.}
+\label{tab:aws}
+\centering
+\small
+\begin{tabular}{ll}
+\toprule
+Item & Value \\
+\midrule
+Region & ap-southeast-2 \\
+Instance / OS & t3.small, Ubuntu 24.04 LTS, 20 GB gp3 \\
+Inbound rules & 22 (admin /32), 80, 443 \\
+Services & Nginx+Angular, PHP 8.3 + Apache \\
+Public endpoint & \url{http://54.153.251.175/} \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Ansible Configuration Management}
 \texttt{ansible/install\_monitoring.yml} targets all running containers through the \texttt{community.docker.docker} connection plugin (inventory \texttt{ansible/inventory.ini}). Because the Nginx image is Alpine and the others are Debian-based, the playbook uses the \texttt{raw} module with the appropriate package manager to install \texttt{htop}, \texttt{curl}, and \texttt{net-tools} only when missing, then verifies each command. A second run reports zero changes, demonstrating idempotence.

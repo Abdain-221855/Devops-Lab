@@ -4,6 +4,23 @@
 
 Repository: <https://github.com/Abdain-221855/Devops-Lab> (monorepo, path-filtered workflows; branches `main`, `develop`, `feature/*`)
 
+## Project links
+
+| What | Link |
+|---|---|
+| GitHub repository (`main`) | <https://github.com/Abdain-221855/Devops-Lab> |
+| Merged capstone pull request | <https://github.com/Abdain-221855/Devops-Lab/pull/2> |
+| All GitHub Actions runs | <https://github.com/Abdain-221855/Devops-Lab/actions> |
+| Backend CI (PHP lint, PHPStan, PHPUnit, Docker smoke test) | <https://github.com/Abdain-221855/Devops-Lab/actions/workflows/backend-ci.yml> |
+| Backend CD (build image, publish, restart containers) | <https://github.com/Abdain-221855/Devops-Lab/actions/workflows/backend-cd.yml> |
+| Frontend CI (Angular) | <https://github.com/Abdain-221855/Devops-Lab/actions/workflows/frontend-ci.yml> |
+| Integration E2E (Compose quality gate) | <https://github.com/Abdain-221855/Devops-Lab/actions/workflows/integration-e2e.yml> |
+| Latest green Backend CD run on `main` | <https://github.com/Abdain-221855/Devops-Lab/actions/runs/50231312246> |
+| Backend Docker image (GHCR) | `ghcr.io/abdain-221855/airline-backend-php:latest` — <https://github.com/Abdain-221855?tab=packages> |
+| Research showcase (GitHub Pages) | <https://abdain-221855.github.io/Devops-Lab/> |
+| Research manuscript PDF | <https://github.com/Abdain-221855/Devops-Lab/blob/main/paper/Journal_Manuscript.pdf> |
+| Backend CI/CD guide | <https://github.com/Abdain-221855/Devops-Lab/blob/main/docs/BACKEND_CD.md> |
+
 ## 1. Research contribution & dataset
 
 - **Problem.** Which factors drive airline passenger satisfaction, and can a simple, transparent model predict it — including for passenger groups it never saw?

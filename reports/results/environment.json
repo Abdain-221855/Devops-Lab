@@ -1,0 +1,20 @@
+{
+ "rows": 129880,
+ "positive_rate": 0.43446258084385586,
+ "missing_arrival_delay": 393,
+ "python": "3.13.18",
+ "sklearn": "1.10.0",
+ "numpy": "2.5.5",
+ "pandas": "3.1.2",
+ "cpu_count": 4,
+ "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39",
+ "quick": false,
+ "n_splits": 10,
+ "bootstrap": 1000,
+ "started_utc": "2026-12-21T04:26:43Z",
+ "rows_train_file": 103904,
+ "rows_test_file": 25976,
+ "decisions": "reports/decisions.md",
+ "finished_utc": "2026-12-21T04:30:59Z",
+ "total_seconds": 256.010523511
+}

@@ -1,0 +1,114 @@
+{
+ "baseline_reported": {
+  "original_variables_accuracy": 0.875,
+  "ten_factor_accuracy": 0.85,
+  "cases": 129880,
+  "source": "Wang 2023, Tables 13 and 15 (pooled classification tables, no split)"
+ },
+ "resubstitution_all_129880": {
+  "M2": {
+   "name": "Logistic regression (22 predictors)",
+   "accuracy": 0.8744918386202648,
+   "macro_f1": 0.8716779242359312,
+   "roc_auc": 0.926578188565905
+  },
+  "M3": {
+   "name": "Logistic regression + TOTAL (baseline covariates)",
+   "accuracy": 0.8745226362796428,
+   "macro_f1": 0.8717100105505479,
+   "roc_auc": 0.9265814116799055
+  },
+  "M4": {
+   "name": "PCA(10) + logistic regression",
+   "accuracy": 0.8437788728056668,
+   "macro_f1": 0.8402108779655026,
+   "roc_auc": 0.9053991523100643
+  },
+  "M5": {
+   "name": "Histogram gradient boosting",
+   "accuracy": 0.9655913150600555,
+   "macro_f1": 0.9648410347688088,
+   "roc_auc": 0.9957435547824339
+  }
+ },
+ "heldout_10_splits": {
+  "M2": {
+   "accuracy": {
+    "mean": 0.8752425315676007,
+    "std": 0.0019266536771104163
+   },
+   "train_accuracy": {
+    "mean": 0.8742387203572528,
+    "std": 0.0004860959655234804
+   }
+  },
+  "M3": {
+   "accuracy": {
+    "mean": 0.8752348321527565,
+    "std": 0.0019583078179147297
+   },
+   "train_accuracy": {
+    "mean": 0.8742088851247306,
+    "std": 0.00047568081885174035
+   }
+  },
+  "M4": {
+   "accuracy": {
+    "mean": 0.8442793347705575,
+    "std": 0.002666352802784252
+   },
+   "train_accuracy": {
+    "mean": 0.8435652140437326,
+    "std": 0.000664280621982107
+   }
+  },
+  "M5": {
+   "accuracy": {
+    "mean": 0.9644672004927625,
+    "std": 0.0009539199024764125
+   },
+   "train_accuracy": {
+    "mean": 0.9659041037881121,
+    "std": 0.00022933016198881166
+   }
+  }
+ },
+ "official_partition_train_file_to_test_file": {
+  "M0": {
+   "name": "Majority class",
+   "accuracy": 0.5610178626424391,
+   "macro_f1": 0.3593923401316925,
+   "roc_auc": 0.5
+  },
+  "M1": {
+   "name": "One-feature rule (Type of Travel)",
+   "accuracy": 0.6835155528179858,
+   "macro_f1": 0.6777821625456222,
+   "roc_auc": 0.7103735800612603
+  },
+  "M2": {
+   "name": "Logistic regression (22 predictors)",
+   "accuracy": 0.8718817369879889,
+   "macro_f1": 0.8693098309072964,
+   "roc_auc": 0.9256018918120139
+  },
+  "M3": {
+   "name": "Logistic regression + TOTAL (baseline covariates)",
+   "accuracy": 0.8718047428395442,
+   "macro_f1": 0.8692370508700478,
+   "roc_auc": 0.9256068865188584
+  },
+  "M4": {
+   "name": "PCA(10) + logistic regression",
+   "accuracy": 0.8407376039421004,
+   "macro_f1": 0.8375672854983782,
+   "roc_auc": 0.9034644544375889
+  },
+  "M5": {
+   "name": "Histogram gradient boosting",
+   "accuracy": 0.9635817677856483,
+   "macro_f1": 0.9628886307037138,
+   "roc_auc": 0.9949837888364558
+  }
+ }
+}

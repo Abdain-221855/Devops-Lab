@@ -1,0 +1,13 @@
+\begin{table*}[!t]
+\caption{Stage 1: reproduction of the baseline study. Accuracy (\%). The baseline values come from the pooled classification tables of the baseline study (Tables 13 and 15 there), which sum to all 129,880 cases and are consistent with in-sample evaluation; the reproduced values use the same pooled 129,880 rows (in-sample), ten held-out splits (mean $\pm$ SD), and the official train-to-test partition.}
+\label{tab:repro}
+\centering\scriptsize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Model & Baseline reported & Reproduced, in-sample & Held-out, 10 splits & Official partition \\
+\midrule
+M3 Logistic regression + TOTAL (baseline: original variables) & \baseOrig{} & \resubMthree{} & \accMthree{} $\pm$ \sdMthree{} & \offMthree{} \\
+M4 PCA(10) + logistic regression (baseline: ten factors) & \baseFac{} & \resubMfour{} & \accMfour{} $\pm$ \sdMfour{} & \offMfour{} \\
+\bottomrule
+\end{tabular}
+\end{table*}

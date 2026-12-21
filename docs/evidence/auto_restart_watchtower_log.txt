@@ -1,0 +1,24 @@
+# Automatic restart on new image - captured on the AWS EC2 instance i-095ebbaee9a03ebb8 (2026-12-18T07:19Z)
+# Containers run the images published to GHCR by backend-cd.yml; Watchtower (compose.prod.yaml) polls every 30 s and recreates a container when its image changes.
+
+$ docker ps (registry images, auto-updated by Watchtower)
+NAMES                IMAGE                                              STATUS
+airline-php          ghcr.io/abdain-221855/airline-backend-php:latest   Up 44 seconds (healthy)
+airline-frontend     ghcr.io/abdain-221855/airline-frontend:latest      Up About a minute (healthy)
+airline-watchtower   containrrr/watchtower:latest                       Up About a minute (healthy)
+
+$ docker logs airline-watchtower
+time="2026-12-18T07:18:30Z" level=info msg="Watchtower 1.7.1"
+time="2026-12-18T07:18:30Z" level=info msg="Only checking containers using enable label"
+time="2026-12-18T07:18:30Z" level=info msg="Scheduling first run: 2026-12-18 07:19:00 +0000 UTC"
+time="2026-12-18T07:18:30Z" level=info msg="Note that the first check will be performed in 29 seconds"
+time="2026-12-18T07:19:04Z" level=info msg="Found new ghcr.io/abdain-221855/airline-backend-php:latest image (694f02c76e09)"
+time="2026-12-18T07:19:04Z" level=info msg="Stopping /airline-php (fc67ca3d6803) with SIGTERM"
+time="2026-12-18T07:19:05Z" level=info msg="Creating /airline-php"
+time="2026-12-18T07:19:05Z" level=info msg="Removing image ce771cee7fda"
+time="2026-12-18T07:19:05Z" level=info msg="Session done" Failed=0 Scanned=2 Updated=1 notify=no
+time="2026-12-18T07:19:31Z" level=info msg="Session done" Failed=0 Scanned=2 Updated=0 notify=no
+
+$ curl localhost/api/health
+{"status":"ok","php":"8.3.38","ml_service":"up","engine":"php-native"}
+

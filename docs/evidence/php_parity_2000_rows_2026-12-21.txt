@@ -1,0 +1,2 @@
+# Native PHP scorer versus scikit-learn on 2,000 random test records (ml-service/php_parity_check.py), 2026-12-21T06:37Z
+rows=2000 rejected=0 max_abs_diff=2.220e-16

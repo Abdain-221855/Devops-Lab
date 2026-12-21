@@ -58,13 +58,12 @@ The GitHub Pages site shows the research findings, charts and models. It is stat
 | What | Link |
 |---|---|
 | **Research manuscript (compiled PDF)** | <https://github.com/Abdain-221855/Devops-Lab/blob/main/paper/Journal_Manuscript.pdf> |
-| Manuscript LaTeX source / Overleaf upload zip | [`paper/Journal_Manuscript.tex`](paper/Journal_Manuscript.tex) · [`paper/Overleaf_Upload.zip`](paper/Overleaf_Upload.zip) |
+| Manuscript LaTeX source | [`paper/main.tex`](paper/main.tex) |
 | Dataset (train/test CSV) | <https://github.com/Abdain-221855/Devops-Lab/tree/main/dataset> |
 | Baseline paper (Wang, 2023) | <https://doi.org/10.2991/978-94-6463-210-1_43> |
 | Source dataset on Kaggle | <https://www.kaggle.com/datasets/teejmahal20/airline-passenger-satisfaction> |
 | Backend CI/CD & restart guide | [`docs/BACKEND_CD.md`](docs/BACKEND_CD.md) |
 | Findings · Methodology · Data dictionary | [`docs/FINDINGS.md`](docs/FINDINGS.md) · [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) · [`docs/DATA_DICTIONARY.md`](docs/DATA_DICTIONARY.md) |
-| **Viva preparation sheet (PHP deep-dive, Q&A, demo script)** | [`docs/VIVA_PREP.md`](docs/VIVA_PREP.md) |
 | Progress report (what is done / left) | [`docs/PROGRESS_REPORT.md`](docs/PROGRESS_REPORT.md) |
 | Evidence (screenshots and Ansible log) | [`docs/evidence/`](docs/evidence) |
 
@@ -127,7 +126,7 @@ Or use the browser UI at <http://54.153.251.175/> → **Platform** section: regi
   | 10-component PCA + logistic regression | 84.07% | 83.76% | 0.9035 |
   | Paper-table covariates incl. `TOTAL` (sensitivity) | 87.15% | 86.89% | 0.9256 |
 
-  Unseen-group generalization: 56.44% (Business held out) and 49.38% (Personal held out) accuracy vs. 41.74% / 10.17% majority baselines. These are not claimed as an exact replication of the baseline paper (see FINDINGS).
+  Unseen-group generalization (leave-one-group-out, pooled 129,880 records, `reports/results/stage4_generalisation.json`): 55.2% (business travel withheld) and 49.5% (personal travel withheld) for the logistic model, against 41.6% / 10.1% for the majority rule. These are not claimed as an exact replication of the baseline paper (see FINDINGS).
 
 ## 2. Multi-technology architecture
 
@@ -220,13 +219,27 @@ GitHub CLI helpers for the pipeline live in [`scripts/gh/`](scripts/gh) (`setup.
 
 ![Pages deploy runs](docs/evidence/ci-pages-deploy.png)
 
+### Evidence: branching, containers and the E2E log
+
+- **Branches:** `main` (production), `develop` (integration), `feature/php-backend` (feature work); the two independent CI workflows also run on `develop` and `feature/**` pushes. See <https://github.com/Abdain-221855/Devops-Lab/branches>.
+- **Automatic restart log (Watchtower on EC2):** after a push merged to `main`, CD published a new backend image and Watchtower found it, stopped and recreated `airline-php` with no failures and no manual step: [`docs/evidence/auto_restart_watchtower_log.txt`](docs/evidence/auto_restart_watchtower_log.txt)
+- **`docker compose ps` on the EC2 server, initial from-source deployment** (both containers healthy, ports, image tags `v1.0.0`, bridge network `airline-net`): [`docs/evidence/docker_compose_ps.txt`](docs/evidence/docker_compose_ps.txt)
+
+  ```text
+  NAME               IMAGE                     SERVICE       STATUS                   PORTS
+  airline-frontend   airline/frontend:v1.0.0   frontend      Up (healthy)             0.0.0.0:80->80/tcp
+  airline-php        airline/php-backend       backend-php   Up (healthy)             0.0.0.0:8000->80/tcp
+  ```
+
+- **`integration-e2e.yml` log** — container start-up and all **29 end-to-end assertions passing** (registration, login, catalog, record management, research-model prediction, result submission, CORS): [`docs/evidence/integration-e2e-log.txt`](docs/evidence/integration-e2e-log.txt) (original run: <https://github.com/Abdain-221855/Devops-Lab/actions/runs/50243024331>)
+
 ## 5. AWS EC2 & Ansible
 
 **Deployment facts**
 
 - **Live URL:** <http://54.153.251.175/> · PHP health: <http://54.153.251.175/api/health>
 - **Instance:** `i-095ebbaee9a03ebb8`, Ubuntu 24.04 LTS, `t3.small`, 20 GB gp3, region `ap-southeast-2` (Sydney), 3/3 status checks passed.
-- **How it was deployed:** [`aws/provision_ec2.sh`](aws/provision_ec2.sh) (run in AWS CloudShell) created the key pair, the Security Group and the instance; the instance's user-data script [`aws/ec2_bootstrap.sh`](aws/ec2_bootstrap.sh) installed Docker, the Compose plugin and Ansible, cloned this repository and ran `docker compose up -d --build`. [`aws/deploy.sh`](aws/deploy.sh) redeploys by hand.
+- **How it was deployed:** [`aws/provision_ec2.sh`](aws/provision_ec2.sh) (run in AWS CloudShell) created the key pair, the Security Group and the instance; the instance's user-data script [`aws/ec2_bootstrap.sh`](aws/ec2_bootstrap.sh) installed Docker, the Compose plugin and Ansible, cloned this repository and ran `docker compose up -d --build`. [`aws/deploy.sh`](aws/deploy.sh) redeploys by hand. **After the first boot the server was switched to [`compose.prod.yaml`](compose.prod.yaml): it now runs the images published to GHCR by `backend-cd.yml` and a Watchtower container replaces a container automatically whenever a new image is published (push → tests → image → live restart).**
 - **Security Group `airline-sg` inbound rules:** TCP **22** (SSH, one administrator `/32` only), TCP **80** (HTTP) and TCP **443** (HTTPS) from anywhere — nothing else. Port 8000 and the optional ML port are closed; the browser reaches the API through Nginx on port 80.
 - **Remote management:** an IAM role `airline-ssm-role` (AWS-managed policy `AmazonSSMManagedInstanceCore`) is attached so commands such as the Ansible run can be sent through AWS Systems Manager.
 
@@ -261,19 +274,19 @@ ansible-playbook install_monitoring.yml     # run 2: changed=0 (idempotent)
 
 ## 6. Research manuscript & citation
 
-IEEEtran journal-format manuscript: LaTeX source [`paper/Journal_Manuscript.tex`](paper/Journal_Manuscript.tex), bibliography [`paper/references.bib`](paper/references.bib), compiled PDF [`paper/Journal_Manuscript.pdf`](paper/Journal_Manuscript.pdf). It includes the *System Architecture, DevOps Pipeline & Reproducibility* section. Rebuild: `cd paper && latexmk -pdf Journal_Manuscript.tex`, or upload [`paper/Overleaf_Upload.zip`](paper/Overleaf_Upload.zip) to Overleaf.
+IEEEtran journal manuscript (target journal: **IEEE Access**): LaTeX source [`paper/main.tex`](paper/main.tex), bibliography [`paper/references.bib`](paper/references.bib) (34 references verified against Crossref/DataCite/OpenAlex records; see [`paper/ref_metadata.json`](paper/ref_metadata.json)), figures in [`paper/figures/`](paper/figures), compiled PDF [`paper/Journal_Manuscript.pdf`](paper/Journal_Manuscript.pdf). It contains the section *System Architecture, DevOps Pipeline & Reproducibility* (Section VII-B). Every number in the paper is generated from [`reports/results/`](reports/results) by `python reports/run_experiments.py`, `python paper/make_tables.py` and `python paper/make_figures.py`; build instructions are in [`paper/README.md`](paper/README.md), research decisions in [`reports/decisions.md`](reports/decisions.md), and the project profile and requirement audit in [`reports/project_profile.md`](reports/project_profile.md). The earlier draft is kept in `archive/2026-12-21/paper/`.
 
-Cite as: S. A. Tariq, "Reproducible Airline Passenger-Satisfaction Prediction: A Replication, an Unseen-Travel-Group Evaluation, and a Containerized PHP/Angular/ML DevOps Delivery Pipeline," DevOps Lab Capstone, 2026.
+Citation (author details to be completed): *[Author], "Reproducing and Stress-Testing Airline Passenger Satisfaction Prediction on 129,880 Survey Records: Held-Out Evaluation, Unseen-Group Generalisation and a Reproducible PHP Delivery System," manuscript prepared for IEEE Access, 2026.*
 
 ## Requirement checklist (assignment modules → where to look)
 
 | Module | Requirement | Where |
 |---|---|---|
-| 1 | Repo with dataset, separate PHP and frontend CI | [`dataset/`](dataset), `backend-ci.yml`, `frontend-ci.yml`, CI screenshots above |
-| 2 | Dockerfiles, `.dockerignore`, semantic tags, single-command Compose with bridge network and `.env` | `backend-php/`, `frontend/`, `ml-service/` Dockerfiles, [`compose.yaml`](compose.yaml), [`.env.example`](.env.example) |
-| 3 | REST API + CORS, E2E flows, combined pipeline gating deployment | [`backend-php/src`](backend-php/src), [`tests/e2e/run_e2e.sh`](tests/e2e/run_e2e.sh), `integration-e2e.yml` |
+| 1 | Repo with dataset, branching, separate PHP and frontend CI | [`dataset/`](dataset), branches `main` / `develop` / `feature/php-backend`, `backend-ci.yml`, `frontend-ci.yml`, CI screenshots in section 4 |
+| 2 | Dockerfiles, `.dockerignore`, semantic tags, single-command Compose with bridge network and `.env` | `backend-php/`, `frontend/`, `ml-service/` Dockerfiles + `.dockerignore`, [`compose.yaml`](compose.yaml), [`.env.example`](.env.example), **[`docker compose ps` output from EC2](docs/evidence/docker_compose_ps.txt)** |
+| 3 | REST API + CORS, E2E flows, combined pipeline gating deployment | [`backend-php/src`](backend-php/src), [`tests/e2e/run_e2e.sh`](tests/e2e/run_e2e.sh), `integration-e2e.yml`, **[E2E pipeline log (29 assertions)](docs/evidence/integration-e2e-log.txt)**, live UI at the top |
 | 4 | EC2 with Docker/Compose, least-privilege Security Group, public URL | Section 5 and the live links at the top |
-| 5 | Idempotent Ansible playbook + LaTeX manuscript and PDF | [`ansible/`](ansible), [`docs/evidence/ansible_run_output.txt`](docs/evidence/ansible_run_output.txt), [`paper/`](paper) |
+| 5 | Idempotent Ansible playbook + LaTeX manuscript and PDF | [`ansible/`](ansible), [`docs/evidence/ansible_run_output.txt`](docs/evidence/ansible_run_output.txt), [`paper/main.tex`](paper/main.tex), [`paper/Journal_Manuscript.pdf`](paper/Journal_Manuscript.pdf) |
 
 ## Repository layout
 
@@ -285,7 +298,8 @@ dataset/       train.csv, test.csv, preprocessing scripts
 ansible/       inventory.ini, install_monitoring.yml
 aws/           EC2 provisioning, bootstrap and deploy scripts
 scripts/gh/    GitHub CLI automation (setup, deploy, status)
-paper/         LaTeX manuscript, bibliography, figures, compiled PDF
+paper/         LaTeX manuscript (main.tex), bibliography, figures, build scripts, compiled PDF
+reports/       experiment script, result files (JSON), decision log, project profile
 src/ notebooks/ tests/ docs/   research workflow, Python + E2E tests, methodology, findings, evidence
 .github/workflows/   backend-ci, frontend-ci, backend-cd, integration-e2e, deploy-pages
 compose.yaml  compose.prod.yaml  .env.example  README.md
@@ -297,5 +311,5 @@ compose.yaml  compose.prod.yaml  .env.example  README.md
 
 - The live site uses plain HTTP and a non-reserved public IP; a domain, TLS and an Elastic IP would be the next production steps.
 - SQLite is used for users, sessions and submissions (fine for this demo, not for several backend instances).
-- The first green **Backend CD** run published the container image; restarting containers automatically on each new image needs Watchtower, a self-hosted runner or SSH secrets configured (see [`docs/BACKEND_CD.md`](docs/BACKEND_CD.md)); the live EC2 stack currently runs the image built from source at first boot.
+- Automatic restart on the live server is done with **Watchtower** (it polls the registry every 30 s). The `restart-self-hosted` and `restart-ssh` jobs in `backend-cd.yml` are alternatives and stay skipped unless `DEPLOY_MODE` is set (see [`docs/BACKEND_CD.md`](docs/BACKEND_CD.md)).
 - Review licensing and privacy before publishing derived data.

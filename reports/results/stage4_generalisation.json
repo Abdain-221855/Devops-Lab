@@ -1,0 +1,706 @@
+{
+ "folds": [
+  {
+   "group_variable": "Type of Travel",
+   "held_out_level": "Business travel",
+   "test_rows": 89693,
+   "train_rows": 40187,
+   "actual_positive_rate": 0.5837244824010792,
+   "train_positive_rate": 0.10132629954960559,
+   "models": {
+    "M0": {
+     "accuracy": 0.4162755175989208,
+     "macro_f1": 0.29392269542627725,
+     "roc_auc": 0.5,
+     "predicted_positive_rate": 0.0,
+     "accuracy_ci95": [
+      0.41327639838114455,
+      0.4193666172388035
+     ]
+    },
+    "M1": {
+     "accuracy": 0.4162755175989208,
+     "macro_f1": 0.29392269542627725,
+     "roc_auc": 0.5,
+     "predicted_positive_rate": 0.0,
+     "accuracy_ci95": [
+      0.4131643495033057,
+      0.41925261726110175
+     ]
+    },
+    "M2_with_group_feature": {
+     "accuracy": 0.5522616034696131,
+     "macro_f1": 0.5288296952965033,
+     "roc_auc": 0.6409273414715071,
+     "predicted_positive_rate": 0.19327037784442488,
+     "accuracy_ci95": [
+      0.5489614574158519,
+      0.555417646862074
+     ]
+    },
+    "M2_group_feature_removed": {
+     "accuracy": 0.5134737381958459,
+     "macro_f1": 0.45912003141186764,
+     "roc_auc": 0.6382630098543107,
+     "predicted_positive_rate": 0.09927196102259932,
+     "accuracy_ci95": [
+      0.5102181887103787,
+      0.5170085736902545
+     ]
+    },
+    "M5_with_group_feature": {
+     "accuracy": 0.5958547489770663,
+     "macro_f1": 0.5739624707527092,
+     "roc_auc": 0.7258894966712498,
+     "predicted_positive_rate": 0.18959116096016412,
+     "accuracy_ci95": [
+      0.592542617595576,
+      0.5991325967466803
+     ]
+    },
+    "M5_group_feature_removed": {
+     "accuracy": 0.5958547489770663,
+     "macro_f1": 0.5739624707527092,
+     "roc_auc": 0.7258894966712498,
+     "predicted_positive_rate": 0.18959116096016412,
+     "accuracy_ci95": [
+      0.5927207251402005,
+      0.5989882153568283
+     ]
+    },
+    "M2_in_distribution_reference": {
+     "accuracy": 0.8641768882910039,
+     "std_over_splits": 0.002060651756002585
+    },
+    "M5_in_distribution_reference": {
+     "accuracy": 0.9670781236485402,
+     "std_over_splits": 0.0012354245526662185
+    }
+   }
+  },
+  {
+   "group_variable": "Type of Travel",
+   "held_out_level": "Personal Travel",
+   "test_rows": 40187,
+   "train_rows": 89693,
+   "actual_positive_rate": 0.10132629954960559,
+   "train_positive_rate": 0.5837244824010792,
+   "models": {
+    "M0": {
+     "accuracy": 0.10132629954960559,
+     "macro_f1": 0.09200388621523306,
+     "roc_auc": 0.5,
+     "predicted_positive_rate": 1.0,
+     "accuracy_ci95": [
+      0.09831475352726006,
+      0.10413815412944484
+     ]
+    },
+    "M1": {
+     "accuracy": 0.10132629954960559,
+     "macro_f1": 0.09200388621523306,
+     "roc_auc": 0.5,
+     "predicted_positive_rate": 1.0,
+     "accuracy_ci95": [
+      0.09814118993704432,
+      0.10433722348022993
+     ]
+    },
+    "M2_with_group_feature": {
+     "accuracy": 0.49493617338940454,
+     "macro_f1": 0.42036864816704905,
+     "roc_auc": 0.6161543144076701,
+     "predicted_positive_rate": 0.540000497673377,
+     "accuracy_ci95": [
+      0.4905547813969692,
+      0.4998911339487894
+     ]
+    },
+    "M2_group_feature_removed": {
+     "accuracy": 0.4966282628710777,
+     "macro_f1": 0.4213118542214922,
+     "roc_auc": 0.6162029543259403,
+     "predicted_positive_rate": 0.5379102694901337,
+     "accuracy_ci95": [
+      0.4912776519770075,
+      0.5013113693482968
+     ]
+    },
+    "M5_with_group_feature": {
+     "accuracy": 0.4607957797297634,
+     "macro_f1": 0.4143608485175452,
+     "roc_auc": 0.8024147886839329,
+     "predicted_positive_rate": 0.6170901037648991,
+     "accuracy_ci95": [
+      0.45554470351108567,
+      0.46577313559111155
+     ]
+    },
+    "M5_group_feature_removed": {
+     "accuracy": 0.4607957797297634,
+     "macro_f1": 0.4143608485175452,
+     "roc_auc": 0.8024147886839329,
+     "predicted_positive_rate": 0.6170901037648991,
+     "accuracy_ci95": [
+      0.4560168711274791,
+      0.4654490258043646
+     ]
+    },
+    "M2_in_distribution_reference": {
+     "accuracy": 0.899944169444326,
+     "std_over_splits": 0.002094354808939136
+    },
+    "M5_in_distribution_reference": {
+     "accuracy": 0.9586438351464807,
+     "std_over_splits": 0.0007841834382860583
+    }
+   }
+  },
+  {
+   "group_variable": "Class",
+   "held_out_level": "Business",
+   "test_rows": 62160,
+   "train_rows": 67720,
+   "actual_positive_rate": 0.6944337194337195,
+   "train_positive_rate": 0.19583579444772592,
+   "models": {
+    "M0": {
+     "accuracy": 0.30556628056628055,
+     "macro_f1": 0.2340488454050324,
+     "roc_auc": 0.5,
+     "predicted_positive_rate": 0.0,
+     "accuracy_ci95": [
+      0.3018174871299871,
+      0.3091059362934363
+     ]
+    },
+    "M1": {
+     "accuracy": 0.30556628056628055,
+     "macro_f1": 0.2340488454050324,
+     "roc_auc": 0.5584993429231824,
+     "predicted_positive_rate": 0.0,
+     "accuracy_ci95": [
+      0.3019618725868726,
+      0.3093480534105534
+     ]
+    },
+    "M2_with_group_feature": {
+     "accuracy": 0.634443371943372,
+     "macro_f1": 0.6303375651684365,
+     "roc_auc": 0.7701099383696208,
+     "predicted_positive_rate": 0.4109555984555985,
+     "accuracy_ci95": [
+      0.6308232786357786,
+      0.6382722007722008
+     ]
+    },
+    "M2_group_feature_removed": {
+     "accuracy": 0.5920527670527671,
+     "macro_f1": 0.5915448375052473,
+     "roc_auc": 0.7699482152229336,
+     "predicted_positive_rate": 0.34083011583011585,
+     "accuracy_ci95": [
+      0.5880952380952381,
+      0.5958502252252252
+     ]
+    },
+    "M5_with_group_feature": {
+     "accuracy": 0.8235682110682111,
+     "macro_f1": 0.8139905566557442,
+     "roc_auc": 0.944493694585313,
+     "predicted_positive_rate": 0.532480694980695,
+     "accuracy_ci95": [
+      0.8205916184041184,
+      0.8268343790218791
+     ]
+    },
+    "M5_group_feature_removed": {
+     "accuracy": 0.8208655083655083,
+     "macro_f1": 0.8112801154171991,
+     "roc_auc": 0.9348994368308164,
+     "predicted_positive_rate": 0.5309362934362934,
+     "accuracy_ci95": [
+      0.8179050032175031,
+      0.8240669240669241
+     ]
+    },
+    "M2_in_distribution_reference": {
+     "accuracy": 0.873313734732192,
+     "std_over_splits": 0.002686341089689207
+    },
+    "M5_in_distribution_reference": {
+     "accuracy": 0.9783121293279139,
+     "std_over_splits": 0.0008841506528223648
+    }
+   }
+  },
+  {
+   "group_variable": "Class",
+   "held_out_level": "Eco",
+   "test_rows": 58309,
+   "train_rows": 71571,
+   "actual_positive_rate": 0.1876725719871718,
+   "train_positive_rate": 0.6355227676014028,
+   "models": {
+    "M0": {
+     "accuracy": 0.1876725719871718,
+     "macro_f1": 0.15801709697914862,
+     "roc_auc": 0.5,
+     "predicted_positive_rate": 1.0,
+     "accuracy_ci95": [
+      0.184310312301703,
+      0.19091435284432937
+     ]
+    },
+    "M1": {
+     "accuracy": 0.6382891148879247,
+     "macro_f1": 0.5778553154328423,
+     "roc_auc": 0.6591314019359756,
+     "predicted_positive_rate": 0.43396388207652337,
+     "accuracy_ci95": [
+      0.6343771973451783,
+      0.64216544615754
+     ]
+    },
+    "M2_with_group_feature": {
+     "accuracy": 0.8559742063832342,
+     "macro_f1": 0.7488538422128825,
+     "roc_auc": 0.797421011016041,
+     "predicted_positive_rate": 0.1592378535046048,
+     "accuracy_ci95": [
+      0.8531092970210431,
+      0.8587014869059665
+     ]
+    },
+    "M2_group_feature_removed": {
+     "accuracy": 0.8584095079661802,
+     "macro_f1": 0.7475781954707251,
+     "roc_auc": 0.7963017871192133,
+     "predicted_positive_rate": 0.14970244730659074,
+     "accuracy_ci95": [
+      0.8554588485482516,
+      0.8613593098835515
+     ]
+    },
+    "M5_with_group_feature": {
+     "accuracy": 0.9440909636591264,
+     "macro_f1": 0.9027888833348773,
+     "roc_auc": 0.9814848580914127,
+     "predicted_positive_rate": 0.1605069543295203,
+     "accuracy_ci95": [
+      0.942254626215507,
+      0.9458578435575984
+     ]
+    },
+    "M5_group_feature_removed": {
+     "accuracy": 0.9424445625889657,
+     "macro_f1": 0.9006276031088497,
+     "roc_auc": 0.9801814518950616,
+     "predicted_positive_rate": 0.16362825635836664,
+     "accuracy_ci95": [
+      0.9404208612735598,
+      0.9441428424428476
+     ]
+    },
+    "M2_in_distribution_reference": {
+     "accuracy": 0.8787560209201521,
+     "std_over_splits": 0.0029936473237549195
+    },
+    "M5_in_distribution_reference": {
+     "accuracy": 0.9509583241871523,
+     "std_over_splits": 0.001768029019598504
+    }
+   }
+  },
+  {
+   "group_variable": "Class",
+   "held_out_level": "Eco Plus",
+   "test_rows": 9411,
+   "train_rows": 120469,
+   "actual_positive_rate": 0.24641377111890342,
+   "train_positive_rate": 0.44915289410553755,
+   "models": {
+    "M0": {
+     "accuracy": 0.7535862288810966,
+     "macro_f1": 0.4297400472641338,
+     "roc_auc": 0.5,
+     "predicted_positive_rate": 0.0,
+     "accuracy_ci95": [
+      0.7451917968334927,
+      0.7623020932950803
+     ]
+    },
+    "M1": {
+     "accuracy": 0.641802146424397,
+     "macro_f1": 0.6212943764750736,
+     "roc_auc": 0.7051652135781148,
+     "predicted_positive_rate": 0.5208798214854957,
+     "accuracy_ci95": [
+      0.6323424715758156,
+      0.6516841993411965
+     ]
+    },
+    "M2_with_group_feature": {
+     "accuracy": 0.8399744979279566,
+     "macro_f1": 0.7915761626910407,
+     "roc_auc": 0.8592582377558835,
+     "predicted_positive_rate": 0.271703325895229,
+     "accuracy_ci95": [
+      0.8320051004144087,
+      0.8474126022739348
+     ]
+    },
+    "M2_group_feature_removed": {
+     "accuracy": 0.8524067580490915,
+     "macro_f1": 0.7993900677244345,
+     "roc_auc": 0.8585906731391066,
+     "predicted_positive_rate": 0.23950695994049517,
+     "accuracy_ci95": [
+      0.8454972904048453,
+      0.8593135692274997
+     ]
+    },
+    "M5_with_group_feature": {
+     "accuracy": 0.9562214429922431,
+     "macro_f1": 0.9387235745324299,
+     "roc_auc": 0.9884940413519158,
+     "predicted_positive_rate": 0.2192115609393263,
+     "accuracy_ci95": [
+      0.9521809584528743,
+      0.9603681861651259
+     ]
+    },
+    "M5_group_feature_removed": {
+     "accuracy": 0.952821166719796,
+     "macro_f1": 0.9343798055178651,
+     "roc_auc": 0.9876322390843243,
+     "predicted_positive_rate": 0.22346190627988524,
+     "accuracy_ci95": [
+      0.9482520454786951,
+      0.9571777706938689
+     ]
+    },
+    "M2_in_distribution_reference": {
+     "accuracy": 0.8661924043195505,
+     "std_over_splits": 0.007115119893930263
+    },
+    "M5_in_distribution_reference": {
+     "accuracy": 0.9569577240441504,
+     "std_over_splits": 0.002705638625272967
+    }
+   }
+  },
+  {
+   "group_variable": "Customer Type",
+   "held_out_level": "Loyal Customer",
+   "test_rows": 106100,
+   "train_rows": 23780,
+   "actual_positive_rate": 0.478114985862394,
+   "train_positive_rate": 0.2396972245584525,
+   "models": {
+    "M0": {
+     "accuracy": 0.521885014137606,
+     "macro_f1": 0.3429201347602061,
+     "roc_auc": 0.5,
+     "predicted_positive_rate": 0.0,
+     "accuracy_ci95": [
+      0.5188871347785108,
+      0.5249505183788878
+     ]
+    },
+    "M1": {
+     "accuracy": 0.521885014137606,
+     "macro_f1": 0.3429201347602061,
+     "roc_auc": 0.7847662159452484,
+     "predicted_positive_rate": 0.0,
+     "accuracy_ci95": [
+      0.5191227615457116,
+      0.5247422243166824
+     ]
+    },
+    "M2_with_group_feature": {
+     "accuracy": 0.6260791705937795,
+     "macro_f1": 0.5786327814901946,
+     "roc_auc": 0.7383031843471672,
+     "predicted_positive_rate": 0.18632422243166824,
+     "accuracy_ci95": [
+      0.6232327992459944,
+      0.6288140904806786
+     ]
+    },
+    "M2_group_feature_removed": {
+     "accuracy": 0.5925541941564562,
+     "macro_f1": 0.5104453465149912,
+     "roc_auc": 0.732311226573311,
+     "predicted_positive_rate": 0.11234684260131951,
+     "accuracy_ci95": [
+      0.589575164938737,
+      0.5955155513666353
+     ]
+    },
+    "M5_with_group_feature": {
+     "accuracy": 0.6992648444863336,
+     "macro_f1": 0.6675768099949806,
+     "roc_auc": 0.7720826619509161,
+     "predicted_positive_rate": 0.21313854853911404,
+     "accuracy_ci95": [
+      0.6964936380772856,
+      0.7020841187558907
+     ]
+    },
+    "M5_group_feature_removed": {
+     "accuracy": 0.6992648444863336,
+     "macro_f1": 0.6675768099949806,
+     "roc_auc": 0.7720826619509161,
+     "predicted_positive_rate": 0.21313854853911404,
+     "accuracy_ci95": [
+      0.6966347785108388,
+      0.7020263901979265
+     ]
+    },
+    "M2_in_distribution_reference": {
+     "accuracy": 0.8832340912960991,
+     "std_over_splits": 0.002721307914474114
+    },
+    "M5_in_distribution_reference": {
+     "accuracy": 0.9693989651415021,
+     "std_over_splits": 0.001073216138870984
+    }
+   }
+  },
+  {
+   "group_variable": "Customer Type",
+   "held_out_level": "disloyal Customer",
+   "test_rows": 23780,
+   "train_rows": 106100,
+   "actual_positive_rate": 0.2396972245584525,
+   "train_positive_rate": 0.478114985862394,
+   "models": {
+    "M0": {
+     "accuracy": 0.7603027754415476,
+     "macro_f1": 0.4319159101767797,
+     "roc_auc": 0.5,
+     "predicted_positive_rate": 0.0,
+     "accuracy_ci95": [
+      0.7547928931875526,
+      0.7653069806560134
+     ]
+    },
+    "M1": {
+     "accuracy": 0.24545836837678722,
+     "macro_f1": 0.20283041737707772,
+     "roc_auc": 0.501866655022512,
+     "predicted_positive_rate": 0.991547518923465,
+     "accuracy_ci95": [
+      0.2400336417157275,
+      0.25122056349873845
+     ]
+    },
+    "M2_with_group_feature": {
+     "accuracy": 0.5696804037005887,
+     "macro_f1": 0.5571568067728139,
+     "roc_auc": 0.77814586244372,
+     "predicted_positive_rate": 0.5921362489486964,
+     "accuracy_ci95": [
+      0.5631612699747687,
+      0.5758641715727503
+     ]
+    },
+    "M2_group_feature_removed": {
+     "accuracy": 0.6010933557611439,
+     "macro_f1": 0.5824873400852879,
+     "roc_auc": 0.7782160281788542,
+     "predicted_positive_rate": 0.5492010092514719,
+     "accuracy_ci95": [
+      0.5949957947855341,
+      0.607359125315391
+     ]
+    },
+    "M5_with_group_feature": {
+     "accuracy": 0.6196383515559294,
+     "macro_f1": 0.6081543420613231,
+     "roc_auc": 0.8505826637944418,
+     "predicted_positive_rate": 0.5891084945332212,
+     "accuracy_ci95": [
+      0.6135376366694701,
+      0.6259051724137931
+     ]
+    },
+    "M5_group_feature_removed": {
+     "accuracy": 0.6196383515559294,
+     "macro_f1": 0.6081543420613231,
+     "roc_auc": 0.8505826637944418,
+     "predicted_positive_rate": 0.5891084945332212,
+     "accuracy_ci95": [
+      0.6134545836837678,
+      0.625609756097561
+     ]
+    },
+    "M2_in_distribution_reference": {
+     "accuracy": 0.8396799864405036,
+     "std_over_splits": 0.00527063957796564
+    },
+    "M5_in_distribution_reference": {
+     "accuracy": 0.9425266757080388,
+     "std_over_splits": 0.002591239972827237
+    }
+   }
+  },
+  {
+   "group_variable": "Gender",
+   "held_out_level": "Female",
+   "test_rows": 65899,
+   "train_rows": 63981,
+   "actual_positive_rate": 0.42897464301430976,
+   "train_positive_rate": 0.44011503415076353,
+   "models": {
+    "M0": {
+     "accuracy": 0.5710253569856902,
+     "macro_f1": 0.36347303654048624,
+     "roc_auc": 0.5,
+     "predicted_positive_rate": 0.0,
+     "accuracy_ci95": [
+      0.5674441190306377,
+      0.5749571313676991
+     ]
+    },
+    "M1": {
+     "accuracy": 0.6719677081594562,
+     "macro_f1": 0.6668546336609513,
+     "roc_auc": 0.7037667727646004,
+     "predicted_positive_rate": 0.694911910651148,
+     "accuracy_ci95": [
+      0.6683557413617809,
+      0.6758072960135966
+     ]
+    },
+    "M2_with_group_feature": {
+     "accuracy": 0.8472966205860484,
+     "macro_f1": 0.8457663841579689,
+     "roc_auc": 0.9199690848277435,
+     "predicted_positive_rate": 0.47141838267652014,
+     "accuracy_ci95": [
+      0.8444589447487822,
+      0.8500747355802061
+     ]
+    },
+    "M2_group_feature_removed": {
+     "accuracy": 0.8672969240807903,
+     "macro_f1": 0.8640631561759368,
+     "roc_auc": 0.919969599040282,
+     "predicted_positive_rate": 0.41678932912487293,
+     "accuracy_ci95": [
+      0.864610236877646,
+      0.8698770087558233
+     ]
+    },
+    "M5_with_group_feature": {
+     "accuracy": 0.9594227530008043,
+     "macro_f1": 0.9583481237810001,
+     "roc_auc": 0.9936511597368161,
+     "predicted_positive_rate": 0.4104007648067497,
+     "accuracy_ci95": [
+      0.9578442009742181,
+      0.9608495576564136
+     ]
+    },
+    "M5_group_feature_removed": {
+     "accuracy": 0.9594227530008043,
+     "macro_f1": 0.9583481237810001,
+     "roc_auc": 0.9936511597368161,
+     "predicted_positive_rate": 0.4104007648067497,
+     "accuracy_ci95": [
+      0.9580262978193903,
+      0.960879907130609
+     ]
+    },
+    "M2_in_distribution_reference": {
+     "accuracy": 0.8742379173782566,
+     "std_over_splits": 0.0033218864716403605
+    },
+    "M5_in_distribution_reference": {
+     "accuracy": 0.9651541798648005,
+     "std_over_splits": 0.0008784885546318578
+    }
+   }
+  },
+  {
+   "group_variable": "Gender",
+   "held_out_level": "Male",
+   "test_rows": 63981,
+   "train_rows": 65899,
+   "actual_positive_rate": 0.44011503415076353,
+   "train_positive_rate": 0.42897464301430976,
+   "models": {
+    "M0": {
+     "accuracy": 0.5598849658492365,
+     "macro_f1": 0.35892708636012943,
+     "roc_auc": 0.5,
+     "predicted_positive_rate": 0.0,
+     "accuracy_ci95": [
+      0.5557274815960989,
+      0.564058861224426
+     ]
+    },
+    "M1": {
+     "accuracy": 0.6906581641424798,
+     "macro_f1": 0.6856484408675241,
+     "roc_auc": 0.7160496070701858,
+     "predicted_positive_rate": 0.6861255685281568,
+     "accuracy_ci95": [
+      0.6871098451102671,
+      0.6940658164142479
+     ]
+    },
+    "M2_with_group_feature": {
+     "accuracy": 0.859333239555493,
+     "macro_f1": 0.8582351504859769,
+     "roc_auc": 0.9286974393747934,
+     "predicted_positive_rate": 0.4718744627311233,
+     "accuracy_ci95": [
+      0.8567543489473437,
+      0.8616327503477595
+     ]
+    },
+    "M2_group_feature_removed": {
+     "accuracy": 0.8755255466466607,
+     "macro_f1": 0.8730315954269978,
+     "roc_auc": 0.9287021275329752,
+     "predicted_positive_rate": 0.4197339835263594,
+     "accuracy_ci95": [
+      0.8729618949375596,
+      0.8779797908754161
+     ]
+    },
+    "M5_with_group_feature": {
+     "accuracy": 0.9625044935215142,
+     "macro_f1": 0.9617997952665255,
+     "roc_auc": 0.9947327179703234,
+     "predicted_positive_rate": 0.4240633938200403,
+     "accuracy_ci95": [
+      0.9609098794954752,
+      0.9639897000672074
+     ]
+    },
+    "M5_group_feature_removed": {
+     "accuracy": 0.9625044935215142,
+     "macro_f1": 0.9617997952665255,
+     "roc_auc": 0.9947327179703234,
+     "predicted_positive_rate": 0.4240633938200403,
+     "accuracy_ci95": [
+      0.9610974351760679,
+      0.9639580500461075
+     ]
+    },
+    "M2_in_distribution_reference": {
+     "accuracy": 0.876279044808516,
+     "std_over_splits": 0.0017295502013172223
+    },
+    "M5_in_distribution_reference": {
+     "accuracy": 0.9637603226297558,
+     "std_over_splits": 0.001279339984127447
+    }
+   }
+  }
+ ]
+}

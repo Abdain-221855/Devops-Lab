@@ -54,3 +54,29 @@ airline-frontend           : ok=3    changed=0    unreachable=0    failed=0    s
 airline-php                : ok=3    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
 
 
+
+===== RUN 3: after the frontend container was recreated (output retained in AWS Systems Manager command history; requested 2026-12-18T06:55:18Z, command 47543b4f) =====
+PLAY [Install and verify monitoring tooling inside all application containers] ***
+
+TASK [Install missing monitoring packages (apt or apk, only if absent)] ********
+ok: [airline-php]
+changed: [airline-frontend]
+
+TASK [Verify every diagnostic command is available] ****************************
+ok: [airline-php]
+ok: [airline-frontend]
+
+TASK [Report verified tooling per container] ***********************************
+ok: [airline-php] => {
+    "msg": "airline-php: ['htop -> /usr/bin/htop', 'curl -> /usr/bin/curl', 'netstat -> /usr/bin/netstat']"
+}
+ok: [airline-frontend] => {
+    "msg": "airline-frontend: ['htop -> /usr/bin/htop', 'curl -> /usr/bin/curl', 'netstat -> /bin/netstat']"
+}
+
+PLAY RECAP *********************************************************************
+airline-frontend           : ok=3    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+airline-php                : ok=3    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+ui:200
+{"status":"ok","php":"8.3.38","ml_service":"up","engine":"php-native"}

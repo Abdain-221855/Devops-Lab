@@ -1,0 +1,18 @@
+# Output captured on the AWS EC2 instance i-095ebbaee9a03ebb8 (ap-southeast-2), 2026-12-18T07:03Z
+
+$ docker compose ps
+NAME               IMAGE                                                                     COMMAND                  SERVICE       CREATED          STATUS                    PORTS
+airline-frontend   airline/frontend:v1.0.0                                                   "/docker-entrypoint.…"   frontend      8 minutes ago    Up 8 minutes (healthy)    0.0.0.0:80->80/tcp, [::]:80->80/tcp
+airline-php        sha256:1e7dad3bef1df12e6104f4ac8369716ef0121c980d0cd4bdc997c327c8b38202   "docker-php-entrypoi…"   backend-php   58 minutes ago   Up 57 minutes (healthy)   0.0.0.0:8000->80/tcp, [::]:8000->80/tcp
+
+$ docker images --filter reference=airline/*
+REPOSITORY            TAG       SIZE
+airline/frontend      v1.0.0    75.7MB
+airline/php-backend   v1.0.0    747MB
+
+$ docker network ls | grep airline
+4795a1608683   devops-lab_airline-net   bridge    local
+
+$ curl -s localhost/api/health
+{"status":"ok","php":"8.3.38","ml_service":"up","engine":"php-native"}
+

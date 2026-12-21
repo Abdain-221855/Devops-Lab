@@ -1,0 +1,17 @@
+\begin{table*}[!t]
+\caption{Stage 2: models and reference baselines on ten identical stratified 80/20 splits (mean $\pm$ SD of accuracy; other columns are means). Subgroup accuracy is for business and personal travel passengers.}
+\label{tab:models}
+\centering\scriptsize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Model & Accuracy (\%) & Macro-F1 (\%) & ROC-AUC & Train accuracy (\%) & Business / personal travel (\%) & Fit time (s) \\
+\midrule
+Majority class & \accMzero $\pm$ \sdMzero & \foneMzero & \aucMzero & \trainMzero & \accMzeroTB / \accMzeroTP & \fitMzero \\
+Travel-type rule & \accMone $\pm$ \sdMone & \foneMone & \aucMone & \trainMone & \accMoneTB / \accMoneTP & \fitMone \\
+PCA(10) + logistic regression & \accMfour $\pm$ \sdMfour & \foneMfour & \aucMfour & \trainMfour & \accMfourTB / \accMfourTP & \fitMfour \\
+Logistic regression & \accMtwo $\pm$ \sdMtwo & \foneMtwo & \aucMtwo & \trainMtwo & \accMtwoTB / \accMtwoTP & \fitMtwo \\
+Logistic regression + TOTAL & \accMthree $\pm$ \sdMthree & \foneMthree & \aucMthree & \trainMthree & \accMthreeTB / \accMthreeTP & \fitMthree \\
+Gradient boosting & \accMfive $\pm$ \sdMfive & \foneMfive & \aucMfive & \trainMfive & \accMfiveTB / \accMfiveTP & \fitMfive \\
+\bottomrule
+\end{tabular}
+\end{table*}

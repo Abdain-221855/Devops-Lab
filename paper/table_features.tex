@@ -1,0 +1,21 @@
+\begin{table}[!t]
+\caption{Top ten inputs of the selected (logistic) model by permutation importance: mean drop in held-out accuracy (percentage points, $\pm$ SD over ten splits) when the column is shuffled. The last column gives the same measure for the gradient boosting model.}
+\label{tab:features}
+\centering\small
+\begin{tabular}{@{}rp{2.55cm}cc@{}}
+\toprule
+Rank & Input & Logistic & Boosting \\
+\midrule
+1 & \impNameA & \impMeanA $\pm$ \impSdA & 17.52 \\
+2 & \impNameB & \impMeanB $\pm$ \impSdB & 7.82 \\
+3 & \impNameC & \impMeanC $\pm$ \impSdC & 3.22 \\
+4 & \impNameD & \impMeanD $\pm$ \impSdD & 14.50 \\
+5 & \impNameE & \impMeanE $\pm$ \impSdE & 2.67 \\
+6 & \impNameF & \impMeanF $\pm$ \impSdF & 0.56 \\
+7 & \impNameG & \impMeanG $\pm$ \impSdG & 0.12 \\
+8 & \impNameH & \impMeanH $\pm$ \impSdH & 0.89 \\
+9 & \impNameI & \impMeanI $\pm$ \impSdI & 0.12 \\
+10 & \impNameJ & \impMeanJ $\pm$ \impSdJ & 2.00 \\
+\bottomrule
+\end{tabular}
+\end{table}

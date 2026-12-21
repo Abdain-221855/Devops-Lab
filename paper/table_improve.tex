@@ -1,0 +1,16 @@
+\begin{table}[!t]
+\caption{Stage 3: paired differences in accuracy (percentage points, first model minus second) over ten identical splits, with 95\% bootstrap intervals and the number of splits won by the first model. Verdicts follow the rule fixed before the experiment (n.s.: not separable).}
+\label{tab:improve}
+\centering\scriptsize
+\begin{tabular}{@{}lrcrl@{}}
+\toprule
+Comparison & Mean & 95\% interval & Won & Verdict \\
+\midrule
+Logistic vs.\ baseline & \dMtwovMthree & [\loMtwovMthree, \hiMtwovMthree] & 3/10 & n.s. \\
+PCA(10) vs.\ baseline & \dMfourvMthree & [\loMfourvMthree, \hiMfourvMthree] & 0/10 & worse \\
+Boosting vs.\ baseline & \dMfivevMthree & [\loMfivevMthree, \hiMfivevMthree] & 10/10 & better \\
+Rule vs.\ baseline & \dMonevMthree & [\loMonevMthree, \hiMonevMthree] & 0/10 & worse \\
+Boosting vs.\ logistic & \dMfivevMtwo & [\loMfivevMtwo, \hiMfivevMtwo] & 10/10 & better \\
+\bottomrule
+\end{tabular}
+\end{table}

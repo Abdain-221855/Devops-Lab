@@ -1,0 +1,17 @@
+\begin{table}[!t]
+\caption{Dataset summary. Counts and shares are computed from the two source files.}
+\label{tab:dataset}
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & Train file & Test file & Pooled \\
+\midrule
+Records & \nRowsTrain & \nRowsTest & \nRowsAll \\
+Satisfied (\%) & \pSatTrain & \pSatTest & \pSatAll \\
+Missing arrival delay & \nMissTrain & \nMissTest & \nMissAll \\
+\midrule
+Predictors & \multicolumn{3}{c}{22: 4 categorical, 4 numeric, 14 ratings} \\
+Target & \multicolumn{3}{c}{satisfied $=1$, otherwise $0$} \\
+\bottomrule
+\end{tabular}
+\end{table}

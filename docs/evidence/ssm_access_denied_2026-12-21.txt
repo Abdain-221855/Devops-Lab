@@ -1,0 +1,12 @@
+# Systems Manager remote-command attempts on the instance, read on 2026-12-21T06:24Z
+# The latency-measurement script and a trivial 'echo hello' both ended with status Failed / AccessDenied; an earlier command on 2026-12-18 succeeded.
+
+2026-12-21T04:32:56.230000+00:00	Failed	AccessDenied
+2026-12-21T04:32:19.375000+00:00	Failed	AccessDenied
+2026-12-18T07:30:28.642000+00:00	Success	Success
+2026-12-18T07:18:50.402000+00:00	Success	Success
+2026-12-18T07:03:27.581000+00:00	Success	Success
+2026-12-18T06:55:18.014000+00:00	Success	Success
+
+$ aws ssm describe-instance-information (PingStatus)
+Online	Ubuntu	24.04

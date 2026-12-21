@@ -1,20 +1,20 @@
 \begin{table*}[!t]
-\caption{Stage 4: leave-one-group-out generalisation. Accuracy (\%) of models trained on all passengers outside the held-out group. ``Satisfied'' is the actual share in the held-out group; ``Predicted'' is the share the logistic model labelled satisfied; ``No variable'' is the logistic model with the grouping variable removed. The interval is a 95\% bootstrap interval over held-out passengers. The last column repeats the logistic model on the same group when the group was seen in training (ten-split mean).}
+\caption{Stage 4: leave-one-group-out generalisation. Accuracy (\%) of models trained on all passengers outside the held-out group. ``Actual'' is the share satisfied in the held-out group, ``Training'' the share among the remaining (training) passengers, and ``Predicted'' the share the logistic model (M2) labelled satisfied; ``M2 no variable'' removes the grouping variable from the inputs. The interval is a 95\% bootstrap interval over held-out passengers. The last column repeats M2 on the same group when it was seen in training (ten-split mean).}
 \label{tab:generalisation}
 \centering\scriptsize\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}lrccccccc@{}}
+\begin{tabular}{@{}lrcccccccc@{}}
 \toprule
-Held-out group & Rows & Satisfied (\%) & Predicted (\%) & Majority & Logistic (95\% interval) & No variable & Boosting & Logistic, seen \\
+Held-out group & Rows & Actual (\%) & Training (\%) & Predicted (\%) & M0 & M2 [95\% interval] & M2 no variable & M5 & M2 seen \\
 \midrule
-Travel: business & \growsTB & \gactTB & \gppTB & \gzeroTB & \gtwoTB (54.9--55.5) & \gtworTB & \gfiveTB & \gintwoTB \\
-Travel: personal & \growsTP & \gactTP & \gppTP & \gzeroTP & \gtwoTP (49.1--50.0) & \gtworTP & \gfiveTP & \gintwoTP \\
-Class: business & \growsCB & \gactCB & \gppCB & \gzeroCB & \gtwoCB (63.1--63.8) & \gtworCB & \gfiveCB & \gintwoCB \\
-Class: eco & \growsCE & \gactCE & \gppCE & \gzeroCE & \gtwoCE (85.3--85.9) & \gtworCE & \gfiveCE & \gintwoCE \\
-Class: eco plus & \growsCP & \gactCP & \gppCP & \gzeroCP & \gtwoCP (83.2--84.7) & \gtworCP & \gfiveCP & \gintwoCP \\
-Customer: loyal & \growsCL & \gactCL & \gppCL & \gzeroCL & \gtwoCL (62.3--62.9) & \gtworCL & \gfiveCL & \gintwoCL \\
-Customer: disloyal & \growsCD & \gactCD & \gppCD & \gzeroCD & \gtwoCD (56.3--57.6) & \gtworCD & \gfiveCD & \gintwoCD \\
-Gender: female & \growsGF & \gactGF & \gppGF & \gzeroGF & \gtwoGF (84.4--85.0) & \gtworGF & \gfiveGF & \gintwoGF \\
-Gender: male & \growsGM & \gactGM & \gppGM & \gzeroGM & \gtwoGM (85.7--86.2) & \gtworGM & \gfiveGM & \gintwoGM \\
+Travel: business & \growsTB{} & \gactTB{} & \gtrainTB{} & \gppTB{} & \gzeroTB{} & \gtwoTB{} [54.9, 55.5] & \gtworTB{} & \gfiveTB{} & \gintwoTB{} \\
+Travel: personal & \growsTP{} & \gactTP{} & \gtrainTP{} & \gppTP{} & \gzeroTP{} & \gtwoTP{} [49.1, 50.0] & \gtworTP{} & \gfiveTP{} & \gintwoTP{} \\
+Class: business & \growsCB{} & \gactCB{} & \gtrainCB{} & \gppCB{} & \gzeroCB{} & \gtwoCB{} [63.1, 63.8] & \gtworCB{} & \gfiveCB{} & \gintwoCB{} \\
+Class: eco & \growsCE{} & \gactCE{} & \gtrainCE{} & \gppCE{} & \gzeroCE{} & \gtwoCE{} [85.3, 85.9] & \gtworCE{} & \gfiveCE{} & \gintwoCE{} \\
+Class: eco plus & \growsCP{} & \gactCP{} & \gtrainCP{} & \gppCP{} & \gzeroCP{} & \gtwoCP{} [83.2, 84.7] & \gtworCP{} & \gfiveCP{} & \gintwoCP{} \\
+Customer: loyal & \growsCL{} & \gactCL{} & \gtrainCL{} & \gppCL{} & \gzeroCL{} & \gtwoCL{} [62.3, 62.9] & \gtworCL{} & \gfiveCL{} & \gintwoCL{} \\
+Customer: disloyal & \growsCD{} & \gactCD{} & \gtrainCD{} & \gppCD{} & \gzeroCD{} & \gtwoCD{} [56.3, 57.6] & \gtworCD{} & \gfiveCD{} & \gintwoCD{} \\
+Gender: female & \growsGF{} & \gactGF{} & \gtrainGF{} & \gppGF{} & \gzeroGF{} & \gtwoGF{} [84.4, 85.0] & \gtworGF{} & \gfiveGF{} & \gintwoGF{} \\
+Gender: male & \growsGM{} & \gactGM{} & \gtrainGM{} & \gppGM{} & \gzeroGM{} & \gtwoGM{} [85.7, 86.2] & \gtworGM{} & \gfiveGM{} & \gintwoGM{} \\
 \bottomrule
 \end{tabular}
 \end{table*}

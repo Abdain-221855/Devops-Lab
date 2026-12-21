@@ -18,7 +18,7 @@ macros: dict[str, str] = {}
 
 def pc(x, d=2): return f"{100 * x:.{d}f}"
 def pp(x, d=2):
-    if abs(100 * x) < 0.005:
+    if abs(100 * x) < 0.5 * 10 ** (-d):
         return f"{0:.{d}f}"
     return f"{100 * x:.{d}f}".replace("-", "$-$")
 def mac(name, value): macros[name] = value
@@ -58,7 +58,9 @@ for c in M: mac(f"off{c}", pc(off[c]["accuracy"])); mac(f"offAuc{c}", f"{off[c][
 mac("baseOrig", "87.5"); mac("baseFac", "85.0")
 cmp_ = s3["comparisons"]
 for k, v in cmp_.items():
-    mac(f"ad{k.replace('_vs_', 'v')}", f"{abs(100 * v['mean_difference']):.2f}"); mac(f"d{k.replace('_vs_', 'v')}", pp(v["mean_difference"])); mac(f"lo{k.replace('_vs_', 'v')}", pp(v["ci95"][0])); mac(f"hi{k.replace('_vs_', 'v')}", pp(v["ci95"][1]))
+    dd = 3 if k == "M2_vs_M3" else 2
+    mac(f"ad{k.replace('_vs_', 'v')}", f"{abs(100 * v['mean_difference']):.{dd}f}"); mac(f"d{k.replace('_vs_', 'v')}", pp(v["mean_difference"], dd)); mac(f"lo{k.replace('_vs_', 'v')}", pp(v["ci95"][0], dd)); mac(f"hi{k.replace('_vs_', 'v')}", pp(v["ci95"][1], dd))
+    mac(f"lost{k.replace('_vs_', 'v')}", str(v["n_splits"] - v["splits_won"] - v["splits_tied"]))
     mac(f"won{k.replace('_vs_', 'v')}", str(v["splits_won"])); mac(f"tie{k.replace('_vs_', 'v')}", str(v["splits_tied"]))
 mac("sdBase", pc(s3["baseline_split_sd"]))
 for m_ in ("M2", "M5"):
@@ -73,6 +75,9 @@ for (g, lvl), key in {("Type of Travel", "Business travel"): "TB", ("Type of Tra
     mac(f"g0{key}", fa(g, lvl, "M0")); mac(f"gin2{key}", fa(g, lvl, "M2_in_distribution_reference")); mac(f"gin5{key}", fa(g, lvl, "M5_in_distribution_reference"))
     mac(f"gpp{key}", pc(f["M2_with_group_feature"]["predicted_positive_rate"], 1)); mac(f"gact{key}", pc(folds[(g, lvl)]["actual_positive_rate"], 1))
     mac(f"grows{key}", f"{folds[(g, lvl)]['test_rows']:,}".replace(",", "{,}"))
+mac("binomSE", f"{100 * (M['M2']['accuracy']['mean'] * (1 - M['M2']['accuracy']['mean']) / len(te) ) ** 0.5:.2f}")
+for (g, lvl), key in {("Type of Travel", "Business travel"): "TB", ("Type of Travel", "Personal Travel"): "TP", ("Class", "Business"): "CB", ("Class", "Eco"): "CE", ("Class", "Eco Plus"): "CP", ("Customer Type", "Loyal Customer"): "CL", ("Customer Type", "disloyal Customer"): "CD", ("Gender", "Female"): "GF", ("Gender", "Male"): "GM"}.items():
+    mac(f"gtrain{key}", pc(folds[(g, lvl)]["train_positive_rate"], 1))
 mac("gmean2", pc(sum(f["models"]["M2_with_group_feature"]["accuracy"] for f in s4["folds"]) / 9, 1))
 mac("gmean5", pc(sum(f["models"]["M5_with_group_feature"]["accuracy"] for f in s4["folds"]) / 9, 1))
 mac("gmean0", pc(sum(f["models"]["M0"]["accuracy"] for f in s4["folds"]) / 9, 1))
@@ -91,7 +96,7 @@ for c in M: mac(f"gapabs{c}", f"{abs(100 * M[c]['generalisation_gap']['mean']):.
 mac("imp5Top", imp["M5"][0]["feature"]); mac("imp5TopV", pc(imp["M5"][0]["mean"]))
 
 # ---------------------------------------------------------------- tables
-NAME = {"M0": "Majority class", "M1": "Travel-type rule", "M2": "Logistic regression", "M3": "Logistic regression + TOTAL", "M4": "PCA(10) + logistic regression", "M5": "Gradient boosting"}
+NAME = {"M0": "M0 Majority class", "M1": "M1 Travel-type rule", "M2": "M2 Logistic regression", "M3": "M3 Logistic regression + TOTAL", "M4": "M4 PCA(10) + logistic regression", "M5": "M5 Gradient boosting"}
 T = []
 
 T.append(r"""\begin{table}[!t]
@@ -114,7 +119,7 @@ Target & \multicolumn{3}{c}{satisfied $=1$, otherwise $0$} \\
 
 rowsIII = []
 for c, bl in (("M3", r"\baseOrig"), ("M4", r"\baseFac")):
-    nm = "Logistic regression with TOTAL (baseline: original variables)" if c == "M3" else "PCA(10) + logistic regression (baseline: ten factors)"
+    nm = "M3 Logistic regression + TOTAL (baseline: original variables)" if c == "M3" else "M4 PCA(10) + logistic regression (baseline: ten factors)"
     rowsIII.append(f"{nm} & {bl} & \\resub{c} & \\acc{c} $\\pm$ \\sd{c} & \\off{c} \\\\")
 T.append(r"""\begin{table*}[!t]
 \caption{Stage 1: reproduction of the baseline study. Accuracy (\%). The baseline values are the pooled, in-sample classification tables of the baseline study (Tables 13 and 15 there); the reproduced values use the same pooled 129,880 rows (in-sample), ten held-out splits (mean $\pm$ SD), and the official train-to-test partition.}
@@ -148,12 +153,12 @@ Model & Accuracy (\%) & Macro-F1 (\%) & ROC-AUC & Train accuracy (\%) & Business
 def verdict_short(v):
     return {"better": "better", "worse": "worse"}.get(v, "n.s.")
 rowsV = []
-for k, label in (("M2_vs_M3", "Logistic vs.\\ baseline"), ("M4_vs_M3", "PCA(10) vs.\\ baseline"), ("M5_vs_M3", "Boosting vs.\\ baseline"),
-                 ("M1_vs_M3", "Rule vs.\\ baseline"), ("M5_vs_M2", "Boosting vs.\\ logistic")):
+for k, label in (("M2_vs_M3", "M2 vs.\\ M3"), ("M4_vs_M3", "M4 vs.\\ M3"), ("M5_vs_M3", "M5 vs.\\ M3"),
+                 ("M1_vs_M3", "M1 vs.\\ M3"), ("M5_vs_M2", "M5 vs.\\ M2")):
     v = cmp_[k]; kk = k.replace("_vs_", "v")
     rowsV.append(f"{label} & \\d{kk} & [\\lo{kk}, \\hi{kk}] & {v['splits_won']}/{v['n_splits']} & {verdict_short(v['verdict'])} \\\\")
 T.append(r"""\begin{table}[!t]
-\caption{Stage 3: paired differences in accuracy (percentage points, first model minus second) over ten identical splits, with 95\% bootstrap intervals and the number of splits won by the first model. Verdicts follow the rule fixed before the experiment (n.s.: not separable).}
+\caption{Stage 3: paired differences in accuracy (percentage points, first model minus second) over ten identical splits, with 95\% bootstrap intervals and the number of splits won by the first model. Verdicts follow the decision rule of Section~IV-F, which was written before the experiments but not pre-registered (n.s.: not separable).}
 \label{tab:improve}
 \centering\scriptsize
 \begin{tabular}{@{}lrcrl@{}}
@@ -172,7 +177,7 @@ for i in range(10):
     g = imp5.get(name)
     rowsVI.append(f"{i + 1} & \\impName{L} & \\impMean{L} $\\pm$ \\impSd{L} & " + (f"{pc(g['mean'])}" if g else "--") + r" \\")
 T.append(r"""\begin{table}[!t]
-\caption{Top ten inputs of the selected (logistic) model by permutation importance: mean drop in held-out accuracy (percentage points, $\pm$ SD over ten splits) when the column is shuffled. The last column gives the same measure for the gradient boosting model.}
+\caption{Top ten inputs of the deployed logistic regression (M2) by permutation importance: mean drop in held-out accuracy (percentage points, $\pm$ SD over ten splits) when the column is shuffled. The last column gives the same measure for gradient boosting (M5).}
 \label{tab:features}
 \centering\small
 \begin{tabular}{@{}rp{2.55cm}cc@{}}
@@ -190,14 +195,14 @@ order = [("Type of Travel", "Business travel", "TB", "Travel: business"), ("Type
 rowsVII = []
 for g, lvl, k, lab in order:
     ci = folds[(g, lvl)]["models"]["M2_with_group_feature"]["accuracy_ci95"]
-    rowsVII.append(f"{lab} & \\grows{k} & \\gact{k} & \\gpp{k} & \\g0{k} & \\g2{k} ({pc(ci[0], 1)}--{pc(ci[1], 1)}) & \\g2r{k} & \\g5{k} & \\gin2{k} \\\\")
+    rowsVII.append(f"{lab} & \\grows{k} & \\gact{k} & \\gtrain{k} & \\gpp{k} & \\g0{k} & \\g2{k} [{pc(ci[0], 1)}, {pc(ci[1], 1)}] & \\g2r{k} & \\g5{k} & \\gin2{k} \\\\")
 T.append(r"""\begin{table*}[!t]
-\caption{Stage 4: leave-one-group-out generalisation. Accuracy (\%) of models trained on all passengers outside the held-out group. ``Satisfied'' is the actual share in the held-out group; ``Predicted'' is the share the logistic model labelled satisfied; ``No variable'' is the logistic model with the grouping variable removed. The interval is a 95\% bootstrap interval over held-out passengers. The last column repeats the logistic model on the same group when the group was seen in training (ten-split mean).}
+\caption{Stage 4: leave-one-group-out generalisation. Accuracy (\%) of models trained on all passengers outside the held-out group. ``Actual'' is the share satisfied in the held-out group, ``Training'' the share among the remaining (training) passengers, and ``Predicted'' the share the logistic model (M2) labelled satisfied; ``M2 no variable'' removes the grouping variable from the inputs. The interval is a 95\% bootstrap interval over held-out passengers. The last column repeats M2 on the same group when it was seen in training (ten-split mean).}
 \label{tab:generalisation}
 \centering\scriptsize\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}lrccccccc@{}}
+\begin{tabular}{@{}lrcccccccc@{}}
 \toprule
-Held-out group & Rows & Satisfied (\%) & Predicted (\%) & Majority & Logistic (95\% interval) & No variable & Boosting & Logistic, seen \\
+Held-out group & Rows & Actual (\%) & Training (\%) & Predicted (\%) & M0 & M2 [95\% interval] & M2 no variable & M5 & M2 seen \\
 \midrule
 """ + "\n".join(rowsVII) + r"""
 \bottomrule
@@ -206,7 +211,9 @@ Held-out group & Rows & Satisfied (\%) & Predicted (\%) & Majority & Logistic (9
 
 WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]
 def fixnames(text: str) -> str:
-    """LaTeX control sequences cannot contain digits: spell them out (accM2 -> accMtwo)."""
+    """LaTeX control sequences cannot contain digits: spell them out (accM2 -> accMtwo). A generated macro followed by a space gets {}
+    so that the space is not swallowed by TeX."""
+    text = re.sub(r"\\(\w+)(?=\s)", lambda m: m.group(0) + "{}" if m.group(1) in macros else m.group(0), text)
     return re.sub(r"\\[A-Za-z][A-Za-z0-9]*", lambda m: re.sub(r"\d", lambda d: WORDS[int(d.group())], m.group()), text)
 
 

@@ -39,3 +39,20 @@ No decision D1 to D16 was changed after seeing results. The following numbers di
 
 The new values are the ones reproducible with one command and are the ones used in the manuscript; the older values are quoted only where the text says so.
 
+
+## Post-review corrections (2026-12-21, review round 1)
+
+Five independent reviews of the compiled manuscript led to these changes; none altered a result file.
+
+| Finding | Change |
+|---|---|
+| D8 said PCA replaced the baseline's factor analysis. The baseline text (its Section 4.1.5) shows its ten factors were extracted by principal components and then rotated orthogonally. An orthogonal rotation does not change a fitted logistic model, so M4 is a close analogue, not a different method. | The paper now says so; the 0.62-point gap to the baseline's 85.0 percent is attributed to the baseline's variable selection and handling of correlated ratings, not to the method, and is stated as not separable. |
+| The baseline's "21 variables" are forward-selected; its Table 14 lists 20 variables plus a constant. | "All variables" removed from the paper. |
+| The baseline study describes no hold-out and its Tables 13 and 15 sum to 129,880. | The paper says its figures are "consistent with" in-sample evaluation. |
+| Prose claims about unseen groups were stronger than Table VII (for example "predicted share always between prior and truth", "both models lose most accuracy for class"). | Rewritten from the Stage 4 file: five of nine folds have the predicted share closer to the training share; economy classes and gender transfer well; boosting wins 8 of 9 folds; both models are below the majority rule for disloyal customers. |
+| The gender control: removing the grouping variable raises M2 accuracy by about 2 points for gender, so the unseen-level encoding costs a few points. | Stated in the paper (at most 4.2 points in any fold). |
+| Table V row M2 versus M3 printed an interval [0.00, 0.01] although the interval spans zero. | Printed with three decimals. |
+| The combined workflow does not gate the PHP image: `backend-cd.yml` needs only its own tests. | Paper now says the gate covers the frontend image and the SSH job, lists the gap in the Limitations and Future Work. The workflow was not changed (verify-and-report rule). |
+| Observed software facts were not in the repository (21 December instance state, Systems Manager access error, third Ansible run, workflow timing, unit-test counts). | Saved as `docs/evidence/ec2_state_2026-12-21.txt`, `ssm_access_denied_2026-12-21.txt`, `ansible_run_output.txt` (run 3 appended), `cd_to_watchtower_timing.txt`, `unit_tests_2026-12-21.txt`. |
+| Reference corrections (volume/issue of Hong 2023, print year 2010 of Ben-David et al., author capitalisation, journal abbreviation, acronym protection, Kaggle author). Kaiser (1974) removed because its cited claim could not be confirmed from the record. | `paper/build_bib.py`; 34 references. |
+| Related Work statements about three unread, title-only studies and about "the records used here". | Reduced to what the titles and abstracts state; Table I cells marked n.r. |

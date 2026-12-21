@@ -1,0 +1,10 @@
+# PHPUnit PHPUnit 9.6.17  run on 2026-12-21T06:24Z (system PHPUnit 9.6 with a hand-written autoloader; the pipeline uses PHPUnit 11 via Composer)
+
+Time: 00:00.733, Memory: 6.00 MB
+
+OK (13 tests, 106 assertions)
+
+----------------------------------------------------------------------
+Ran 10 tests in 2.110s
+
+OK

@@ -15,14 +15,15 @@ KEYS = {
  "10.1023/A:1010933404324": "breiman2001", "10.1214/aos/1176344552": "efron1979", "10.1098/rsta.2015.0202": "jolliffe2016",
  "10.1016/j.patrec.2005.10.010": "fawcett2006", "10.1016/j.ipm.2009.03.002": "sokolova2009", "10.1023/A:1024068626366": "nadeau2003",
  "10.1145/2382577.2382579": "kaufman2012", "10.1111/ecog.02881": "roberts2017", "10.1007/s10994-009-5152-4": "bendavid2010",
- "10.1186/1472-6947-12-8": "figueroa2012", "10.1007/BF02291575": "kaiser1974", "10.1109/ACCESS.2017.2685629": "shahin2017",
+ "10.1186/1472-6947-12-8": "figueroa2012", "10.1109/ACCESS.2017.2685629": "shahin2017",
  "10.1109/ACCESS.2023.3262138": "kreuzberger2023", "10.1126/science.1213847": "peng2011", "10.1371/journal.pcbi.1003285": "sandve2013",
 }
 JOURNAL = {
  "Service Business": "Serv. Bus.", "Research in Transportation Business & Management": "Res. Transp. Bus. Manag.", "Applied Sciences": "Appl. Sci.",
  "Journal of Air Transport Management": "J. Air Transp. Manag.", "Data Analytics and Applied Mathematics (DAAM)": "Data Anal. Appl. Math.",
  "Jurnal Informatika Ekonomi Bisnis": "J. Inform. Ekon. Bisnis", "Journal of the Royal Statistical Society: Series B (Methodological)": "J. Roy. Statist. Soc. B, Methodol.",
- "The Annals of Statistics": "Ann. Statist.", "Machine Learning": "Mach. Learn.", "Philosophical Transactions of the Royal Society A: Mathematical, Physical and Engineering Sciences": "Philos. Trans. Roy. Soc. A, Math. Phys. Eng. Sci.",
+ "The Annals of Statistics": "Ann. Statist.", "Machine Learning": "Mach. Learn.", "Journal of the Royal Statistical Society Series B: Statistical Methodology": "J. Roy. Statist. Soc. B",
+ "Philosophical Transactions of the Royal Society A: Mathematical, Physical and Engineering Sciences": "Philos. Trans. Roy. Soc. A, Math. Phys. Eng. Sci.",
  "Pattern Recognition Letters": "Pattern Recognit. Lett.", "Information Processing & Management": "Inf. Process. Manage.",
  "ACM Transactions on Knowledge Discovery from Data": "ACM Trans. Knowl. Discov. Data", "Ecography": "Ecography", "BMC Medical Informatics and Decision Making": "BMC Med. Inform. Decis. Mak.",
  "Psychometrika": "Psychometrika", "IEEE Access": "IEEE Access", "Science": "Science", "PLoS Computational Biology": "PLoS Comput. Biol.",
@@ -47,10 +48,15 @@ def authors(m):
         fam, giv = a.get("family", ""), a.get("given", "")
         if fam.isupper() and len(fam) > 3: fam = fam.title()
         if giv.isupper() and len(giv) > 3: giv = giv.title()
-        out.append(tex(f"{fam}, {giv}" if giv else fam))
+        fam = fam[:1].upper() + fam[1:]
+        out.append(tex(f"{fam}, {giv}" if giv else "{" + fam + "}"))   # no given name in the record: keep the name unsplit
     return " and ".join(out)
+PROTECT = ["MLOps", "ROC", "US", "Bayes", "COVID", "XGBoost", "SHAP", "Kaggle", "IoT"]
 def title(m):
     t = clean((m.get("title") or [""])[0]).rstrip(".")
+    for w in PROTECT:
+        t = re.sub(r"(?<![\w{])" + w + r"(?![\w}])", "{" + w + "}", t)
+    t = t.replace("K-Nearest", "{K}-Nearest").replace("Neighbour", "{N}eighbour")
     return "{" + t + "}"
 def pages(m):
     p = m.get("page")
@@ -59,20 +65,22 @@ def pages(m):
 entries = []
 for doi, key in KEYS.items():
     m = rec[doi]; typ = m.get("type"); f = []
-    year = m["issued"]["date-parts"][0][0]
+    year = {"10.1007/s10994-009-5152-4": 2010}.get(doi, m["issued"]["date-parts"][0][0])   # print year 2010 (Crossref published-print 2010-05)
     f.append(("author", authors(m))); f.append(("title", title(m)))
     cont = raw((m.get("container-title") or [""])[0])
     if doi in BOOKTITLE:
         et = "inproceedings"; f.append(("booktitle", BOOKTITLE[doi]))
     elif doi == "10.2991/978-94-6463-210-1_43":
-        et = "inproceedings"; f.append(("booktitle", "Proc. 4th Int. Conf. E-Commerce Internet Technol. (ECIT 2023), Atlantis Highlights Eng., vol. 18"))
-        f.append(("publisher", "Atlantis Press"))
+        et = "inproceedings"; f.append(("booktitle", "Proc. 4th Int. Conf. E-Commerce Internet Technol. (ECIT 2023)"))
+        f.append(("series", "Atlantis Highlights Eng.")); f.append(("volume", "18")); f.append(("publisher", "Atlantis Press"))
     elif doi == "10.1002/9781118548387":
         et = "book"; f.append(("publisher", "Wiley")); f.append(("edition", "3rd")); f.append(("address", "Hoboken, NJ, USA"))
     else:
         et = "article"; f.append(("journal", JOURNAL.get(cont, tex(cont.replace("&", r"\&")))))
-        if m.get("volume"): f.append(("volume", m["volume"]))
-        if m.get("issue"): f.append(("number", m["issue"]))
+        vol, iss = m.get("volume"), m.get("issue")
+        if doi == "10.15282/daam.v4i1.9071": vol, iss = "4", "1"   # volume/issue from OpenAlex record (Crossref has pages only)
+        if vol: f.append(("volume", vol))
+        if iss: f.append(("number", iss))
     pg = pages(m)
     if pg and et != "book":
         if doi in ("10.1186/1472-6947-12-8",): f.append(("note", "{A}rt. no. 8"))
@@ -92,7 +100,8 @@ for doi, key in KEYS.items():
 def fmt(et, key, f):
     lines = [f"@{et}{{{key},"]
     for k, v in f:
-        if k == "month": lines.append(f"  month = {v},")
+        if k == "author": lines.append("  author = {" + v + "},")
+        elif k == "month": lines.append(f"  month = {v},")
         elif k == "doi": lines.append(f"  doi = {{{v}}},")
         elif v.startswith("{") and k != "note": lines.append(f"  {k} = {v},")
         else: lines.append(f"  {k} = {{{v}}},")
@@ -101,7 +110,7 @@ def fmt(et, key, f):
 
 manual = r'''
 @misc{kaggle2020,
-  author = {{Kaggle user teejmahal20}},
+  author = {Klein, TJ},
   title = {{A}irline {P}assenger {S}atisfaction},
   howpublished = {Kaggle dataset},
   url = {https://www.kaggle.com/datasets/teejmahal20/airline-passenger-satisfaction},

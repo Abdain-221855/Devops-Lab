@@ -28,4 +28,6 @@ Observed test counts: PHPUnit 13 tests / 106 assertions (as recorded during the 
 | "Improvement experiment" for a new method | Stage 3 compares each alternative with the baseline's model under the pre-set rule; the project's own contribution is Stage 4, not a better classifier | The repository's contribution is an evaluation protocol and a deployed system, not a new classifier. |
 | Feature table of 10 named features | 22 named inputs exist; top 10 shown | Applies directly. |
 | Browser tests and Ansible inside the combined pipeline, deploy-job timing, live latency | Not present or not measurable; reported as gaps | Verify-and-report rule (prompt section 3). |
-| Crossref verification | Hosts allowed by the owner during this task | Needed for reference checks. |
+| Crossref verification | Hosts (Crossref, DataCite, OpenAlex, doi.org) allowed by the owner during this task | Needed for reference and abstract checks. |
+| "PCA is not a replication of factor analysis" (decision D8) | Corrected after review: the baseline's factors come from principal components plus orthogonal rotation | See `reports/decisions.md`, post-review corrections. |
+| Combined workflow gates deployment | True for the frontend image and the SSH job only; the PHP image is published by `backend-cd.yml` after its own tests | Verified in `.github/workflows/backend-cd.yml`; reported as a gap, workflow not changed. |

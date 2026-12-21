@@ -1,0 +1,226 @@
+{
+ "M2": [
+  {
+   "feature": "Type of Travel",
+   "mean": 0.11518555589775177,
+   "std": 0.0010575174239437037
+  },
+  {
+   "feature": "Customer Type",
+   "mean": 0.04575454265475824,
+   "std": 0.000686311172704807
+  },
+  {
+   "feature": "Online boarding",
+   "mean": 0.04262858022790268,
+   "std": 0.0012010165824537047
+  },
+  {
+   "feature": "Inflight wifi service",
+   "mean": 0.019757468432399138,
+   "std": 0.0009813957248473524
+  },
+  {
+   "feature": "Checkin service",
+   "mean": 0.009765937788728061,
+   "std": 0.0006148207603396523
+  },
+  {
+   "feature": "On-board service",
+   "mean": 0.009320911610717589,
+   "std": 0.0007575066076371994
+  },
+  {
+   "feature": "Leg room service",
+   "mean": 0.006456729288574073,
+   "std": 0.0006018165252568842
+  },
+  {
+   "feature": "Class",
+   "mean": 0.0064197720973206114,
+   "std": 0.0008916322791850378
+  },
+  {
+   "feature": "Arrival Delay in Minutes",
+   "mean": 0.005386510625192496,
+   "std": 0.0007535835466086598
+  },
+  {
+   "feature": "Cleanliness",
+   "mean": 0.004217739451801674,
+   "std": 0.0004892720840305095
+  },
+  {
+   "feature": "Baggage handling",
+   "mean": 0.0021381275023098258,
+   "std": 0.0005601385300494186
+  },
+  {
+   "feature": "Departure/Arrival time convenient",
+   "mean": 0.0018139821373575637,
+   "std": 0.0005372110036652631
+  },
+  {
+   "feature": "Inflight service",
+   "mean": 0.0015029257776409109,
+   "std": 0.0006842985340919898
+  },
+  {
+   "feature": "Departure Delay in Minutes",
+   "mean": 0.0013366184170003127,
+   "std": 0.0005367571527183866
+  },
+  {
+   "feature": "Ease of Online booking",
+   "mean": 0.0012811826301201191,
+   "std": 0.00033168505640690445
+  },
+  {
+   "feature": "Age",
+   "mean": 0.0010178626424391778,
+   "std": 0.000479577343972468
+  },
+  {
+   "feature": "Inflight entertainment",
+   "mean": 0.0002817985833076731,
+   "std": 0.0004414510230025188
+  },
+  {
+   "feature": "Food and drink",
+   "mean": 0.0002456113335386512,
+   "std": 0.00025002887344367585
+  },
+  {
+   "feature": "Seat comfort",
+   "mean": 0.00019941484447182355,
+   "std": 0.0003933397204684266
+  },
+  {
+   "feature": "Gate location",
+   "mean": 0.0001470588235294268,
+   "std": 0.00026191719891492356
+  },
+  {
+   "feature": "Flight Distance",
+   "mean": 0.00010625192485371527,
+   "std": 0.0002805753350017668
+  },
+  {
+   "feature": "Gender",
+   "mean": 8.39236218047379e-05,
+   "std": 0.00019432275029380964
+  }
+ ],
+ "M5": [
+  {
+   "feature": "Type of Travel",
+   "mean": 0.17515937788728056,
+   "std": 0.006081320480536026
+  },
+  {
+   "feature": "Inflight wifi service",
+   "mean": 0.14495303356944872,
+   "std": 0.001978898571296575
+  },
+  {
+   "feature": "Customer Type",
+   "mean": 0.07818678780412688,
+   "std": 0.0018245373246961764
+  },
+  {
+   "feature": "Baggage handling",
+   "mean": 0.03259008315368031,
+   "std": 0.0016589645519426589
+  },
+  {
+   "feature": "Online boarding",
+   "mean": 0.03220896211887897,
+   "std": 0.0014630376232094833
+  },
+  {
+   "feature": "Inflight service",
+   "mean": 0.026766245765321828,
+   "std": 0.0014533899523318443
+  },
+  {
+   "feature": "Checkin service",
+   "mean": 0.026744687403757305,
+   "std": 0.0012354579574278867
+  },
+  {
+   "feature": "Seat comfort",
+   "mean": 0.024996150292577755,
+   "std": 0.0019116449575743454
+  },
+  {
+   "feature": "Cleanliness",
+   "mean": 0.019958423159839846,
+   "std": 0.001413912980309565
+  },
+  {
+   "feature": "Class",
+   "mean": 0.008855097012627036,
+   "std": 0.0008014499548438254
+  },
+  {
+   "feature": "Gate location",
+   "mean": 0.006627656298121334,
+   "std": 0.0010591091719693863
+  },
+  {
+   "feature": "On-board service",
+   "mean": 0.005564367108099773,
+   "std": 0.001469959024004628
+  },
+  {
+   "feature": "Age",
+   "mean": 0.004839082229750531,
+   "std": 0.0005309836879053127
+  },
+  {
+   "feature": "Inflight entertainment",
+   "mean": 0.0036656914074530292,
+   "std": 0.0005676075604655519
+  },
+  {
+   "feature": "Ease of Online booking",
+   "mean": 0.001609947643979055,
+   "std": 0.000521346982004875
+  },
+  {
+   "feature": "Flight Distance",
+   "mean": 0.0012295965506621464,
+   "std": 0.000177404275687208
+  },
+  {
+   "feature": "Arrival Delay in Minutes",
+   "mean": 0.0012141977209731934,
+   "std": 0.0003367470916833959
+  },
+  {
+   "feature": "Leg room service",
+   "mean": 0.0011587619340929912,
+   "std": 0.0003952574598840462
+  },
+  {
+   "feature": "Departure/Arrival time convenient",
+   "mean": 0.0007422235910070785,
+   "std": 0.0002637403933329387
+  },
+  {
+   "feature": "Food and drink",
+   "mean": 0.0002687095780720661,
+   "std": 0.0001267977242704178
+  },
+  {
+   "feature": "Departure Delay in Minutes",
+   "mean": 9.393286110255029e-05,
+   "std": 0.0001396688849729128
+  },
+  {
+   "feature": "Gender",
+   "mean": 3.6187249769004115e-05,
+   "std": 6.800423380600182e-05
+  }
+ ]
+}

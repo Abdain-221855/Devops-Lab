@@ -1,0 +1,66 @@
+{
+ "M2": [
+  {
+   "fraction": 0.1,
+   "train_rows": 10390,
+   "accuracy_mean": 0.8745187865722206,
+   "accuracy_std": 0.0019923863135400737
+  },
+  {
+   "fraction": 0.25,
+   "train_rows": 25976,
+   "accuracy_mean": 0.8747305204804435,
+   "accuracy_std": 0.002281490777627217
+  },
+  {
+   "fraction": 0.5,
+   "train_rows": 51952,
+   "accuracy_mean": 0.8748614105327995,
+   "accuracy_std": 0.0019345987447797455
+  },
+  {
+   "fraction": 0.75,
+   "train_rows": 77928,
+   "accuracy_mean": 0.8751732368340006,
+   "accuracy_std": 0.001982277449155027
+  },
+  {
+   "fraction": 1.0,
+   "train_rows": 103904,
+   "accuracy_mean": 0.8752425315676007,
+   "accuracy_std": 0.0019266536771104163
+  }
+ ],
+ "M5": [
+  {
+   "fraction": 0.1,
+   "train_rows": 10390,
+   "accuracy_mean": 0.9564636587619342,
+   "accuracy_std": 0.002002953933585413
+  },
+  {
+   "fraction": 0.25,
+   "train_rows": 25976,
+   "accuracy_mean": 0.9608330766861718,
+   "accuracy_std": 0.0014873583199690745
+  },
+  {
+   "fraction": 0.5,
+   "train_rows": 51952,
+   "accuracy_mean": 0.9628387742531569,
+   "accuracy_std": 0.001409697468248045
+  },
+  {
+   "fraction": 0.75,
+   "train_rows": 77928,
+   "accuracy_mean": 0.9637434554973823,
+   "accuracy_std": 0.0009980902190564512
+  },
+  {
+   "fraction": 1.0,
+   "train_rows": 103904,
+   "accuracy_mean": 0.9644672004927625,
+   "accuracy_std": 0.0009539199024764125
+  }
+ ]
+}

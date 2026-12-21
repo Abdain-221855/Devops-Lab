@@ -35,7 +35,7 @@ fig.tight_layout(pad=0.4); fig.savefig(OUT / "fig_learning_curve.pdf"); plt.clos
 # Fig: model comparison over splits -------------------------------------------------------------------------------
 ps = pd.read_csv(RES / "per_split_metrics.csv")
 fig, ax = plt.subplots(figsize=(COL, 2.5))
-codes = ["M0", "M1", "M4", "M2", "M3", "M5"]
+codes = ["M0", "M1", "M2", "M3", "M4", "M5"]
 for i, m in enumerate(codes):
     d = 100 * ps[ps.model == m].accuracy.to_numpy()
     ax.scatter(np.full(len(d), i) + np.linspace(-0.15, 0.15, len(d)), d, s=6, color=C[m], zorder=3)
@@ -72,7 +72,8 @@ act = [100 * f["actual_positive_rate"] for f in s4]; pred = [100 * f["models"]["
 ax.scatter(act, pred, s=14, color=C["M2"], zorder=3)
 for f, a, p in zip(s4, act, pred):
     lab = (f["group_variable"].replace("Type of Travel", "Travel").replace("Customer Type", "Customer") + ": " + f["held_out_level"].replace(" Customer", "").replace(" travel", "").replace(" Travel", ""))
-    if abs(a - p) > 12: ax.annotate(lab, (a, p), textcoords="offset points", xytext=(3, 3), fontsize=7)
+    OFF = {"Customer: Loyal": (-4, -9), "Travel: Business": (4, 3), "Class: Business": (4, -9), "Travel: Personal": (5, -10), "Customer: disloyal": (5, 4)}
+    if abs(a - p) > 12: ax.annotate(lab, (a, p), textcoords="offset points", xytext=OFF.get(lab, (3, 3)), fontsize=6.5, ha="left" if OFF.get(lab, (3, 3))[0] > 0 else "right")
 ax.plot([0, 80], [0, 80], color="gray", lw=0.6, ls="--"); ax.set_xlim(0, 80); ax.set_ylim(0, 80)
 ax.set_xlabel("Actual share satisfied in held-out group (%)"); ax.set_ylabel("Share predicted satisfied (%)"); ax.grid(lw=0.3)
 fig.tight_layout(pad=0.4); fig.savefig(OUT / "fig_shift_rates.pdf"); plt.close(fig)

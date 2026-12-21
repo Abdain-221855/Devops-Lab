@@ -1,0 +1,6 @@
+# Reachability of the public address from the analysis environment, 2026-12-21T06:37Z
+$ curl -m 10 -sS -o /dev/null -w "%{http_code}" http://54.153.251.175/api/health
+HTTP 403
+
+$ curl -m 10 -sS http://54.153.251.175/api/health   (body)
+Host not in allowlist: 54.153.251.175. Add this host to your network egress settings to allow access.

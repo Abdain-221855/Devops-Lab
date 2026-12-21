@@ -1,5 +1,5 @@
 \begin{table*}[!t]
-\caption{Stage 2: models and reference baselines on ten identical stratified 80/20 splits (mean $\pm$ SD of accuracy; other columns are means). Subgroup accuracy is for business and personal travel passengers.}
+\caption{Stage 2: models and reference rules on ten identical stratified 80/20 splits (mean $\pm$ SD of accuracy; other columns are means). Subgroup accuracy is for business and personal travel passengers.}
 \label{tab:models}
 \centering\scriptsize\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lcccccc@{}}
@@ -8,9 +8,9 @@ Model & Accuracy (\%) & Macro-F1 (\%) & ROC-AUC & Train accuracy (\%) & Business
 \midrule
 M0 Majority class & \accMzero{} $\pm$ \sdMzero{} & \foneMzero{} & \aucMzero{} & \trainMzero{} & \accMzeroTB{} / \accMzeroTP{} & \fitMzero{} \\
 M1 Travel-type rule & \accMone{} $\pm$ \sdMone{} & \foneMone{} & \aucMone{} & \trainMone{} & \accMoneTB{} / \accMoneTP{} & \fitMone{} \\
-M4 PCA(10) + logistic regression & \accMfour{} $\pm$ \sdMfour{} & \foneMfour{} & \aucMfour{} & \trainMfour{} & \accMfourTB{} / \accMfourTP{} & \fitMfour{} \\
 M2 Logistic regression & \accMtwo{} $\pm$ \sdMtwo{} & \foneMtwo{} & \aucMtwo{} & \trainMtwo{} & \accMtwoTB{} / \accMtwoTP{} & \fitMtwo{} \\
 M3 Logistic regression + TOTAL & \accMthree{} $\pm$ \sdMthree{} & \foneMthree{} & \aucMthree{} & \trainMthree{} & \accMthreeTB{} / \accMthreeTP{} & \fitMthree{} \\
+M4 PCA(10) + logistic regression & \accMfour{} $\pm$ \sdMfour{} & \foneMfour{} & \aucMfour{} & \trainMfour{} & \accMfourTB{} / \accMfourTP{} & \fitMfour{} \\
 M5 Gradient boosting & \accMfive{} $\pm$ \sdMfive{} & \foneMfive{} & \aucMfive{} & \trainMfive{} & \accMfiveTB{} / \accMfiveTP{} & \fitMfive{} \\
 \bottomrule
 \end{tabular}

@@ -93,6 +93,11 @@ mac("dOrigResub", f"{abs(87.5 - 100 * rs['M3']['accuracy']):.2f}"); mac("dFacRes
 mac("maxRemoveDiff", f"{100 * max(abs(f['models']['M2_with_group_feature']['accuracy'] - f['models']['M2_group_feature_removed']['accuracy']) for f in s4['folds']):.1f}")
 mac("ratioBoost", f"{cmp_['M5_vs_M3']['mean_difference'] / s3['baseline_split_sd']:.0f}")
 for c in M: mac(f"gapabs{c}", f"{abs(100 * M[c]['generalisation_gap']['mean']):.2f}")
+worst = [("Type of Travel", "Business travel"), ("Type of Travel", "Personal Travel"), ("Class", "Business"), ("Customer Type", "Loyal Customer"), ("Customer Type", "disloyal Customer")]
+l2 = [100 * (folds[k]["models"]["M2_in_distribution_reference"]["accuracy"] - folds[k]["models"]["M2_with_group_feature"]["accuracy"]) for k in worst]
+l5 = [100 * (folds[k]["models"]["M5_in_distribution_reference"]["accuracy"] - folds[k]["models"]["M5_with_group_feature"]["accuracy"]) for k in worst]
+mac("lossMtwoLo", f"{min(l2):.0f}"); mac("lossMtwoHi", f"{max(l2):.0f}"); mac("lossMfiveLo", f"{min(l5):.0f}"); mac("lossMfiveHi", f"{max(l5):.0f}")
+mac("fitMax", f"{pd.read_csv(RES / 'per_split_metrics.csv').fit_seconds.max():.2f}")
 mac("imp5Top", imp["M5"][0]["feature"]); mac("imp5TopV", pc(imp["M5"][0]["mean"]))
 
 # ---------------------------------------------------------------- tables
@@ -122,7 +127,7 @@ for c, bl in (("M3", r"\baseOrig"), ("M4", r"\baseFac")):
     nm = "M3 Logistic regression + TOTAL (baseline: original variables)" if c == "M3" else "M4 PCA(10) + logistic regression (baseline: ten factors)"
     rowsIII.append(f"{nm} & {bl} & \\resub{c} & \\acc{c} $\\pm$ \\sd{c} & \\off{c} \\\\")
 T.append(r"""\begin{table*}[!t]
-\caption{Stage 1: reproduction of the baseline study. Accuracy (\%). The baseline values are the pooled, in-sample classification tables of the baseline study (Tables 13 and 15 there); the reproduced values use the same pooled 129,880 rows (in-sample), ten held-out splits (mean $\pm$ SD), and the official train-to-test partition.}
+\caption{Stage 1: reproduction of the baseline study. Accuracy (\%). The baseline values come from the pooled classification tables of the baseline study (Tables 13 and 15 there), which sum to all 129,880 cases and are consistent with in-sample evaluation; the reproduced values use the same pooled 129,880 rows (in-sample), ten held-out splits (mean $\pm$ SD), and the official train-to-test partition.}
 \label{tab:repro}
 \centering\scriptsize\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lcccc@{}}
@@ -135,10 +140,10 @@ Model & Baseline reported & Reproduced, in-sample & Held-out, 10 splits & Offici
 \end{table*}""")
 
 rowsIV = []
-for c in ("M0", "M1", "M4", "M2", "M3", "M5"):
+for c in ("M0", "M1", "M2", "M3", "M4", "M5"):
     rowsIV.append(f"{NAME[c]} & \\acc{c} $\\pm$ \\sd{c} & \\f1{c} & \\auc{c} & \\train{c} & \\acc{c}TB / \\acc{c}TP & \\fit{c} \\\\")
 T.append(r"""\begin{table*}[!t]
-\caption{Stage 2: models and reference baselines on ten identical stratified 80/20 splits (mean $\pm$ SD of accuracy; other columns are means). Subgroup accuracy is for business and personal travel passengers.}
+\caption{Stage 2: models and reference rules on ten identical stratified 80/20 splits (mean $\pm$ SD of accuracy; other columns are means). Subgroup accuracy is for business and personal travel passengers.}
 \label{tab:models}
 \centering\scriptsize\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lcccccc@{}}
@@ -158,7 +163,7 @@ for k, label in (("M2_vs_M3", "M2 vs.\\ M3"), ("M4_vs_M3", "M4 vs.\\ M3"), ("M5_
     v = cmp_[k]; kk = k.replace("_vs_", "v")
     rowsV.append(f"{label} & \\d{kk} & [\\lo{kk}, \\hi{kk}] & {v['splits_won']}/{v['n_splits']} & {verdict_short(v['verdict'])} \\\\")
 T.append(r"""\begin{table}[!t]
-\caption{Stage 3: paired differences in accuracy (percentage points, first model minus second) over ten identical splits, with 95\% bootstrap intervals and the number of splits won by the first model. Verdicts follow the decision rule of Section~IV-F, which was written before the experiments but not pre-registered (n.s.: not separable).}
+\caption{Stage 3: paired differences in accuracy (percentage points, first model minus second) over ten identical splits, with 95\% bootstrap intervals and the number of splits won by the first model. Verdicts follow the decision rule of Section~IV-F (n.s.: not separable).}
 \label{tab:improve}
 \centering\scriptsize
 \begin{tabular}{@{}lrcrl@{}}
@@ -246,14 +251,14 @@ psd = pd.read_csv(RES / "per_split_metrics.csv")
 rowsB = []
 for sp in sorted(psd.split.unique()):
     d = psd[psd.split == sp].set_index("model").accuracy
-    rowsB.append(f"{int(sp)} & " + " & ".join(f"{100 * d[c]:.2f}" for c in ("M0", "M1", "M4", "M2", "M3", "M5")) + r" \\")
+    rowsB.append(f"{int(sp)} & " + " & ".join(f"{100 * d[c]:.2f}" for c in ("M0", "M1", "M2", "M3", "M4", "M5")) + r" \\")
 TA.append(r"""\begin{table}[!t]
 \caption{Held-out accuracy (\%) of every model on each of the ten splits (seed in the first column).}
 \label{tab:persplit}
 \centering\scriptsize\setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}rcccccc@{}}
 \toprule
-Seed & Majority & Rule & PCA & Logistic & + TOTAL & Boosting \\
+Seed & M0 & M1 & M2 & M3 & M4 & M5 \\
 \midrule
 """ + "\n".join(rowsB) + r"""
 \bottomrule

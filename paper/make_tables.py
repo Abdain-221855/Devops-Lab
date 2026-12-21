@@ -185,7 +185,7 @@ T.append(r"""\begin{table}[!t]
 \caption{Top ten inputs of the deployed logistic regression (M2) by permutation importance: mean drop in held-out accuracy (percentage points, $\pm$ SD over ten splits) when the column is shuffled. The last column gives the same measure for gradient boosting (M5).}
 \label{tab:features}
 \centering\small
-\begin{tabular}{@{}rp{2.55cm}cc@{}}
+\begin{tabular}{@{}r>{\raggedright\arraybackslash}p{2.55cm}cc@{}}
 \toprule
 Rank & Input & Logistic & Boosting \\
 \midrule
@@ -200,14 +200,14 @@ order = [("Type of Travel", "Business travel", "TB", "Travel: business"), ("Type
 rowsVII = []
 for g, lvl, k, lab in order:
     ci = folds[(g, lvl)]["models"]["M2_with_group_feature"]["accuracy_ci95"]
-    rowsVII.append(f"{lab} & \\grows{k} & \\gact{k} & \\gtrain{k} & \\gpp{k} & \\g0{k} & \\g2{k} [{pc(ci[0], 1)}, {pc(ci[1], 1)}] & \\g2r{k} & \\g5{k} & \\gin2{k} \\\\")
+    rowsVII.append(f"{lab} & \\grows{k} & \\gact{k} & \\gtrain{k} & \\gpp{k} & \\g0{k} & \\g2{k} [{pc(ci[0], 1)}, {pc(ci[1], 1)}] & \\g2r{k} & \\g5{k} & \\gin2{k} & \\gin5{k} \\\\")
 T.append(r"""\begin{table*}[!t]
-\caption{Stage 4: leave-one-group-out generalisation. Accuracy (\%) of models trained on all passengers outside the held-out group. ``Actual'' is the share satisfied in the held-out group, ``Training'' the share among the remaining (training) passengers, and ``Predicted'' the share the logistic model (M2) labelled satisfied; ``M2 no variable'' removes the grouping variable from the inputs. The interval is a 95\% bootstrap interval over held-out passengers. The last column repeats M2 on the same group when it was seen in training (ten-split mean).}
+\caption{Stage 4: leave-one-group-out generalisation. Accuracy (\%) of models trained on all passengers outside the held-out group. ``Actual'' is the share satisfied in the held-out group, ``Training'' the share among the remaining (training) passengers, and ``Predicted'' the share the logistic model (M2) labelled satisfied; ``M2 no variable'' removes the grouping variable from the inputs. The interval is a 95\% bootstrap interval over held-out passengers. The last two columns repeat M2 and M5 on the same group when it was seen in training (ten-split mean).}
 \label{tab:generalisation}
 \centering\scriptsize\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}lrcccccccc@{}}
+\begin{tabular}{@{}lrccccccccc@{}}
 \toprule
-Held-out group & Rows & Actual (\%) & Training (\%) & Predicted (\%) & M0 & M2 [95\% interval] & M2 no variable & M5 & M2 seen \\
+Held-out group & Held-out rows & Actual (\%) & Training (\%) & Predicted (\%) & M0 & M2 [95\% interval] & M2 no variable & M5 & M2 seen & M5 seen \\
 \midrule
 """ + "\n".join(rowsVII) + r"""
 \bottomrule

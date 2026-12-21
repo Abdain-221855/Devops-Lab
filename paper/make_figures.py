@@ -62,7 +62,7 @@ series = [("M2, group seen in training", [f["models"]["M2_in_distribution_refere
           ("M0, group withheld", [f["models"]["M0"]["accuracy"] for f in s4], C["M0"])]
 for k, (name, vals, col) in enumerate(series):
     ax.bar(x + (k - 1.5) * w, 100 * np.array(vals), w, label=name, color=col)
-ax.set_xticks(x); ax.set_xticklabels([f"{f['group_variable'].replace('Type of Travel','Travel')}:\n{f['held_out_level'].replace(' Customer','').replace(' travel','').replace(' Travel','')}" for f in s4], fontsize=6.3)
+ax.set_xticks(x); ax.set_xticklabels([f"{ {'Type of Travel': 'Travel', 'Customer Type': 'Customer'}.get(f['group_variable'], f['group_variable'])}:\n{f['held_out_level'].replace(' Customer','').replace(' travel','').replace(' Travel','').lower()}" for f in s4], fontsize=6.3)
 ax.set_ylabel("Accuracy (%)"); ax.legend(frameon=False, ncol=4, loc="upper center", bbox_to_anchor=(0.5, 1.16)); ax.set_ylim(0, 100); ax.grid(axis="y", lw=0.3)
 fig.tight_layout(pad=0.4); fig.savefig(OUT / "fig_generalisation.pdf"); plt.close(fig)
 
@@ -71,9 +71,12 @@ fig, ax = plt.subplots(figsize=(COL, 2.4))
 act = [100 * f["actual_positive_rate"] for f in s4]; pred = [100 * f["models"]["M2_with_group_feature"]["predicted_positive_rate"] for f in s4]
 ax.scatter(act, pred, s=14, color=C["M2"], zorder=3)
 for f, a, p in zip(s4, act, pred):
-    lab = (f["group_variable"].replace("Type of Travel", "Travel").replace("Customer Type", "Customer") + ": " + f["held_out_level"].replace(" Customer", "").replace(" travel", "").replace(" Travel", ""))
-    OFF = {"Customer: Loyal": (-4, -9), "Travel: Business": (4, 3), "Class: Business": (4, -9), "Travel: Personal": (5, -10), "Customer: disloyal": (5, 4)}
-    if abs(a - p) > 12: ax.annotate(lab, (a, p), textcoords="offset points", xytext=OFF.get(lab, (3, 3)), fontsize=6.5, ha="left" if OFF.get(lab, (3, 3))[0] > 0 else "right")
+    lab = {"Type of Travel": "Travel", "Customer Type": "Customer"}.get(f["group_variable"], f["group_variable"]) + ": " + \
+        f["held_out_level"].replace(" Customer", "").replace(" travel", "").replace(" Travel", "").lower()
+    OFF = {"Customer: loyal": (-4, -9), "Travel: business": (4, 3), "Class: business": (4, -9), "Travel: personal": (5, -10), "Customer: disloyal": (5, 4),
+           "Class: eco": (-4, 4), "Class: eco plus": (5, -8), "Gender: female": (-4, 5), "Gender: male": (5, -7)}
+    o = OFF.get(lab, (3, 3))
+    ax.annotate(lab, (a, p), textcoords="offset points", xytext=o, fontsize=6, ha="left" if o[0] > 0 else "right")
 ax.plot([0, 80], [0, 80], color="gray", lw=0.6, ls="--"); ax.set_xlim(0, 80); ax.set_ylim(0, 80)
 ax.set_xlabel("Actual share satisfied in held-out group (%)"); ax.set_ylabel("Share predicted satisfied (%)"); ax.grid(lw=0.3)
 fig.tight_layout(pad=0.4); fig.savefig(OUT / "fig_shift_rates.pdf"); plt.close(fig)

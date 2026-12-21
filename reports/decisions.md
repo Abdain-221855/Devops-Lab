@@ -56,3 +56,23 @@ Five independent reviews of the compiled manuscript led to these changes; none a
 | Observed software facts were not in the repository (21 December instance state, Systems Manager access error, third Ansible run, workflow timing, unit-test counts). | Saved as `docs/evidence/ec2_state_2026-12-21.txt`, `ssm_access_denied_2026-12-21.txt`, `ansible_run_output.txt` (run 3 appended), `cd_to_watchtower_timing.txt`, `unit_tests_2026-12-21.txt`. |
 | Reference corrections (volume/issue of Hong 2023, print year 2010 of Ben-David et al., author capitalisation, journal abbreviation, acronym protection, Kaggle author). Kaiser (1974) removed because its cited claim could not be confirmed from the record. | `paper/build_bib.py`; 34 references. |
 | Related Work statements about three unread, title-only studies and about "the records used here". | Reduced to what the titles and abstracts state; Table I cells marked n.r. |
+
+## Post-review corrections (round 2 and final acceptance review)
+
+| # | Finding | Change |
+|---|---------|--------|
+| A1 | `flushend` reordered the reference list | Package removed; references print [1]–[34] in citation order |
+| A2 | `--build` printed as an en dash | Written as `-{}-build` |
+| A3 | "No number typed by hand" overclaimed | Now "every experimental number" (IV-I, Conclusion) |
+| A4 | Baseline PCA included TOTAL (baseline Table 4: Total loads on Fac1 and Fac2) and kept both wifi and booking ratings | IV-B and V-A list TOTAL among the baseline's factor inputs; the removed-rating explanation was dropped |
+| A5 | Fig. 9 showed component CI feeding the E2E gate | The workflows run in parallel; arrows removed and the skipped SSH deploy job added as a dashed box |
+| A6 | Table VII lacked an M5 in-distribution column | "M5 seen" added; "Rows" renamed "Held-out rows" |
+| A7 | Conclusion stated live service in present tense | Past tense with observation dates (18 and 21 December 2026) |
+| A8 | Contribution numbering differed between Intro and Conclusion | Ordinals removed from the Conclusion |
+| A9 | IV-C said baseline reports only accuracy | Now "overall and class-wise percentage correct" |
+| A10 | "Ranking was stable" overclaimed | "The leading three inputs were stable across the ten splits" |
+| A11 | Table I This-study range reversed | "49.5–55.2% for withheld travel groups" |
+| A12 | "Groups that are dissatisfied" imprecise | "Groups whose satisfaction rate is below/above that of the training passengers" |
+| A13 | Long monospace paths caused underfull lines | `\path{}` used; ragged-right cells in Tables I and VI; log has no warnings |
+| A14 | Figure label consistency | Lower-case level names in Figs. 6–7 matching Table VII; all nine points labelled in Fig. 7; Fig. 1 says "TOTAL only in M3" |
+| A15 | Unsupported claim about more splits in IV-D | Replaced by the statement that the paired bootstrap carries test-sample uncertainty |

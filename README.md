@@ -1,6 +1,6 @@
 # Airline Customer Satisfaction — Multi-Technology DevOps & Reproducible Research Capstone
 
-**Roll No. 221855 — Syed Abdain Tariq** · BSSE Semester VII (Fall 2026), DevOps Lab
+**Syed Abdain Tariq — Registration ID 221855** · Department of Creative Technologies, Air University · BSSE Semester VII (Fall 2026), DevOps Lab
 
 [![Backend CI](https://github.com/Abdain-221855/Devops-Lab/actions/workflows/backend-ci.yml/badge.svg)](https://github.com/Abdain-221855/Devops-Lab/actions/workflows/backend-ci.yml)
 [![Frontend CI](https://github.com/Abdain-221855/Devops-Lab/actions/workflows/frontend-ci.yml/badge.svg)](https://github.com/Abdain-221855/Devops-Lab/actions/workflows/frontend-ci.yml)

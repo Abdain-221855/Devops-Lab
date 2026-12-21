@@ -25,5 +25,17 @@ existed and must not be described as pre-registered.
 | D15 | Stage list: Stage 1 reproduction; Stage 2 reference baselines, model comparison, learning curve and importance; Stage 3 improvement experiment (paired comparison against M3 under D10); Stage 4 novel contribution (D14). Four stages because the work really has these four distinct purposes. | Three or five stages | Each stage has its own purpose, inputs and result file. |
 | D16 | Software facts that could not be observed (deploy job timing, public-network latency) are written "not measured"; the latency of the live API is measured from the instance itself over AWS Systems Manager and labelled as such | Estimating | Truth over completeness. |
 
-## Departures from plan
-(none yet; any change after seeing results is appended here with the reason)
+## Departures from plan and reconciliation with earlier numbers
+
+No decision D1 to D16 was changed after seeing results. The following numbers differ from values already in the repository (`docs/FINDINGS.md`, `analysis.json`); both are kept here.
+
+| Quantity | Earlier value (source) | New value (`reports/results/`) | Cause |
+|---|---|---|---|
+| Original-feature logistic regression accuracy | 87.66 percent, one 80/20 holdout of `train.csv` | 87.52 percent mean, SD 0.19 pp, 10 splits of the pooled 129,880 rows | Different protocol and data (pooled, repeated). A single split is one draw from this spread. |
+| Same model, official partition | 87.1882 percent | 87.19 percent (reproduced) | None; identical protocol. |
+| Unseen Business-travel group, accuracy | 56.44 percent (trained on `train.csv` only, 71,655 test rows) | 55.2 percent (trained on pooled rows outside the group, 89,693 test rows) | New file pooling and larger held-out group; the model with the grouping variable present has an all-zero dummy for the unseen level. |
+| Unseen Personal-travel group, accuracy | 49.38 percent (32,249 rows) | 49.5 percent (40,187 rows) | Same cause. |
+| In-sample accuracy of logistic regression with TOTAL on all rows | not computed | 87.45 percent | New (baseline paper: 87.5 percent). |
+
+The new values are the ones reproducible with one command and are the ones used in the manuscript; the older values are quoted only where the text says so.
+

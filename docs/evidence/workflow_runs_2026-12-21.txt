@@ -1,0 +1,18 @@
+# GitHub Actions run history read through the GitHub API on 2026-12-21T06:37Z (repository Abdain-221855/Devops-Lab)
+
+## Latest successful run on main per workflow (run_number, id, commit, created)
+backend-ci      run 8  id 50231312466  0ce0c5f  2026-12-18T05:19:14Z
+frontend-ci     run 13  id 50250475543  107cf65  2026-12-18T07:43:32Z
+integration-e2e run 32  id 50250475488  107cf65  2026-12-18T07:43:32Z
+backend-cd      run 2  id 50246980232  2c5b9f4  2026-12-18T07:18:08Z
+deploy-pages    run 28  id 50250475634  107cf65  2026-12-18T07:43:32Z
+
+## Pull request 13 (frontend-only change), head commit 31e9689: workflows that ran
+Frontend CI (Angular) | pull_request | success
+Integration E2E (quality gate) | pull_request | success
+
+## Deploy job of integration-e2e.yml: conclusion over all 32 recorded runs
+32 x skipped
+
+## Number of integration-e2e runs recorded:
+32

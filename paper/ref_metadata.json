@@ -1,0 +1,1925 @@
+{
+ "verified_utc": "2026-12-21",
+ "source": "Crossref REST API (api.crossref.org/works/<DOI>)",
+ "records": {
+  "10.2991/978-94-6463-210-1_43": {
+   "DOI": "10.2991/978-94-6463-210-1_43",
+   "title": [
+    "Factors Affect Airline Customers\u2019 Satisfaction: Data Mining"
+   ],
+   "author": [
+    {
+     "given": "Yifei",
+     "family": "Wang",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "Atlantis Highlights in Engineering",
+    "2023 4th International Conference on E-Commerce and Internet Technology (ECIT 2023)"
+   ],
+   "volume": null,
+   "issue": null,
+   "page": "344-362",
+   "article-number": null,
+   "issued": {
+    "date-parts": [
+     [
+      2023
+     ]
+    ]
+   },
+   "publisher": "Atlantis Press International BV",
+   "type": "book-chapter",
+   "ISBN": [
+    "9789464632095",
+    "9789464632101"
+   ],
+   "edition-number": null
+  },
+  "10.1007/s11628-009-0068-4": {
+   "DOI": "10.1007/s11628-009-0068-4",
+   "title": [
+    "Airline customer satisfaction and loyalty: impact of in-flight service quality"
+   ],
+   "author": [
+    {
+     "given": "Myungsook",
+     "family": "An",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Yonghwi",
+     "family": "Noh",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "Service Business"
+   ],
+   "volume": "3",
+   "issue": "3",
+   "page": "293-307",
+   "article-number": null,
+   "issued": {
+    "date-parts": [
+     [
+      2009,
+      7,
+      11
+     ]
+    ]
+   },
+   "publisher": "Springer Science and Business Media LLC",
+   "type": "journal-article",
+   "ISBN": null,
+   "edition-number": null
+  },
+  "10.1016/j.rtbm.2021.100726": {
+   "DOI": "10.1016/j.rtbm.2021.100726",
+   "title": [
+    "Investigating airline passenger satisfaction: Data mining method"
+   ],
+   "author": [
+    {
+     "given": "Tri",
+     "family": "Noviantoro",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Jen-Peng",
+     "family": "Huang",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "Research in Transportation Business &amp; Management"
+   ],
+   "volume": "43",
+   "issue": null,
+   "page": "100726",
+   "article-number": "100726",
+   "issued": {
+    "date-parts": [
+     [
+      2022,
+      6
+     ]
+    ]
+   },
+   "publisher": "Elsevier BV",
+   "type": "journal-article",
+   "ISBN": null,
+   "edition-number": null
+  },
+  "10.3390/app11115098": {
+   "DOI": "10.3390/app11115098",
+   "title": [
+    "Business Intelligence in Airline Passenger Satisfaction Study\u2014A Fuzzy-Genetic Approach with Optimized Interpretability-Accuracy Trade-Off"
+   ],
+   "author": [
+    {
+     "ORCID": "https://orcid.org/0000-0003-1174-3953",
+     "authenticated-orcid": false,
+     "given": "Marian B.",
+     "family": "Gorza\u0142czany",
+     "sequence": "first",
+     "affiliation": [
+      {
+       "name": "Department of Electrical and Computer Engineering, Kielce University of Technology, Al. 1000-lecia P.P. 7, 25-314 Kielce, Poland"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "ORCID": "https://orcid.org/0000-0003-3719-6572",
+     "authenticated-orcid": false,
+     "given": "Filip",
+     "family": "Rudzi\u0144ski",
+     "sequence": "additional",
+     "affiliation": [
+      {
+       "name": "Department of Electrical and Computer Engineering, Kielce University of Technology, Al. 1000-lecia P.P. 7, 25-314 Kielce, Poland"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "ORCID": "https://orcid.org/0000-0002-6323-9479",
+     "authenticated-orcid": false,
+     "given": "Jakub",
+     "family": "Piekoszewski",
+     "sequence": "additional",
+     "affiliation": [
+      {
+       "name": "Department of Electrical and Computer Engineering, Kielce University of Technology, Al. 1000-lecia P.P. 7, 25-314 Kielce, Poland"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "Applied Sciences"
+   ],
+   "volume": "11",
+   "issue": "11",
+   "page": "5098",
+   "article-number": null,
+   "issued": {
+    "date-parts": [
+     [
+      2021,
+      5,
+      31
+     ]
+    ]
+   },
+   "publisher": "MDPI AG",
+   "type": "journal-article",
+   "ISBN": null,
+   "edition-number": null
+  },
+  "10.1016/j.jairtraman.2019.04.001": {
+   "DOI": "10.1016/j.jairtraman.2019.04.001",
+   "title": [
+    "Voice of airline passenger: A text mining approach to understand customer satisfaction"
+   ],
+   "author": [
+    {
+     "ORCID": "https://orcid.org/0000-0002-9300-6641",
+     "authenticated-orcid": false,
+     "given": "Eren",
+     "family": "Sezgen",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "ORCID": "https://orcid.org/0000-0003-1607-4576",
+     "authenticated-orcid": false,
+     "given": "Keith J.",
+     "family": "Mason",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Robert",
+     "family": "Mayer",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "Journal of Air Transport Management"
+   ],
+   "volume": "77",
+   "issue": null,
+   "page": "65-74",
+   "article-number": null,
+   "issued": {
+    "date-parts": [
+     [
+      2019,
+      6
+     ]
+    ]
+   },
+   "publisher": "Elsevier BV",
+   "type": "journal-article",
+   "ISBN": null,
+   "edition-number": null
+  },
+  "10.1016/j.jairtraman.2020.101764": {
+   "DOI": "10.1016/j.jairtraman.2020.101764",
+   "title": [
+    "Evaluation of passenger satisfaction with service quality: A consecutive method applied to the airline industry"
+   ],
+   "author": [
+    {
+     "given": "Sahar",
+     "family": "Tahanisaz",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Sajjad",
+     "family": "shokuhyar",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "Journal of Air Transport Management"
+   ],
+   "volume": "83",
+   "issue": null,
+   "page": "101764",
+   "article-number": "101764",
+   "issued": {
+    "date-parts": [
+     [
+      2020,
+      3
+     ]
+    ]
+   },
+   "publisher": "Elsevier BV",
+   "type": "journal-article",
+   "ISBN": null,
+   "edition-number": null
+  },
+  "10.15282/daam.v4i1.9071": {
+   "DOI": "10.15282/daam.v4i1.9071",
+   "title": [
+    "Prediction of US airline passenger satisfaction using machine learning algorithms"
+   ],
+   "author": [
+    {
+     "family": "Aileen Chun Yueng Hong",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "KHAI WAH",
+     "family": "KHAW",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "family": "XINYING CHEW",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "family": "WAI CHUNG YEONG",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "Data Analytics and Applied Mathematics (DAAM)"
+   ],
+   "volume": null,
+   "issue": null,
+   "page": "8-24",
+   "article-number": null,
+   "issued": {
+    "date-parts": [
+     [
+      2023,
+      4,
+      30
+     ]
+    ]
+   },
+   "publisher": "Universiti Malaysia Pahang Al-Sultan Abdullah Press (UMPSA Press)",
+   "type": "journal-article",
+   "ISBN": null,
+   "edition-number": null
+  },
+  "10.1109/iiotbdsc60298.2023.00012": {
+   "DOI": "10.1109/iiotbdsc60298.2023.00012",
+   "title": [
+    "Machine Learning-Based Airline Passenger Satisfaction Evaluation"
+   ],
+   "author": [
+    {
+     "given": "Sinan",
+     "family": "Yang",
+     "sequence": "first",
+     "affiliation": [
+      {
+       "name": "School of Information Science and Technology Hangzhou Normal university,Hangzhou,China"
+      }
+     ],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "2023 International Conference on Industrial IoT, Big Data and Supply Chain (IIoTBDSC)"
+   ],
+   "volume": null,
+   "issue": null,
+   "page": "11-15",
+   "article-number": null,
+   "issued": {
+    "date-parts": [
+     [
+      2023,
+      9,
+      22
+     ]
+    ]
+   },
+   "publisher": "IEEE",
+   "type": "proceedings-article",
+   "ISBN": null,
+   "edition-number": null
+  },
+  "10.1109/iiotbdsc60298.2023.00014": {
+   "DOI": "10.1109/iiotbdsc60298.2023.00014",
+   "title": [
+    "Feature Analysis and Evaluation of Airline Passenger Satisfaction Based on Decision Tree"
+   ],
+   "author": [
+    {
+     "given": "Junru",
+     "family": "Yao",
+     "sequence": "first",
+     "affiliation": [
+      {
+       "name": "Xiamen University Malaysia,Department of Mathematics,Sepang,Malaysia"
+      }
+     ],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "2023 International Conference on Industrial IoT, Big Data and Supply Chain (IIoTBDSC)"
+   ],
+   "volume": null,
+   "issue": null,
+   "page": "23-27",
+   "article-number": null,
+   "issued": {
+    "date-parts": [
+     [
+      2023,
+      9,
+      22
+     ]
+    ]
+   },
+   "publisher": "IEEE",
+   "type": "proceedings-article",
+   "ISBN": null,
+   "edition-number": null
+  },
+  "10.37034/infeb.v5i4.728": {
+   "DOI": "10.37034/infeb.v5i4.728",
+   "title": [
+    "Analysis of Airline Passenger Satisfaction Using Decision Tree and Na\u00efve Bayes Algorithms"
+   ],
+   "author": [
+    {
+     "given": "Devita Sertivia",
+     "family": "Suprapto",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Raymond",
+     "family": "Oetama",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "Jurnal Informatika Ekonomi Bisnis"
+   ],
+   "volume": null,
+   "issue": null,
+   "page": "1493-1500",
+   "article-number": null,
+   "issued": {
+    "date-parts": [
+     [
+      2023,
+      12,
+      31
+     ]
+    ]
+   },
+   "publisher": "SAFE Network",
+   "type": "journal-article",
+   "ISBN": null,
+   "edition-number": null
+  },
+  "10.5220/0012911400004508": {
+   "DOI": "10.5220/0012911400004508",
+   "title": [
+    "Satisfaction Analysis of Airline Passenger Experience"
+   ],
+   "author": [
+    {
+     "given": "Yiran",
+     "family": "Zhang",
+     "sequence": "first",
+     "affiliation": [
+      {
+       "name": "School of Ocean and Civil Engineering, Shanghai Jiao Tong University, Shanghai, 200240, China, --- Select a Country ---"
+      }
+     ],
+     "role": [
+      {
+       "role": "author",
+       "vocabulary": "crossref"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "Proceedings of the 1st International Conference on Engineering Management, Information Technology and Intelligence"
+   ],
+   "volume": null,
+   "issue": null,
+   "page": "141-152",
+   "article-number": null,
+   "issued": {
+    "date-parts": [
+     [
+      2024
+     ]
+    ]
+   },
+   "publisher": "SCITEPRESS - Science and Technology Publications",
+   "type": "proceedings-article",
+   "ISBN": null,
+   "edition-number": null
+  },
+  "10.1109/iconstem56934.2023.10142807": {
+   "DOI": "10.1109/iconstem56934.2023.10142807",
+   "title": [
+    "Airline Passenger Satisfaction Prediction Using Novel Hybrid Random Forest Model Comparison with K-Nearest Neighbour Model"
+   ],
+   "author": [
+    {
+     "given": "Bhargav",
+     "family": "Bhargav",
+     "sequence": "first",
+     "affiliation": [
+      {
+       "name": "SIMATS, Chennai Technology,Saveetha School of Engineering,Department of ECE,Chennai"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "R. Thandaiah",
+     "family": "Prabu",
+     "sequence": "additional",
+     "affiliation": [
+      {
+       "name": "SIMATS, Chennai Technology,Saveetha School of Engineering,Department of ECE,Chennai"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "2023 Eighth International Conference on Science Technology Engineering and Mathematics (ICONSTEM)"
+   ],
+   "volume": null,
+   "issue": null,
+   "page": "1-6",
+   "article-number": null,
+   "issued": {
+    "date-parts": [
+     [
+      2023,
+      4,
+      6
+     ]
+    ]
+   },
+   "publisher": "IEEE",
+   "type": "proceedings-article",
+   "ISBN": null,
+   "edition-number": null
+  },
+  "10.1111/j.2517-6161.1958.tb00292.x": {
+   "DOI": "10.1111/j.2517-6161.1958.tb00292.x",
+   "title": [
+    "The Regression Analysis of Binary Sequences"
+   ],
+   "author": [
+    {
+     "given": "D. R.",
+     "family": "Cox",
+     "sequence": "first",
+     "affiliation": [
+      {
+       "name": "Birkbeck College"
+      },
+      {
+       "name": "University of London"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "Journal of the Royal Statistical Society Series B: Statistical Methodology"
+   ],
+   "volume": "20",
+   "issue": "2",
+   "page": "215-232",
+   "article-number": null,
+   "issued": {
+    "date-parts": [
+     [
+      1958,
+      7,
+      1
+     ]
+    ]
+   },
+   "publisher": "Oxford University Press (OUP)",
+   "type": "journal-article",
+   "ISBN": null,
+   "edition-number": null
+  },
+  "10.1002/9781118548387": {
+   "DOI": "10.1002/9781118548387",
+   "title": [
+    "Applied Logistic Regression"
+   ],
+   "author": [
+    {
+     "suffix": "Jr.",
+     "given": "David W.",
+     "family": "Hosmer",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Stanley",
+     "family": "Lemeshow",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Rodney X.",
+     "family": "Sturdivant",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "Wiley Series in Probability and Statistics"
+   ],
+   "volume": null,
+   "issue": null,
+   "page": null,
+   "article-number": null,
+   "issued": {
+    "date-parts": [
+     [
+      2013,
+      3,
+      22
+     ]
+    ]
+   },
+   "publisher": "Wiley",
+   "type": "monograph",
+   "ISBN": [
+    "9780470582473",
+    "9781118548387"
+   ],
+   "edition-number": "1"
+  },
+  "10.1214/aos/1013203451": {
+   "DOI": "10.1214/aos/1013203451",
+   "title": [
+    "Greedy function approximation: A gradient boosting machine."
+   ],
+   "author": [
+    {
+     "given": "Jerome H.",
+     "family": "Friedman",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "The Annals of Statistics"
+   ],
+   "volume": "29",
+   "issue": "5",
+   "page": "1189-1232",
+   "article-number": null,
+   "issued": {
+    "date-parts": [
+     [
+      2001,
+      10,
+      1
+     ]
+    ]
+   },
+   "publisher": "Institute of Mathematical Statistics",
+   "type": "journal-article",
+   "ISBN": null,
+   "edition-number": null
+  },
+  "10.1023/A:1010933404324": {
+   "DOI": "10.1023/a:1010933404324",
+   "title": [
+    "Random Forests"
+   ],
+   "author": [
+    {
+     "given": "Leo",
+     "family": "Breiman",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "Machine Learning"
+   ],
+   "volume": "45",
+   "issue": "1",
+   "page": "5-32",
+   "article-number": null,
+   "issued": {
+    "date-parts": [
+     [
+      2001,
+      10
+     ]
+    ]
+   },
+   "publisher": "Springer Science and Business Media LLC",
+   "type": "journal-article",
+   "ISBN": null,
+   "edition-number": null
+  },
+  "10.1214/aos/1176344552": {
+   "DOI": "10.1214/aos/1176344552",
+   "title": [
+    "Bootstrap Methods: Another Look at the Jackknife"
+   ],
+   "author": [
+    {
+     "given": "B.",
+     "family": "Efron",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "The Annals of Statistics"
+   ],
+   "volume": "7",
+   "issue": "1",
+   "page": "1-26",
+   "article-number": null,
+   "issued": {
+    "date-parts": [
+     [
+      1979,
+      1,
+      1
+     ]
+    ]
+   },
+   "publisher": "Institute of Mathematical Statistics",
+   "type": "journal-article",
+   "ISBN": null,
+   "edition-number": null
+  },
+  "10.1098/rsta.2015.0202": {
+   "DOI": "10.1098/rsta.2015.0202",
+   "title": [
+    "Principal component analysis: a review and recent developments"
+   ],
+   "author": [
+    {
+     "given": "Ian T.",
+     "family": "Jolliffe",
+     "sequence": "first",
+     "affiliation": [
+      {
+       "name": "College of Engineering, Mathematics and Physical Sciences, University of Exeter, Exeter, UK"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Jorge",
+     "family": "Cadima",
+     "sequence": "additional",
+     "affiliation": [
+      {
+       "name": "Sec\u00e7\u00e3o de Matem\u00e1tica (DCEB), Instituto Superior de Agronomia, Universidade de Lisboa, Tapada da Ajuda, Lisboa 1340-017, Portugal"
+      },
+      {
+       "name": "Centro de Estat\u00edstica e Aplica\u00e7\u00f5es da Universidade de Lisboa (CEAUL), Lisboa, Portugal"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "Philosophical Transactions of the Royal Society A: Mathematical, Physical and Engineering Sciences"
+   ],
+   "volume": "374",
+   "issue": "2065",
+   "page": "20150202",
+   "article-number": null,
+   "issued": {
+    "date-parts": [
+     [
+      2016,
+      4,
+      13
+     ]
+    ]
+   },
+   "publisher": "The Royal Society",
+   "type": "journal-article",
+   "ISBN": null,
+   "edition-number": null
+  },
+  "10.1016/j.patrec.2005.10.010": {
+   "DOI": "10.1016/j.patrec.2005.10.010",
+   "title": [
+    "An introduction to ROC analysis"
+   ],
+   "author": [
+    {
+     "given": "Tom",
+     "family": "Fawcett",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "Pattern Recognition Letters"
+   ],
+   "volume": "27",
+   "issue": "8",
+   "page": "861-874",
+   "article-number": null,
+   "issued": {
+    "date-parts": [
+     [
+      2006,
+      6
+     ]
+    ]
+   },
+   "publisher": "Elsevier BV",
+   "type": "journal-article",
+   "ISBN": null,
+   "edition-number": null
+  },
+  "10.1016/j.ipm.2009.03.002": {
+   "DOI": "10.1016/j.ipm.2009.03.002",
+   "title": [
+    "A systematic analysis of performance measures for classification tasks"
+   ],
+   "author": [
+    {
+     "given": "Marina",
+     "family": "Sokolova",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Guy",
+     "family": "Lapalme",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "Information Processing &amp; Management"
+   ],
+   "volume": "45",
+   "issue": "4",
+   "page": "427-437",
+   "article-number": null,
+   "issued": {
+    "date-parts": [
+     [
+      2009,
+      7
+     ]
+    ]
+   },
+   "publisher": "Elsevier BV",
+   "type": "journal-article",
+   "ISBN": null,
+   "edition-number": null
+  },
+  "10.1023/A:1024068626366": {
+   "DOI": "10.1023/a:1024068626366",
+   "title": [
+    "Inference for the Generalization Error"
+   ],
+   "author": [
+    {
+     "given": "Claude",
+     "family": "Nadeau",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Yoshua",
+     "family": "Bengio",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "Machine Learning"
+   ],
+   "volume": "52",
+   "issue": "3",
+   "page": "239-281",
+   "article-number": null,
+   "issued": {
+    "date-parts": [
+     [
+      2003,
+      9
+     ]
+    ]
+   },
+   "publisher": "Springer Science and Business Media LLC",
+   "type": "journal-article",
+   "ISBN": null,
+   "edition-number": null
+  },
+  "10.1145/2382577.2382579": {
+   "DOI": "10.1145/2382577.2382579",
+   "title": [
+    "Leakage in data mining"
+   ],
+   "author": [
+    {
+     "given": "Shachar",
+     "family": "Kaufman",
+     "sequence": "first",
+     "affiliation": [
+      {
+       "name": "Tel Aviv University, Israel"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Saharon",
+     "family": "Rosset",
+     "sequence": "additional",
+     "affiliation": [
+      {
+       "name": "Tel Aviv University, Israel"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Claudia",
+     "family": "Perlich",
+     "sequence": "additional",
+     "affiliation": [
+      {
+       "name": "m6d"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Ori",
+     "family": "Stitelman",
+     "sequence": "additional",
+     "affiliation": [
+      {
+       "name": "m6d"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "ACM Transactions on Knowledge Discovery from Data"
+   ],
+   "volume": "6",
+   "issue": "4",
+   "page": "1-21",
+   "article-number": null,
+   "issued": {
+    "date-parts": [
+     [
+      2012,
+      12
+     ]
+    ]
+   },
+   "publisher": "Association for Computing Machinery (ACM)",
+   "type": "journal-article",
+   "ISBN": null,
+   "edition-number": null
+  },
+  "10.1111/ecog.02881": {
+   "DOI": "10.1111/ecog.02881",
+   "title": [
+    "Cross\u2010validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure"
+   ],
+   "author": [
+    {
+     "given": "David R.",
+     "family": "Roberts",
+     "sequence": "first",
+     "affiliation": [
+      {
+       "name": "Dept of Biometry and Environmental System Analysis Univ. of Freiburg Freiburg Germany"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Volker",
+     "family": "Bahn",
+     "sequence": "additional",
+     "affiliation": [
+      {
+       "name": "Dept of Biological Sciences Wright State Univ. Dayton OH USA"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Simone",
+     "family": "Ciuti",
+     "sequence": "additional",
+     "affiliation": [
+      {
+       "name": "Dept of Biometry and Environmental System Analysis Univ. of Freiburg Freiburg Germany"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Mark S.",
+     "family": "Boyce",
+     "sequence": "additional",
+     "affiliation": [
+      {
+       "name": "Dept of Biological Sciences Univ. of Alberta Edmonton AB Canada"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Jane",
+     "family": "Elith",
+     "sequence": "additional",
+     "affiliation": [
+      {
+       "name": "School of BioSciences, Univ. of Melbourne Melbourne Australia"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Gurutzeta",
+     "family": "Guillera\u2010Arroita",
+     "sequence": "additional",
+     "affiliation": [
+      {
+       "name": "School of BioSciences, Univ. of Melbourne Melbourne Australia"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Severin",
+     "family": "Hauenstein",
+     "sequence": "additional",
+     "affiliation": [
+      {
+       "name": "Dept of Biometry and Environmental System Analysis Univ. of Freiburg Freiburg Germany"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Jos\u00e9 J.",
+     "family": "Lahoz\u2010Monfort",
+     "sequence": "additional",
+     "affiliation": [
+      {
+       "name": "School of BioSciences, Univ. of Melbourne Melbourne Australia"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Boris",
+     "family": "Schr\u00f6der",
+     "sequence": "additional",
+     "affiliation": [
+      {
+       "name": "Inst. of Geoecology, Div. of Landscape Ecology and Environmental Systems Analysis, Technische Univ. Braunschweig, Braunschweig, Germany, and: Berlin\u2010Brandenburg Inst. of Advanced Biodiversity Research (BBIB) Berlin Germany"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Wilfried",
+     "family": "Thuiller",
+     "sequence": "additional",
+     "affiliation": [
+      {
+       "name": "Lab. d\u2019\u00c9cologie Alpine, Univ. Joseph Fourier Grenoble France"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "David I.",
+     "family": "Warton",
+     "sequence": "additional",
+     "affiliation": [
+      {
+       "name": "School of Mathematics and Statistics and Evolution and Ecology Research Centre, The Univ. of New South Wales Sydney Australia"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Brendan A.",
+     "family": "Wintle",
+     "sequence": "additional",
+     "affiliation": [
+      {
+       "name": "School of BioSciences, Univ. of Melbourne Melbourne Australia"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Florian",
+     "family": "Hartig",
+     "sequence": "additional",
+     "affiliation": [
+      {
+       "name": "Dept of Biometry and Environmental System Analysis Univ. of Freiburg Freiburg Germany"
+      },
+      {
+       "name": "Theoretical Ecology, Univ. of Regensburg Regensburg Germany"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Carsten F.",
+     "family": "Dormann",
+     "sequence": "additional",
+     "affiliation": [
+      {
+       "name": "Dept of Biometry and Environmental System Analysis Univ. of Freiburg Freiburg Germany"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "Ecography"
+   ],
+   "volume": "40",
+   "issue": "8",
+   "page": "913-929",
+   "article-number": null,
+   "issued": {
+    "date-parts": [
+     [
+      2017,
+      3,
+      3
+     ]
+    ]
+   },
+   "publisher": "Wiley",
+   "type": "journal-article",
+   "ISBN": null,
+   "edition-number": null
+  },
+  "10.1007/s10994-009-5152-4": {
+   "DOI": "10.1007/s10994-009-5152-4",
+   "title": [
+    "A theory of learning from different domains"
+   ],
+   "author": [
+    {
+     "given": "Shai",
+     "family": "Ben-David",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "John",
+     "family": "Blitzer",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Koby",
+     "family": "Crammer",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Alex",
+     "family": "Kulesza",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Fernando",
+     "family": "Pereira",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Jennifer Wortman",
+     "family": "Vaughan",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "Machine Learning"
+   ],
+   "volume": "79",
+   "issue": "1-2",
+   "page": "151-175",
+   "article-number": null,
+   "issued": {
+    "date-parts": [
+     [
+      2009,
+      10,
+      23
+     ]
+    ]
+   },
+   "publisher": "Springer Science and Business Media LLC",
+   "type": "journal-article",
+   "ISBN": null,
+   "edition-number": null
+  },
+  "10.1186/1472-6947-12-8": {
+   "DOI": "10.1186/1472-6947-12-8",
+   "title": [
+    "Predicting sample size required for classification performance"
+   ],
+   "author": [
+    {
+     "given": "Rosa L",
+     "family": "Figueroa",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Qing",
+     "family": "Zeng-Treitler",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Sasikiran",
+     "family": "Kandula",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Long H",
+     "family": "Ngo",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "BMC Medical Informatics and Decision Making"
+   ],
+   "volume": "12",
+   "issue": "1",
+   "page": null,
+   "article-number": "8",
+   "issued": {
+    "date-parts": [
+     [
+      2012,
+      2,
+      15
+     ]
+    ]
+   },
+   "publisher": "Springer Science and Business Media LLC",
+   "type": "journal-article",
+   "ISBN": null,
+   "edition-number": null
+  },
+  "10.1007/BF02291575": {
+   "DOI": "10.1007/bf02291575",
+   "title": [
+    "An Index of Factorial Simplicity"
+   ],
+   "author": [
+    {
+     "given": "Henry F.",
+     "family": "Kaiser",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "Psychometrika"
+   ],
+   "volume": "39",
+   "issue": "1",
+   "page": "31-36",
+   "article-number": null,
+   "issued": {
+    "date-parts": [
+     [
+      1974,
+      3
+     ]
+    ]
+   },
+   "publisher": "Cambridge University Press (CUP)",
+   "type": "journal-article",
+   "ISBN": null,
+   "edition-number": null
+  },
+  "10.1109/ACCESS.2017.2685629": {
+   "DOI": "10.1109/access.2017.2685629",
+   "title": [
+    "Continuous Integration, Delivery and Deployment: A Systematic Review on Approaches, Tools, Challenges and Practices"
+   ],
+   "author": [
+    {
+     "ORCID": "https://orcid.org/0000-0002-9081-1354",
+     "authenticated-orcid": false,
+     "given": "Mojtaba",
+     "family": "Shahin",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Muhammad",
+     "family": "Ali Babar",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Liming",
+     "family": "Zhu",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "IEEE Access"
+   ],
+   "volume": "5",
+   "issue": null,
+   "page": "3909-3943",
+   "article-number": null,
+   "issued": {
+    "date-parts": [
+     [
+      2017
+     ]
+    ]
+   },
+   "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+   "type": "journal-article",
+   "ISBN": null,
+   "edition-number": null
+  },
+  "10.1109/ACCESS.2023.3262138": {
+   "DOI": "10.1109/access.2023.3262138",
+   "title": [
+    "Machine Learning Operations (MLOps): Overview, Definition, and Architecture"
+   ],
+   "author": [
+    {
+     "given": "Dominik",
+     "family": "Kreuzberger",
+     "sequence": "first",
+     "affiliation": [
+      {
+       "name": "IBM, Ehningen, Germany"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "ORCID": "https://orcid.org/0000-0001-6750-0876",
+     "authenticated-orcid": false,
+     "given": "Niklas",
+     "family": "K\u00fchl",
+     "sequence": "additional",
+     "affiliation": [
+      {
+       "name": "IBM, Ehningen, Germany"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Sebastian",
+     "family": "Hirschl",
+     "sequence": "additional",
+     "affiliation": [
+      {
+       "name": "IBM, Ehningen, Germany"
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "IEEE Access"
+   ],
+   "volume": "11",
+   "issue": null,
+   "page": "31866-31879",
+   "article-number": null,
+   "issued": {
+    "date-parts": [
+     [
+      2023
+     ]
+    ]
+   },
+   "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+   "type": "journal-article",
+   "ISBN": null,
+   "edition-number": null
+  },
+  "10.1126/science.1213847": {
+   "DOI": "10.1126/science.1213847",
+   "title": [
+    "Reproducible Research in Computational Science"
+   ],
+   "author": [
+    {
+     "given": "Roger D.",
+     "family": "Peng",
+     "sequence": "first",
+     "affiliation": [
+      {
+       "name": "Department of Biostatistics, Johns Hopkins Bloomberg School of Public Health, Baltimore MD 21205, USA."
+      }
+     ],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "Science"
+   ],
+   "volume": "334",
+   "issue": "6060",
+   "page": "1226-1227",
+   "article-number": null,
+   "issued": {
+    "date-parts": [
+     [
+      2011,
+      12,
+      2
+     ]
+    ]
+   },
+   "publisher": "American Association for the Advancement of Science (AAAS)",
+   "type": "journal-article",
+   "ISBN": null,
+   "edition-number": null
+  },
+  "10.1371/journal.pcbi.1003285": {
+   "DOI": "10.1371/journal.pcbi.1003285",
+   "title": [
+    "Ten Simple Rules for Reproducible Computational Research"
+   ],
+   "author": [
+    {
+     "given": "Geir Kjetil",
+     "family": "Sandve",
+     "sequence": "first",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Anton",
+     "family": "Nekrutenko",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "James",
+     "family": "Taylor",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    },
+    {
+     "given": "Eivind",
+     "family": "Hovig",
+     "sequence": "additional",
+     "affiliation": [],
+     "role": [
+      {
+       "vocabulary": "crossref",
+       "role": "author"
+      }
+     ]
+    }
+   ],
+   "container-title": [
+    "PLoS Computational Biology"
+   ],
+   "volume": "9",
+   "issue": "10",
+   "page": "e1003285",
+   "article-number": null,
+   "issued": {
+    "date-parts": [
+     [
+      2013,
+      10,
+      24
+     ]
+    ]
+   },
+   "publisher": "Public Library of Science (PLoS)",
+   "type": "journal-article",
+   "ISBN": null,
+   "edition-number": null
+  }
+ }
+}

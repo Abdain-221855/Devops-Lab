@@ -1,0 +1,12 @@
+# AWS state read through the AWS API on 2026-12-21T06:24Z (profile with project access; admin address redacted)
+
+$ aws ec2 describe-instances (selected fields)
+i-095ebbaee9a03ebb8	t3.small	running	ap-southeast-2b	54.153.251.175	2026-12-18T06:02:38+00:00
+
+$ aws ec2 describe-instance-status
+running	ok	ok
+
+$ aws ec2 describe-security-groups (inbound rules: protocol, from, to, cidr)
+tcp	80	80	0.0.0.0/0
+tcp	22	22	<admin-address>/32
+tcp	443	443	0.0.0.0/0

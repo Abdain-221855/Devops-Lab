@@ -1,6 +1,6 @@
 # Airline Customer Satisfaction — Multi-Technology DevOps & Reproducible Research Capstone
 
-**Roll No. 221855 — Syed Abdain Tariq** · BSSE Semester VII (Fall 2026), DevOps Lab
+**Syed Abdain Tariq — Registration ID 221855** · Department of Creative Technologies, Air University · BSSE Semester VII (Fall 2026), DevOps Lab
 
 [![Backend CI](https://github.com/Abdain-221855/Devops-Lab/actions/workflows/backend-ci.yml/badge.svg)](https://github.com/Abdain-221855/Devops-Lab/actions/workflows/backend-ci.yml)
 [![Frontend CI](https://github.com/Abdain-221855/Devops-Lab/actions/workflows/frontend-ci.yml/badge.svg)](https://github.com/Abdain-221855/Devops-Lab/actions/workflows/frontend-ci.yml)
@@ -58,7 +58,7 @@ The GitHub Pages site shows the research findings, charts and models. It is stat
 | What | Link |
 |---|---|
 | **Research manuscript (compiled PDF)** | <https://github.com/Abdain-221855/Devops-Lab/blob/main/paper/Journal_Manuscript.pdf> |
-| Manuscript LaTeX source / Overleaf upload zip | [`paper/Journal_Manuscript.tex`](paper/Journal_Manuscript.tex) · [`paper/Overleaf_Upload.zip`](paper/Overleaf_Upload.zip) |
+| Manuscript LaTeX source | [`paper/main.tex`](paper/main.tex) |
 | Dataset (train/test CSV) | <https://github.com/Abdain-221855/Devops-Lab/tree/main/dataset> |
 | Baseline paper (Wang, 2023) | <https://doi.org/10.2991/978-94-6463-210-1_43> |
 | Source dataset on Kaggle | <https://www.kaggle.com/datasets/teejmahal20/airline-passenger-satisfaction> |
@@ -126,7 +126,7 @@ Or use the browser UI at <http://54.153.251.175/> → **Platform** section: regi
   | 10-component PCA + logistic regression | 84.07% | 83.76% | 0.9035 |
   | Paper-table covariates incl. `TOTAL` (sensitivity) | 87.15% | 86.89% | 0.9256 |
 
-  Unseen-group generalization: 56.44% (Business held out) and 49.38% (Personal held out) accuracy vs. 41.74% / 10.17% majority baselines. These are not claimed as an exact replication of the baseline paper (see FINDINGS).
+  Unseen-group generalization (leave-one-group-out, pooled 129,880 records, `reports/results/stage4_generalisation.json`): 55.2% (business travel withheld) and 49.5% (personal travel withheld) for the logistic model, against 41.6% / 10.1% for the majority rule. These are not claimed as an exact replication of the baseline paper (see FINDINGS).
 
 ## 2. Multi-technology architecture
 
@@ -274,9 +274,9 @@ ansible-playbook install_monitoring.yml     # run 2: changed=0 (idempotent)
 
 ## 6. Research manuscript & citation
 
-IEEEtran journal-format manuscript: LaTeX source [`paper/Journal_Manuscript.tex`](paper/Journal_Manuscript.tex), bibliography [`paper/references.bib`](paper/references.bib), compiled PDF [`paper/Journal_Manuscript.pdf`](paper/Journal_Manuscript.pdf). It includes the *System Architecture, DevOps Pipeline & Reproducibility* section. Rebuild: `cd paper && latexmk -pdf Journal_Manuscript.tex`, or upload [`paper/Overleaf_Upload.zip`](paper/Overleaf_Upload.zip) to Overleaf.
+IEEEtran journal manuscript (target journal: **IEEE Access**): LaTeX source [`paper/main.tex`](paper/main.tex), bibliography [`paper/references.bib`](paper/references.bib) (34 references verified against Crossref/DataCite/OpenAlex records; see [`paper/ref_metadata.json`](paper/ref_metadata.json)), figures in [`paper/figures/`](paper/figures), compiled PDF [`paper/Journal_Manuscript.pdf`](paper/Journal_Manuscript.pdf). It contains the section *System Architecture, DevOps Pipeline & Reproducibility* (Section VII-B). Every number in the paper is generated from [`reports/results/`](reports/results) by `python reports/run_experiments.py`, `python paper/make_tables.py` and `python paper/make_figures.py`; build instructions are in [`paper/README.md`](paper/README.md), research decisions in [`reports/decisions.md`](reports/decisions.md), and the project profile and requirement audit in [`reports/project_profile.md`](reports/project_profile.md). The earlier draft is kept in `archive/2026-12-21/paper/`.
 
-Cite as: S. A. Tariq, "Reproducible Airline Passenger-Satisfaction Prediction: A Replication, an Unseen-Travel-Group Evaluation, and a Containerized PHP/Angular/ML DevOps Delivery Pipeline," DevOps Lab Capstone, 2026.
+Citation (author details to be completed): *[Author], "Reproducing and Stress-Testing Airline Passenger Satisfaction Prediction on 129,880 Survey Records: Held-Out Evaluation, Unseen-Group Generalisation and a Reproducible PHP Delivery System," manuscript prepared for IEEE Access, 2026.*
 
 ## Requirement checklist (assignment modules → where to look)
 
@@ -286,7 +286,7 @@ Cite as: S. A. Tariq, "Reproducible Airline Passenger-Satisfaction Prediction: A
 | 2 | Dockerfiles, `.dockerignore`, semantic tags, single-command Compose with bridge network and `.env` | `backend-php/`, `frontend/`, `ml-service/` Dockerfiles + `.dockerignore`, [`compose.yaml`](compose.yaml), [`.env.example`](.env.example), **[`docker compose ps` output from EC2](docs/evidence/docker_compose_ps.txt)** |
 | 3 | REST API + CORS, E2E flows, combined pipeline gating deployment | [`backend-php/src`](backend-php/src), [`tests/e2e/run_e2e.sh`](tests/e2e/run_e2e.sh), `integration-e2e.yml`, **[E2E pipeline log (29 assertions)](docs/evidence/integration-e2e-log.txt)**, live UI at the top |
 | 4 | EC2 with Docker/Compose, least-privilege Security Group, public URL | Section 5 and the live links at the top |
-| 5 | Idempotent Ansible playbook + LaTeX manuscript and PDF | [`ansible/`](ansible), [`docs/evidence/ansible_run_output.txt`](docs/evidence/ansible_run_output.txt), [`paper/`](paper) |
+| 5 | Idempotent Ansible playbook + LaTeX manuscript and PDF | [`ansible/`](ansible), [`docs/evidence/ansible_run_output.txt`](docs/evidence/ansible_run_output.txt), [`paper/main.tex`](paper/main.tex), [`paper/Journal_Manuscript.pdf`](paper/Journal_Manuscript.pdf) |
 
 ## Repository layout
 
@@ -298,7 +298,8 @@ dataset/       train.csv, test.csv, preprocessing scripts
 ansible/       inventory.ini, install_monitoring.yml
 aws/           EC2 provisioning, bootstrap and deploy scripts
 scripts/gh/    GitHub CLI automation (setup, deploy, status)
-paper/         LaTeX manuscript, bibliography, figures, compiled PDF
+paper/         LaTeX manuscript (main.tex), bibliography, figures, build scripts, compiled PDF
+reports/       experiment script, result files (JSON), decision log, project profile
 src/ notebooks/ tests/ docs/   research workflow, Python + E2E tests, methodology, findings, evidence
 .github/workflows/   backend-ci, frontend-ci, backend-cd, integration-e2e, deploy-pages
 compose.yaml  compose.prod.yaml  .env.example  README.md
